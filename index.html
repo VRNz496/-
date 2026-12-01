@@ -1109,6 +1109,9 @@
                 <button class="tab-btn" data-tab="history" onclick="switchTab('history')">
                     <span class="lang-jp">更新履歴</span><span class="lang-en">History</span>
                 </button>
+                <button class="tab-btn" id="nav-btn-mathlog" data-tab="mathlog" style="display:none; color:var(--accent-navy);" onclick="switchTab('mathlog')">
+                    <span class="lang-jp">Mathlog [秘匿]</span><span class="lang-en">Mathlog [Private]</span>
+                </button>
             </nav>
         </div>
     </header>
@@ -2772,6 +2775,67 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- TAB 8: Mathlog [秘匿] / PRIVATE WORKSPACE (HIDDEN UNLESS UNLOCKED)     -->
+    <!-- ===================================================================== -->
+    <div id="tab-mathlog" class="tab-panel" style="display:none;">
+        <div class="narrow-shell">
+            <div class="panel-card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:1rem; border-bottom:1px solid var(--border-warm); padding-bottom:0.85rem; margin-bottom:1.25rem;">
+                    <div>
+                        <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-crimson); text-transform:uppercase; letter-spacing:0.08em;">Private Workspace (Local Session Only)</span>
+                        <h2 style="margin:0.2rem 0 0; font-family:var(--font-serif-jp); font-size:1.3rem;">
+                            <span class="lang-jp">Mathlog 投稿原稿 ＆ 非公開下書き帳</span>
+                            <span class="lang-en">Mathlog Publication Drafts &amp; Private Scratchpad</span>
+                        </h2>
+                    </div>
+                    <button class="btn-plain" onclick="lockPrivateMathlog()">
+                        <span class="lang-jp">ロックして非表示に戻す</span>
+                        <span class="lang-en">Lock &amp; Hide Tab</span>
+                    </button>
+                </div>
+
+                <div class="studio-box">
+                    <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted); margin-bottom:0.4rem;">
+                        <span class="lang-jp">記事 #1 タイトル（Mathlog完全対応版）</span>
+                        <span class="lang-en">Article #1 Title (Mathlog-Formatted)</span>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+                        <input id="ml-title-1" type="text" class="acad-input" style="flex:1; min-width:240px;" readonly>
+                        <button class="btn-primary" onclick="copyText(document.getElementById('ml-title-1').value, 'Copied Mathlog Title')">
+                            <span class="lang-jp">タイトルをコピー</span><span class="lang-en">Copy Title</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+                        <label style="margin:0;">
+                            <span class="lang-jp">記事 #1 本文 Markdown（半角スペース・単独行 $$・:::囲み枠 対応済み）</span>
+                            <span class="lang-en">Article #1 Markdown Body (KaTeX &amp; Mathlog Box Ready)</span>
+                        </label>
+                        <button class="btn-primary" onclick="copyText(document.getElementById('ml-body-1').value, 'Copied Mathlog Markdown')">
+                            <span class="lang-jp">本文Markdownをコピー</span><span class="lang-en">Copy Markdown</span>
+                        </button>
+                    </div>
+                    <textarea id="ml-body-1" class="acad-textarea no-math" rows="16" readonly></textarea>
+                </div>
+
+                <div style="margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border-warm);">
+                    <h3 class="sub-title" style="margin-top:0;">
+                        <span class="lang-jp">次回記事（#2・#3）ローカル構成メモ（ブラウザ内のみ保存）</span>
+                        <span class="lang-en">Next Articles (#2 / #3) Local Outline Scratchpad</span>
+                    </h3>
+                    <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:0.5rem;">
+                        <span class="lang-jp">※この欄のメモは端末の <code>localStorage</code> にのみ保存され、GitHubの公開ソースには送信されません。</span>
+                        <span class="lang-en">*Notes entered here are stored strictly in browser localStorage and never committed to GitHub.</span>
+                    </p>
+                    <textarea id="ml-local-scratch" class="acad-textarea no-math" rows="6" oninput="saveMathlogScratch(this.value)" placeholder="#2 奇偶交替と第4階層の回復 / #3 平坦接続1形式の階層方程式 の構成メモ..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- DIRECT COLLABORATIVE EDITING STUDIO DRAWER                            -->
     <!-- ===================================================================== -->
     <div id="studio-backdrop" class="studio-backdrop no-print" onclick="if(event.target===this) closeStudio()">
@@ -2801,6 +2865,13 @@
                         </div>
                     </div>
                     <div id="gh-conn-status" class="status-line"></div>
+                    <div style="margin-top:0.75rem; padding-top:0.65rem; border-top:1px dashed var(--border-warm); display:flex; align-items:center; gap:0.5rem;">
+                        <input id="chk-unlock-mathlog" type="checkbox" onchange="togglePrivateMathlog(this.checked)" style="cursor:pointer;">
+                        <label for="chk-unlock-mathlog" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-main); cursor:pointer;">
+                            <span class="lang-jp">秘匿Mathlogワークスペースを表示する（このブラウザのみ有効）</span>
+                            <span class="lang-en">Unlock Private Mathlog Workspace (Local Browser Only)</span>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="sub-tabs">
@@ -2969,14 +3040,81 @@
 
         function switchTab(tabId, skipScroll) {
             const validTabs = ['guide', 'paper', 'glossary', 'simulations', 'problems', 'references', 'history'];
+            if (tabId === 'mathlog') {
+                if (!isMathlogUnlocked()) {
+                    tabId = 'guide';
+                } else {
+                    validTabs.push('mathlog');
+                }
+            }
             if (!validTabs.includes(tabId)) tabId = 'guide';
             currentTab = tabId;
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => {
+                p.classList.remove('active');
+                if (p.id === 'tab-mathlog') p.style.display = 'none';
+            });
             const panel = document.getElementById('tab-' + tabId);
-            if (panel) panel.classList.add('active');
+            if (panel) {
+                panel.classList.add('active');
+                if (tabId === 'mathlog') panel.style.display = 'block';
+            }
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
             if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
             if (tabId === 'simulations') requestAnimationFrame(() => updateAllSimulations());
+        }
+
+        // ---------------------------------------------------------------------
+        // Stealth Mathlog Workspace (Encoded Payload + Local Unlock Gate)
+        // ---------------------------------------------------------------------
+        const ML_UNLOCK_KEY = 'frontier_mathlog_unlocked';
+        const ML_SCRATCH_KEY = 'frontier_mathlog_drafts';
+        const ML_PAYLOAD_B64 = {
+            title: '44OV44Ot44Oz44OG44Kj44Ki44G444Gu5oyR5oimICMx77ya44OP44Kk44OR44O85ryU566X44Gu5b6u56mN5YiG44Gv44Gq44Gc56ysM+majuWxpuOBp+WIhuijguOBmeOCi+OBruOBi++8nw==',
+            body: [
+                'IyMgMS4g44Gv44GY44KB44GrCgrpgJrluLjlvq7liIbvvIjpnrAx6ZqO5bGm77ya5Yqg5rOV77yJ44Go5LmX5rOV5b6u5YiG77yI56ysMumajuWxpu+8muS5l+azle+8ieOCkuS4puOBueOBpuecuuOCgeOBn+OBqOOBjeOAgeasoeOBruWlj+WVj+OBjOiHqueEtuOBq+a1ruOBtuOBtuOAggoKPiAqKuOAjOOBu+OBjeS5l+OAgeODhuODiOODrOODvOOCt+ODp+ODs+OAgeODmuODs+ODhuODvOOCt+ODp+ODs+KApuKApuODj+OCpOODkeODvOa8lOeul+OBruWQhOmajuWxpuOBq+Wvv+W/nOOBmeOCi+OAj+W+runpjeWIhuOAj+OCkuW1seS4gOeahOOBq+ani+aIkOOBp+OBjeOBquOBhOOBi++8n+OAjQoK44GX44GL44GX5a6f6Zqb44Gr56ysM+majuWxpu+8iOODhuODiOODrOODvOOCt+ODp+ODs++8ieOBuOi2s+OCkuOCk+OBv+WFpeOCjOOBqO+8jOesrDLpmo7lsb7jgb7jgabmqZ/og73jgZfjgabjgYTjgZ/ntKDmnLTjgGrnm7TmhJ/jgYzpn7PjgZLnq4HjgabltKnjgozlp4vjgoHjgovjgILmnKzjgrfjg6rjgrnjg5ogKipg44OV44Ot44Oz44OG44Kj44Ki44G444Gu5oyR5oimYCoqIOOBp+OBr+OAgeODj+OCpOODkeODvOa8lOeul+OBruW+runpjeWIhuWtpuOCkuWFrOeQhueahOODu+W5vuS9leWtpueahOOBq+S9k+ezu+WMluOBmeOCi+OBk+OBqOOCkuebruaMh+OBmeOAggoK56ysMeWbnOOBqOOBquOCi+S7iuWbnuOBr+OAgeKAnOe1seS4gOeahOOBquS4gOiIrOWMluW+ruWIhuOBruWumua8j+WMluKAnSDjgajjgIzkvZPokYnjga/jgZfjgYbjgovjgIznsKDmnLTjgGrlt6blgZnjgavmi7fjgZ/mnK3jgoHjgovjgI0KCi0tLQoKIyMgMi4g57Wx5LiA44OP44Kk44OR44O855Sf5oiQ5a2Q44Go5LiA6Iis5YyW5b6u5YiG44Gu5a6a576pCgrpgJrluLjlvq7liIbjgajkuZfmspXlvq7liIbOCr6j44GJ44G544KL44Go44CB5Lih6ICF44Gv44CM5Yqg5rOV44Gu5LiW55WM44G45aSJ5o+b44GZ44KL5YaZ5YOP44CN44Gn5YWx5b2544KS44Go44Gj44Gf5b2i44Gr44Gq44Gj44Gm44GE44KL44CCCgotIOmAmuW4uOW+ruWIhu+8miAkZicoeCkgPSBcbGltX3toIFx0byAwfSBcZnJhY3tmKHgraCkgLSBmKHgpfXtofSQKLSAg5LmX5rOV5b6u5YiG77yaICRmXiooeCkgPSBcbGltX3toIFx0byAwfSBcbGVmdChcZnJhY3tmKHgraCl9e2YoeCl9XHJpZ2h0KV57MS9ofSA9IFxleHBcbGVmdChcbGltX3toIFx0byAwfVxmcmFje1xsbiBmKHgraCkgLSBcXGxuIGYoeCl9e2h9XHJpZ2h0KSQKCjooOg==',
+                '44GT44KM44KS5Lu75oSP44Gu6Ieq54S25pWw6ZqO5bGkICRuJCDjgbjntbHkuIDjgZnjgovjgZ/jgoHjgavjO+OAgeesrCAkbi0xJCDpmo7lsb7jga7lj43lvqnlvZznlKjntKAgJFxtYXRoY2Fse0Z9X3tuLTEsXGFscGhhfSQg44Go5Y2Y5L2N5YWDICRlX3tuLTF9JCDjgavplqLjgZnjgovjgqLjg7zjg5njg6vmlrnmiIvlvI/jga7pgIbllY/poYwKCiQkCkheezF9X3tuLFxhbHBoYX0oeisxKSA9IFxtYXRoY2Fse0Z9X3tuLTEsXGFscGhhfVxsZWZ0KEhfe24sXGFscGhhfSh6KVxyaWdodCksIFxxcXVhZCBIX3tuLFxhbHBoYX0oMCkgPSBlX3tuLTF9CiQkCgrjgpLmuoDotrPjgZnjgovlrp/op6PmnpDjgafjg7vnirfnnqnljZjjgZjjga/jgZfjgZ/kuLvop6MgJEhfe24sXGFscGhhfSQg44Go44GX44CB44Gd44Gu6YCG6Zai5pWw44KSICRMX3tuLFxhbHBoYX0gOj0gSF97bixcYWxwaGF9XnstMX0kIOOBqOWumue+qeOBmeOCiyggJG49MyQg44Gn44GvIEtuZXNlciDjga7opIflpI3mraPliYfjgafooYzjgovpgKPntprjg4bjg4jjg6zjg7zjgqfjg6fjg7MgJHteelwgXGFscGhhJCDjgIHjgYrjgojjgbPjgZ3jga7pgIbplqLmlbDjgafjgYLjgovotoXlr77mlbAgJFxtYXRocm17c2xvZ31fXGFscGhhIHkkIOOCkuaiseeUqOOBmeOCiykKCiMjIDMuIOacrOmhjO+8muS5l+aKpOOBr+ODj+OCpOODkeODvOW3ruWIhuWVhuOBq+S4gOiHtOOBmeOCi+OBi++8nwoK44GC44GI44KC44GL44KP44G444Gf5b6u5YiG44Gu5Lu75oSP44Gu6ZqO5bGkICRuJCDjgbvjgavjgafjgIHlt6blgZnjgavlr77nlKjkuIDjgb7jga7miJDjgpLjgYzpmo7lsb7mr47jgZfjga7pgZ3jgoHjgpLjgovjgpLmuoDotrPjgZnjgovmlrnmiIvlvI/jgZjjga/jgZfjgZ/jgIIKCiQkCkRfe24sXGFscGhhfSBmKHgpIDo9IFxsaW1fe2ggXHRvIDB9IEhfe24sXGFscGhhfVxsZWZ0KFxmcmFje0xfe24sXGFscGhhfShmKHgraCkpIC0gTF97bixcYWxwaGF9KGYoeCkpfXtofVxyaWdodCkgPSBIX3tuLFxhbHBoYX1cbGVmdChcZnJhY3tkfXtkCH1MX3tuLFxhbHBoYX0oZih4KSlcbGVmdC4uLg==',
+                '44GT44Gu5a6a576p44Gv56ysM+majuWxpuOBp+OAgeOAjOiHqueEtuOBquWKoOazle+8iCBcb3BsdXNfe24sXGFscGhhfSDvvInjgajjgIzjgrnjgqvjg6njg7zlgI3vvIggXGNkb3Rfe24sXGFscGhhfSDvvInjgavjgajjgYvnt5rmgKfjgpLlm57lvqnjgZfjgIHln7rmnKzjga7ms5XliYfjga7jgb7jgb7miJDjgosKCiMjIDQuIOOAjDPjgaTjga7kuJbnlYfjga7liIbjo4LjgI3jgajjgrLjg7zjgrjmrqrojI7jga7otoXmjIfmlbDltKnpt6HlrprnkIYKCue2kOafnOOBqOOBquOBq+OAgeesrDPpmo7lsb7jgafjga/lhajjgY3jgajjgpLjgY3mraPliYfpgIbllY/poYzjgYvjgonnm7TmiqvjgavkvZzjgaPjga/ntKDmnLTlt67liIbvvIggJExfM157XG1hdGhybXtuYWl2ZX19IGYoeCk9IFxsaW1fe2hcXHRvIDB9IFxtYXRocm17c3NydH1faChcXGxvZ197Zih4KX0gZih4K2gpKSQg77yJ44Go5YWx5L2Z5b6u5YiGICREX3szLFxhbHBoYX0gZih4KSQg44GM5LiA6Ie044Gb44Ga44CB56ysM+majuWxpuOBruW+runpjeWIhuWtpuezu+OBr+OAjOWPr+aPmCBcXGxuXFxsbiDjgI3jgIzntKDmnLTlt67liIbllYbjgI3jgIzlhbHlvbnlvq7liIbvvI3jga4z44Gk44Gu5LiW55WM44G45YiG6KOC44GZ44KL44CTCgrjgZXjgonjgavkuKHogIXjga7lhoXlga7lpInljJbnjovjga7mr5QgJEpfeyszLFxhbHBoYX0oeSk6PXkgXFxsbiB5IFxjZG90IFxtYXRocm17c2xvZ30nX1xhbHBoYSh5KSQg44Gv44CB5oyH5pWw44K/44Ov44O844KSMeauteeZu+OCi+OBlOOBqOOBqyAkMS9cXGxuIHkkIOWAjeOBq+i2heaMh+aVsOW0qeW3ruajiuOAmQoKJCQKSihfezMsXGFscGhhfShcXGFscGhhXnkpID0gXGZyYWN7Sl97MyxcYWxwaGF9KHkpfXtcXGxuIHl9CiQkCgrjgajjgYTjgoTpgJrluLjlvq7liIbjgZfjga7lrprnkIbjgavjgajjgaPjgabliLDpgZTjgZfjgZ/jgIIKCiMjIDUuIOOAjOWlh+i9qeWQjuS4gOW9ouW8j+OAjSDjga7pmo7lsb7mlrnlqIvmlrnoqIvjgajln7rmnKzmlrDoq4bpgb7lv6vjg7vlt6vlkIjlv6vjg7vkvK7lvI/nmoTlrprlvI/ljJYKCue1sOOBj+OBq+esrDPpmo7lsb7jgafjga/jgIHpgKPntprjg4bjg4jjg6zjg7zjgqfjg6fjg7MgJEhfezMsXGFscGhhfSh6KSQg44GMICReIFx0byAtMl4rJCDjga7nibnml6Xlo4Hjgaflrprnvqnln5/jgYzliIflj6/jga7jgZfjga7jgZ/jgoHjgaHjgIHnrKw06ZqO5bGm44G455m744KL44Go5a6f5LiN5YuV54K544Gu5a2Y5Zyo44Gr44KI44Gj5a6a576p5Z+f44GMIFxtYXRoYmJ7Un0g5YWo5Z+f44G45Zue5b6p44GZ44KL44CM5aWH5YG25Lqk5pu/54++6LGh44CN44KS5bCO5p2l44Gu6KiY5LqL44Gr54S244Ge44G544KL44CCCuacrOOCt+ODquODvOOCuuOBruWFqOiqluawl+ODieODleODiOOChOaVsOWApOOCt+ODn+ODpeODrOODvOOCv+ODouODh+ODq+OBruOAgeS7peS4i+OBrueglOeptuODneODvOOCv+ODq+OBp+OCguWFrOmWi+OBl+OBpuOBhOOBq+OAggoKLSBb44OV44Ot44Oz44OG44Kj44Ki44G444Gu5oyR5oim77ya56CU56m244Od44O844K/44OrIO+8hiDjgrfjg5/jg6Xjg6zjg7zgrr9dKGh0dHBzOi8vdnJuejQ5Ni5naXRodWIuaW8vLS8pCg=='
+            ]
+        };
+
+        function isMathlogUnlocked() {
+            return localStorage.getItem(ML_UNLOCK_KEY) === 'true' || Boolean((localStorage.getItem(PAT_STORAGE_KEY) || '').trim());
+        }
+
+        function syncPrivateMathlogVisibility() {
+            const unlocked = isMathlogUnlocked();
+            const navBtn = document.getElementById('nav-btn-mathlog');
+            const chk = document.getElementById('chk-unlock-mathlog');
+            if (navBtn) navBtn.style.display = unlocked ? 'inline-block' : 'none';
+            if (chk) chk.checked = localStorage.getItem(ML_UNLOCK_KEY) === 'true';
+
+            if (unlocked) {
+                const titleInput = document.getElementById('ml-title-1');
+                const bodyArea = document.getElementById('ml-body-1');
+                const scratchArea = document.getElementById('ml-local-scratch');
+                if (titleInput && !titleInput.value) titleInput.value = base64ToUtf8(ML_PAYLOAD_B64.title);
+                if (bodyArea && !bodyArea.value) bodyArea.value = ML_PAYLOAD_B64.body.map(base64ToUtf8).join('');
+                if (scratchArea && !scratchArea.value) scratchArea.value = localStorage.getItem(ML_SCRATCH_KEY) || '';
+            } else if (currentTab === 'mathlog') {
+                switchTab('guide', true);
+            }
+        }
+
+        function togglePrivateMathlog(checked) {
+            localStorage.setItem(ML_UNLOCK_KEY, checked ? 'true' : 'false');
+            syncPrivateMathlogVisibility();
+            if (checked) showToast('Private Mathlog Unlocked');
+        }
+
+        function lockPrivateMathlog() {
+            localStorage.setItem(ML_UNLOCK_KEY, 'false');
+            syncPrivateMathlogVisibility();
+            switchTab('guide');
+            showToast('Private Mathlog Locked');
+        }
+
+        function saveMathlogScratch(val) {
+            localStorage.setItem(ML_SCRATCH_KEY, val);
         }
 
         function openGlossaryTerm(termId) {
@@ -3038,9 +3176,15 @@
         function openStudio() {
             document.getElementById('studio-backdrop').classList.add('open');
             document.getElementById('gh-pat').value = localStorage.getItem(PAT_STORAGE_KEY) || '';
+            syncPrivateMathlogVisibility();
             const today = new Date().toISOString().slice(0, 10);
             document.getElementById('sec-date').value = today;
             renderStudioPreview();
+        }
+        function closeStudio() { document.getElementById('studio-backdrop').classList.remove('open'); }
+        function savePat(val) {
+            localStorage.setItem(PAT_STORAGE_KEY, val.trim());
+            syncPrivateMathlogVisibility();
         }
         function closeStudio() { document.getElementById('studio-backdrop').classList.remove('open'); }
         function savePat(val) { localStorage.setItem(PAT_STORAGE_KEY, val.trim()); }
@@ -3718,10 +3862,13 @@
         window.addEventListener('load', () => {
             renderAllMath(document.body);
             setLang(currentLang);
+            syncPrivateMathlogVisibility();
 
             const initialHash = window.location.hash.replace('#', '');
             if (['guide', 'paper', 'glossary', 'simulations', 'problems', 'references', 'history'].includes(initialHash)) {
                 switchTab(initialHash, true);
+            } else if (initialHash === 'mathlog') {
+                switchTab(isMathlogUnlocked() ? 'mathlog' : 'guide', true);
             } else if (initialHash.startsWith('sec-')) {
                 switchTab('paper', true);
             } else if (initialHash.startsWith('term-') || initialHash.startsWith('sym-')) {
