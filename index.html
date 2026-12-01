@@ -6,21 +6,28 @@
     <title>フロンティアへの挑戦：ハイパー演算における一般化微積分学の構築 (Working Paper v1.1)</title>
     <meta name="description" content="通常微分・乗法微分をテトレーション・ペンテーション以降のハイパー演算へ一般化する新理論。素朴差分商の分裂、ゲージ歪みの超指数崩壊定理、無限階層の奇偶交替構造、平坦接続1形式のスペクトル分解を収録。">
     <meta name="keywords" content="ハイパー演算,一般化微積分,テトレーション,ペンテーション,乗法微分,非ニュートン微積分,超対数,Kneser,Robbins近似,フロンティアへの挑戦,Hyperoperations,Generalized Calculus,Tetration,Pentation">
+    <link rel="canonical" href="https://vrnz496.github.io/-/">
 
-    <!-- Open Graph -->
+    <!-- Open Graph / Twitter Card -->
+    <meta property="og:url" content="https://vrnz496.github.io/-/">
     <meta property="og:title" content="フロンティアへの挑戦：ハイパー演算における一般化微積分学の構築 (v1.1)">
     <meta property="og:description" content="通常微分・乗法微分をテトレーション・ペンテーション以降のハイパー演算へ一般化する新理論。Working Paper v1.1 および数値シミュレーション。">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="フロンティアへの挑戦：ハイパー演算における一般化微積分学の構築 (v1.1)">
+    <meta name="twitter:description" content="通常微分・乗法微分をテトレーション・ペンテーション以降のハイパー演算へ一般化する新理論。">
 
     <!-- JSON-LD Structured Data (No Author Metadata) -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "ScholarlyArticle",
+        "url": "https://vrnz496.github.io/-/",
+        "mainEntityOfPage": "https://vrnz496.github.io/-/",
         "headline": "フロンティアへの挑戦：ハイパー演算における一般化微積分学の構築",
-        "alternativeHeadline": "Challenge to the Frontier: Generalized Calculus on Hyperoperations",
+        "alternativeHeadline": "Challenge to the Frontier: Constructing Generalized Calculus on Hyperoperations",
         "inLanguage": ["ja", "en"],
         "datePublished": "2026-12",
         "dateModified": "2026-12",
@@ -30,10 +37,10 @@
     }
     </script>
 
-    <!-- Classical Academic Typography: Noto Serif JP, Crimson Pro, JetBrains Mono -->
+    <!-- Classical Academic Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- KaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -42,20 +49,24 @@
 
     <style>
         /* =====================================================================
-           CLASSICAL MATHEMATICAL JOURNAL / TUFTE-INSPIRED STYLESHEET
+           CLASSICAL ACADEMIC JOURNAL / TUFTE-INSPIRED STYLESHEET
            ===================================================================== */
         :root {
-            --bg-paper: #fcfbf9;
-            --bg-tint: #f4f2ed;
-            --ink-main: #1a1a1a;
-            --ink-muted: #52504c;
-            --ink-faint: #75726c;
-            --rule: #d8d4cc;
-            --rule-strong: #a8a399;
-            --accent: #7a1c1c;
-            --accent-hover: #571212;
-            --font-ja: 'Noto Serif JP', 'YuMincho', 'Hiragino Mincho ProN', serif;
-            --font-en: 'Crimson Pro', 'Georgia', serif;
+            --bg-paper: #faf9f5;
+            --bg-panel: #ffffff;
+            --bg-tint: #f3f1ea;
+            --ink-main: #18181b;
+            --ink-muted: #52525b;
+            --ink-faint: #71717a;
+            --border-muted: #e2e0d8;
+            --border-strong: #b8b4a8;
+            --navy: #1e3a5f;
+            --navy-hover: #142842;
+            --burgundy: #7c2d12;
+            --font-serif-ja: 'Noto Serif JP', 'YuMincho', serif;
+            --font-serif-en: 'Crimson Pro', 'Georgia', serif;
+            --font-sans-ja: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-sans-en: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
         }
 
@@ -73,29 +84,29 @@
             padding: 0;
             background-color: var(--bg-paper);
             color: var(--ink-main);
-            font-family: var(--font-ja);
+            font-family: var(--font-sans-ja);
             line-height: 1.85;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
         }
 
         html[lang="en"] body {
-            font-family: var(--font-en);
-            font-size: 18px;
-            line-height: 1.7;
+            font-family: var(--font-sans-en);
+            font-size: 16.5px;
+            line-height: 1.72;
         }
 
         html[lang="ja"] [data-lang="en"] { display: none !important; }
         html[lang="en"] [data-lang="ja"] { display: none !important; }
 
         a {
-            color: var(--accent);
+            color: var(--navy);
             text-decoration: underline;
             text-decoration-thickness: 1px;
             text-underline-offset: 3px;
-            word-break: break-all;
+            word-break: break-word;
         }
-        a:hover { color: var(--accent-hover); }
+        a:hover { color: var(--burgundy); }
 
         .katex-display {
             overflow-x: auto;
@@ -104,22 +115,22 @@
             padding: 0.45rem 0;
             margin: 0.95rem 0;
         }
-        .katex { font-size: 1.02em; }
+        .katex { font-size: 1.03em; }
 
         /* =====================================================================
            HEADER & NAVIGATION
            ===================================================================== */
         .site-header {
-            border-bottom: 1px solid var(--rule);
+            border-bottom: 1px solid var(--border-muted);
             background-color: var(--bg-paper);
             position: sticky;
             top: 0;
             z-index: 40;
         }
         .header-inner {
-            max-width: 1080px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 1.2rem 1.5rem 0;
+            padding: 1.15rem 1.5rem 0;
         }
         .header-top {
             display: flex;
@@ -131,21 +142,28 @@
         }
         .site-title {
             margin: 0;
-            font-size: 1.4rem;
+            font-family: var(--font-serif-ja);
+            font-size: 1.42rem;
             font-weight: 700;
             letter-spacing: 0.02em;
             line-height: 1.35;
+            color: var(--ink-main);
+        }
+        html[lang="en"] .site-title {
+            font-family: var(--font-serif-en);
+            font-size: 1.65rem;
         }
         .site-subtitle {
             margin: 0.2rem 0 0;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             color: var(--ink-muted);
             font-family: var(--font-mono);
         }
         .header-utils {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 0.9rem;
+            gap: 0.65rem;
             font-family: var(--font-mono);
             font-size: 0.78rem;
             color: var(--ink-muted);
@@ -154,42 +172,55 @@
         .lang-toggle {
             display: inline-flex;
             align-items: center;
-            gap: 0.3rem;
+            gap: 0.25rem;
+            padding: 0.2rem 0.45rem;
+            border: 1px solid var(--border-muted);
+            background: var(--bg-panel);
+            border-radius: 2px;
         }
         .lang-btn {
             background: none;
             border: none;
-            padding: 0.15rem 0.25rem;
+            padding: 0.1rem 0.25rem;
             font-family: var(--font-mono);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--ink-faint);
             cursor: pointer;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
         }
         .lang-btn.active {
-            color: var(--accent);
+            color: var(--navy);
             font-weight: 600;
             text-decoration: underline;
             text-underline-offset: 4px;
         }
         .util-btn {
-            background: none;
-            border: 1px solid var(--rule);
+            background: var(--bg-panel);
+            border: 1px solid var(--border-muted);
             border-radius: 2px;
-            padding: 0.25rem 0.65rem;
+            padding: 0.28rem 0.65rem;
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             color: var(--ink-main);
             cursor: pointer;
         }
         .util-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
+            border-color: var(--navy);
+            color: var(--navy);
+        }
+        .util-btn.studio-trigger {
+            border-color: var(--navy);
+            color: var(--navy);
+            font-weight: 500;
+        }
+        .util-btn.studio-trigger:hover {
+            background: var(--navy);
+            color: #ffffff;
         }
 
         .site-nav {
             display: flex;
-            gap: 1.65rem;
+            gap: 1.75rem;
             overflow-x: auto;
             white-space: nowrap;
             -webkit-overflow-scrolling: touch;
@@ -202,14 +233,14 @@
             border-bottom: 2px solid transparent;
             padding: 0.6rem 0.1rem;
             font-family: inherit;
-            font-size: 0.94rem;
+            font-size: 0.93rem;
             color: var(--ink-muted);
             cursor: pointer;
         }
         .tab-btn:hover { color: var(--ink-main); }
         .tab-btn.active {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
+            color: var(--navy);
+            border-bottom-color: var(--navy);
             font-weight: 600;
         }
 
@@ -220,32 +251,32 @@
         .tab-panel.active { display: block; }
 
         .paper-shell {
-            max-width: 1080px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 2.2rem 1.5rem 4.5rem;
             display: grid;
-            grid-template-columns: 205px minmax(0, 760px);
-            gap: 3rem;
+            grid-template-columns: 215px minmax(0, 790px);
+            gap: 2.75rem;
             align-items: start;
         }
         .wide-shell {
-            max-width: 1040px;
+            max-width: 1060px;
             margin: 0 auto;
             padding: 2.2rem 1.5rem 4.5rem;
         }
         .narrow-shell {
-            max-width: 780px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 2.2rem 1.5rem 4.5rem;
         }
 
         .toc-aside {
             position: sticky;
-            top: 7.5rem;
-            font-size: 0.84rem;
+            top: 7.4rem;
+            font-size: 0.83rem;
             line-height: 1.6;
-            border-right: 1px solid var(--rule);
-            padding-right: 1.25rem;
+            border-right: 1px solid var(--border-muted);
+            padding-right: 1.2rem;
         }
         .toc-label {
             font-family: var(--font-mono);
@@ -260,14 +291,14 @@
             margin: 0;
             padding: 0;
         }
-        .toc-list li { margin-bottom: 0.45rem; }
+        .toc-list li { margin-bottom: 0.48rem; }
         .toc-list a {
             color: var(--ink-muted);
             text-decoration: none;
             word-break: normal;
         }
         .toc-list a:hover {
-            color: var(--accent);
+            color: var(--navy);
             text-decoration: underline;
         }
 
@@ -275,12 +306,12 @@
             display: none;
             margin-bottom: 1.75rem;
             padding: 0.75rem 1rem;
-            background: var(--bg-tint);
-            border: 1px solid var(--rule);
+            background: var(--bg-panel);
+            border: 1px solid var(--border-muted);
             border-radius: 2px;
             font-size: 0.88rem;
         }
-        .mobile-toc summary { cursor: pointer; font-weight: 600; }
+        .mobile-toc summary { cursor: pointer; font-weight: 600; color: var(--navy); }
         .mobile-toc ul { margin: 0.6rem 0 0; padding-left: 1.1rem; }
         .mobile-toc li { margin-bottom: 0.3rem; }
 
@@ -296,84 +327,120 @@
             .wide-shell, .narrow-shell { padding: 1.5rem 1.1rem 3.5rem; }
         }
 
+        .article-paper {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-muted);
+            padding: 2.25rem 2.5rem;
+            border-radius: 2px;
+        }
+        @media (max-width: 640px) {
+            .article-paper { padding: 1.4rem 1.15rem; }
+        }
+
         .meta-block {
             border-top: 2px solid var(--ink-main);
-            border-bottom: 1px solid var(--rule);
-            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border-muted);
+            padding: 1.2rem 0;
             margin-bottom: 2.2rem;
         }
         .meta-kicker {
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            color: var(--accent);
+            color: var(--burgundy);
             margin-bottom: 0.45rem;
         }
         .paper-h1 {
             margin: 0 0 0.45rem;
-            font-size: 1.8rem;
+            font-family: var(--font-serif-ja);
+            font-size: 1.78rem;
             font-weight: 700;
             line-height: 1.35;
         }
+        html[lang="en"] .paper-h1 {
+            font-family: var(--font-serif-en);
+            font-size: 2.05rem;
+        }
         .paper-sub {
-            margin: 0 0 0.8rem;
-            font-size: 1.02rem;
+            margin: 0 0 0.75rem;
+            font-size: 0.98rem;
             color: var(--ink-muted);
         }
         .meta-line {
-            font-size: 0.84rem;
-            color: var(--ink-muted);
+            font-size: 0.82rem;
+            color: var(--ink-faint);
             font-family: var(--font-mono);
         }
 
         section.chapter {
-            margin-bottom: 3rem;
-            scroll-margin-top: 7.5rem;
+            margin-bottom: 2.9rem;
+            scroll-margin-top: 7.4rem;
         }
         h2.ch-title {
-            font-size: 1.32rem;
+            font-family: var(--font-serif-ja);
+            font-size: 1.3rem;
             font-weight: 700;
             margin: 0 0 1rem;
             padding-bottom: 0.35rem;
-            border-bottom: 1px solid var(--rule);
+            border-bottom: 1px solid var(--border-muted);
+            color: var(--ink-main);
+        }
+        html[lang="en"] h2.ch-title {
+            font-family: var(--font-serif-en);
+            font-size: 1.48rem;
         }
         h3.sub-title {
-            font-size: 1.06rem;
+            font-family: var(--font-serif-ja);
+            font-size: 1.05rem;
             font-weight: 600;
             margin: 1.6rem 0 0.6rem;
+            color: var(--navy);
+        }
+        html[lang="en"] h3.sub-title {
+            font-family: var(--font-serif-en);
+            font-size: 1.18rem;
         }
         p { margin: 0 0 1rem; }
 
+        /* Theorem / Definition / Remark Environments */
         .math-env {
             margin: 1.35rem 0;
             padding: 1rem 1.25rem;
-            background-color: var(--bg-tint);
-            border-left: 3px solid var(--ink-main);
-            border-radius: 1px;
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-muted);
+            border-left: 3px solid var(--navy);
+            border-radius: 2px;
         }
-        .math-env.thm { border-left-color: var(--accent); }
-        .math-env.def { border-left-color: #3f3f46; }
+        .math-env.thm { border-left-color: var(--burgundy); }
+        .math-env.def { border-left-color: var(--navy); }
         .math-env.rem {
             background-color: transparent;
-            border-left: 2px solid var(--rule-strong);
-            padding: 0.4rem 0 0.4rem 1.1rem;
+            border: none;
+            border-left: 2px solid var(--border-strong);
+            padding: 0.35rem 0 0.35rem 1.1rem;
             color: var(--ink-muted);
             font-size: 0.94rem;
         }
         .env-head {
-            font-style: italic;
+            font-family: var(--font-serif-ja);
             font-weight: 700;
             margin-bottom: 0.45rem;
             display: block;
+            color: var(--navy);
         }
-        .math-env.thm .env-head { color: var(--accent); }
+        html[lang="en"] .env-head {
+            font-family: var(--font-serif-en);
+            font-style: italic;
+            font-size: 1.08rem;
+        }
+        .math-env.thm .env-head { color: var(--burgundy); }
 
         details.proof {
             margin-top: 0.85rem;
             padding-top: 0.6rem;
-            border-top: 1px dashed var(--rule);
-            font-size: 0.95rem;
+            border-top: 1px dashed var(--border-muted);
+            font-size: 0.94rem;
         }
         details.proof summary {
             cursor: pointer;
@@ -382,9 +449,9 @@
             color: var(--ink-muted);
             user-select: none;
         }
-        details.proof summary:hover { color: var(--accent); }
+        details.proof summary:hover { color: var(--navy); }
         details.proof .proof-body { margin-top: 0.6rem; }
-        .qed { float: right; font-family: var(--font-en); font-style: normal; }
+        .qed { float: right; font-family: var(--font-serif-en); font-style: normal; }
 
         .table-wrap {
             width: 100%;
@@ -396,7 +463,7 @@
             width: 100%;
             min-width: 540px;
             border-collapse: collapse;
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             border-top: 1.5px solid var(--ink-main);
             border-bottom: 1.5px solid var(--ink-main);
         }
@@ -406,11 +473,12 @@
             padding: 0.55rem 0.75rem;
             border-bottom: 1px solid var(--ink-main);
             white-space: nowrap;
+            background: var(--bg-paper);
         }
         table.booktabs tbody td {
             padding: 0.55rem 0.75rem;
             vertical-align: top;
-            border-bottom: 1px solid var(--rule);
+            border-bottom: 1px solid var(--border-muted);
         }
         table.booktabs tbody tr:last-child td { border-bottom: none; }
         .row-highlight { background-color: var(--bg-tint); }
@@ -418,24 +486,24 @@
         .meta-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-bottom: 2.2rem;
-            font-size: 0.9rem;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+            font-size: 0.89rem;
         }
         @media (max-width: 720px) { .meta-grid { grid-template-columns: 1fr; } }
         .meta-box {
             padding: 1rem 1.15rem;
-            border: 1px solid var(--rule);
+            border: 1px solid var(--border-muted);
             background: var(--bg-paper);
             border-radius: 2px;
         }
         .meta-box h3 {
             margin: 0 0 0.6rem;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-family: var(--font-mono);
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--ink-muted);
+            color: var(--navy);
         }
         .meta-box ul, .meta-box ol { margin: 0; padding-left: 1.2rem; }
         .meta-box li { margin-bottom: 0.35rem; }
@@ -443,28 +511,36 @@
         /* =====================================================================
            SIMULATIONS
            ===================================================================== */
-        .sim-section {
-            padding: 1.5rem 0 2.2rem;
-            border-bottom: 1px solid var(--rule);
+        .panel-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-muted);
+            padding: 1.75rem 2rem;
+            border-radius: 2px;
         }
-        .sim-section:last-child { border-bottom: none; }
+        @media (max-width: 640px) { .panel-card { padding: 1.25rem 1rem; } }
+
+        .sim-section {
+            padding: 1.4rem 0 2.2rem;
+            border-bottom: 1px solid var(--border-muted);
+        }
+        .sim-section:last-child { border-bottom: none; padding-bottom: 0.5rem; }
         .sim-controls {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.25rem 2rem;
+            gap: 1.1rem 1.8rem;
             align-items: center;
             padding: 0.9rem 1.1rem;
-            background: var(--bg-tint);
-            border: 1px solid var(--rule);
+            background: var(--bg-paper);
+            border: 1px solid var(--border-muted);
             border-radius: 2px;
             margin: 1rem 0;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
         }
         .ctrl-group {
             display: flex;
             flex-direction: column;
             gap: 0.3rem;
-            min-width: 210px;
+            min-width: 200px;
             flex: 1;
         }
         .ctrl-label {
@@ -474,39 +550,39 @@
             font-size: 0.78rem;
             color: var(--ink-muted);
         }
-        input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+        input[type="range"] { accent-color: var(--navy); cursor: pointer; }
         select.acad-select, input.acad-input {
             font-family: var(--font-mono);
-            font-size: 0.82rem;
-            padding: 0.35rem 0.55rem;
-            border: 1px solid var(--rule-strong);
+            font-size: 0.81rem;
+            padding: 0.36rem 0.55rem;
+            border: 1px solid var(--border-strong);
             border-radius: 2px;
-            background: var(--bg-paper);
+            background: var(--bg-panel);
             color: var(--ink-main);
         }
         .preset-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
         .btn-plain {
-            background: var(--bg-paper);
-            border: 1px solid var(--rule-strong);
+            background: var(--bg-panel);
+            border: 1px solid var(--border-strong);
             border-radius: 2px;
-            padding: 0.3rem 0.65rem;
+            padding: 0.32rem 0.68rem;
             font-family: var(--font-mono);
             font-size: 0.76rem;
             color: var(--ink-main);
             cursor: pointer;
         }
-        .btn-plain:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-plain:hover { border-color: var(--navy); color: var(--navy); }
         .btn-primary {
-            background: var(--accent);
-            border: 1px solid var(--accent);
+            background: var(--navy);
+            border: 1px solid var(--navy);
             border-radius: 2px;
-            padding: 0.35rem 0.85rem;
+            padding: 0.36rem 0.88rem;
             font-family: var(--font-mono);
             font-size: 0.78rem;
-            color: #fcfbf9;
+            color: #ffffff;
             cursor: pointer;
         }
-        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-primary:hover { background: var(--navy-hover); }
 
         .readout-strip {
             display: grid;
@@ -516,7 +592,7 @@
         }
         .readout-item {
             padding: 0.6rem 0.8rem;
-            border: 1px solid var(--rule);
+            border: 1px solid var(--border-muted);
             background: var(--bg-paper);
             border-radius: 2px;
         }
@@ -524,21 +600,21 @@
             font-family: var(--font-mono);
             font-size: 0.7rem;
             color: var(--ink-faint);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
         }
         .readout-v {
             font-family: var(--font-mono);
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             font-weight: 500;
             margin-top: 0.15rem;
+            color: var(--ink-main);
         }
 
         .canvas-frame {
             width: 100%;
             height: 360px;
-            border: 1px solid var(--rule-strong);
-            background: #fdfcf9;
+            border: 1px solid var(--border-strong);
+            background: #ffffff;
             position: relative;
         }
         .canvas-frame.sm { height: 290px; }
@@ -573,30 +649,30 @@
         }
         .alert-bar {
             padding: 0.6rem 0.85rem;
-            border-left: 3px solid var(--accent);
-            background: var(--bg-tint);
-            font-size: 0.88rem;
+            border-left: 3px solid var(--navy);
+            background: var(--bg-paper);
+            font-size: 0.86rem;
             margin: 0.75rem 0;
         }
 
         /* =====================================================================
-           PROBLEMS, MATHLOG, REFERENCES
+           CHALLENGES, MATHLOG, REFERENCES
            ===================================================================== */
         .progress-track {
             width: 100%;
             height: 4px;
-            background: var(--rule);
+            background: var(--border-muted);
             margin: 0.75rem 0 1.25rem;
         }
         .progress-fill {
             height: 100%;
-            background: var(--accent);
+            background: var(--navy);
             width: 0%;
             transition: width 0.25s ease;
         }
         .problem-item {
             padding: 1.35rem 0;
-            border-bottom: 1px solid var(--rule);
+            border-bottom: 1px solid var(--border-muted);
         }
         .problem-head {
             display: flex;
@@ -606,30 +682,30 @@
             gap: 0.5rem 1rem;
             margin-bottom: 0.55rem;
         }
-        .problem-title { font-weight: 700; font-size: 1.05rem; margin: 0; }
+        .problem-title { font-weight: 600; font-size: 1.02rem; margin: 0; color: var(--ink-main); }
         textarea.acad-textarea {
             width: 100%;
-            margin-top: 0.6rem;
+            margin-top: 0.55rem;
             padding: 0.7rem 0.85rem;
             font-family: var(--font-mono);
             font-size: 0.82rem;
             line-height: 1.65;
-            background: var(--bg-tint);
-            border: 1px solid var(--rule);
+            background: var(--bg-paper);
+            border: 1px solid var(--border-muted);
             border-radius: 2px;
             color: var(--ink-main);
             resize: vertical;
         }
         textarea.acad-textarea:focus {
             outline: none;
-            border-color: var(--accent);
+            border-color: var(--navy);
             background: #ffffff;
         }
 
         .sub-tabs {
             display: flex;
             gap: 1.25rem;
-            border-bottom: 1px solid var(--rule);
+            border-bottom: 1px solid var(--border-muted);
             margin-bottom: 1.25rem;
         }
         .sub-tab-btn {
@@ -643,14 +719,49 @@
             cursor: pointer;
         }
         .sub-tab-btn.active {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
+            color: var(--navy);
+            border-bottom-color: var(--navy);
+            font-weight: 600;
+        }
+
+        .title-copy-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 0.95rem;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-muted);
+            margin-bottom: 1rem;
+        }
+        .title-copy-text { font-weight: 600; font-size: 0.94rem; }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.25rem;
+        }
+        .filter-btn {
+            background: var(--bg-paper);
+            border: 1px solid var(--border-muted);
+            border-radius: 2px;
+            padding: 0.25rem 0.65rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+            cursor: pointer;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--navy);
+            color: var(--navy);
             font-weight: 600;
         }
 
         .ref-item {
             padding: 1.05rem 0;
-            border-bottom: 1px solid var(--rule);
+            border-bottom: 1px solid var(--border-muted);
         }
         .ref-meta {
             display: flex;
@@ -663,8 +774,8 @@
             font-size: 0.74rem;
             color: var(--ink-faint);
         }
-        .ref-title { font-weight: 600; font-size: 1rem; margin: 0.15rem 0; }
-        .ref-note { font-size: 0.9rem; color: var(--ink-muted); margin: 0.35rem 0 0; }
+        .ref-title { font-weight: 600; font-size: 0.98rem; margin: 0.15rem 0; }
+        .ref-note { font-size: 0.89rem; color: var(--ink-muted); margin: 0.35rem 0 0; }
         .plain-links {
             margin-top: 2rem;
             padding-top: 1.25rem;
@@ -674,16 +785,96 @@
             margin: 0.6rem 0 0;
             padding-left: 1.25rem;
             font-family: var(--font-mono);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
         }
         .plain-links li { margin-bottom: 0.4rem; }
+
+        /* =====================================================================
+           BUILT-IN CO-EDITING STUDIO DRAWER / MODAL
+           ===================================================================== */
+        .studio-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 24, 27, 0.45);
+            z-index: 80;
+            justify-content: flex-end;
+        }
+        .studio-backdrop.open { display: flex; }
+        .studio-drawer {
+            width: 100%;
+            max-width: 680px;
+            height: 100%;
+            background: var(--bg-panel);
+            border-left: 1px solid var(--border-strong);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .studio-header {
+            padding: 1.1rem 1.4rem;
+            border-bottom: 1px solid var(--border-muted);
+            background: var(--bg-paper);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .studio-header h2 {
+            margin: 0;
+            font-family: var(--font-serif-ja);
+            font-size: 1.12rem;
+            color: var(--navy);
+        }
+        .studio-body {
+            padding: 1.25rem 1.4rem 2.5rem;
+            overflow-y: auto;
+            flex: 1;
+            font-size: 0.9rem;
+        }
+        .studio-box {
+            padding: 0.95rem 1.1rem;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-muted);
+            margin-bottom: 1.25rem;
+            border-radius: 2px;
+        }
+        .form-row {
+            margin-bottom: 0.9rem;
+        }
+        .form-row label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            margin-bottom: 0.3rem;
+        }
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+        }
+        @media (max-width: 560px) { .form-grid-2 { grid-template-columns: 1fr; } }
+        .preview-box {
+            padding: 0.9rem 1.1rem;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-paper);
+            min-height: 80px;
+            margin-top: 0.5rem;
+            border-radius: 2px;
+        }
+        .status-line {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            margin-top: 0.65rem;
+            color: var(--navy);
+        }
 
         #toast {
             position: fixed;
             bottom: 1.25rem;
             right: 1.25rem;
             background: var(--ink-main);
-            color: var(--bg-paper);
+            color: #ffffff;
             padding: 0.55rem 0.95rem;
             font-family: var(--font-mono);
             font-size: 0.78rem;
@@ -691,16 +882,17 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s ease;
-            z-index: 100;
+            z-index: 120;
         }
         #toast.show { opacity: 1; }
 
         @media print {
             body { background: #ffffff !important; color: #000000 !important; font-size: 10.5pt !important; line-height: 1.65 !important; }
-            .site-header, .toc-aside, .mobile-toc, #toast, .no-print,
+            .site-header, .toc-aside, .mobile-toc, #toast, .no-print, .studio-backdrop,
             #tab-sim, #tab-problems, #tab-mathlog, #tab-refs { display: none !important; }
             #tab-paper { display: block !important; }
             .paper-shell { display: block !important; max-width: 100% !important; padding: 0 !important; }
+            .article-paper { border: none !important; padding: 0 !important; }
             .math-env { break-inside: avoid; background: #f7f7f7 !important; }
             details.proof { display: block !important; }
             table.booktabs { min-width: 0 !important; font-size: 9pt !important; }
@@ -720,22 +912,27 @@
             <div class="header-top">
                 <div>
                     <h1 class="site-title">
-                        <span data-lang="ja">フロンティアへの挑戦：ハイパー演算における一般化微積分学の構築</span>
-                        <span data-lang="en">Challenge to the Frontier: Generalized Calculus on Hyperoperations</span>
+                        <span data-lang="ja">フロンティアへの挑戦</span>
+                        <span data-lang="en">Challenge to the Frontier</span>
                     </h1>
-                    <p class="site-subtitle">Working Paper v1.1 — 2026-12</p>
+                    <p class="site-subtitle">
+                        <span data-lang="ja">ハイパー演算における一般化微積分学の構築 — Working Paper v1.1</span>
+                        <span data-lang="en">Constructing Generalized Calculus on Hyperoperations — Working Paper v1.1</span>
+                    </p>
                 </div>
                 <div class="header-utils">
                     <div class="lang-toggle" aria-label="Language Switcher">
-                        <span>[</span>
                         <button id="lang-ja" class="lang-btn active" onclick="setLang('ja')">JP</button>
                         <span>|</span>
                         <button id="lang-en" class="lang-btn" onclick="setLang('en')">EN</button>
-                        <span>]</span>
                     </div>
                     <button class="util-btn" onclick="printPaper()">
-                        <span data-lang="ja">PDF出力</span>
-                        <span data-lang="en">Print PDF</span>
+                        <span data-lang="ja">PDF / 印刷</span>
+                        <span data-lang="en">PDF / Print</span>
+                    </button>
+                    <button class="util-btn studio-trigger" onclick="openStudio()">
+                        <span data-lang="ja">編集 / Edit</span>
+                        <span data-lang="en">Edit / Co-Edit</span>
                     </button>
                 </div>
             </div>
@@ -748,7 +945,7 @@
                     <span data-lang="ja">シミュレーション</span><span data-lang="en">Simulations</span>
                 </button>
                 <button class="tab-btn" data-tab="problems" onclick="switchTab('problems')">
-                    <span data-lang="ja">課題</span><span data-lang="en">Problems</span>
+                    <span data-lang="ja">課題</span><span data-lang="en">Challenges</span>
                 </button>
                 <button class="tab-btn" data-tab="mathlog" onclick="switchTab('mathlog')">
                     <span>Mathlog</span>
@@ -771,34 +968,35 @@
                     <span data-lang="ja">目次 — Contents</span>
                     <span data-lang="en">Contents</span>
                 </div>
-                <ul class="toc-list">
+                <ul class="toc-list" id="desktop-toc-list">
                     <li><a href="#sec-meta"><span data-lang="ja">概要・改訂履歴</span><span data-lang="en">Abstract &amp; Changelog</span></a></li>
-                    <li><a href="#sec-ch1"><span data-lang="ja">第1章 統一生成子と一般化微分</span><span data-lang="en">1. Unified Hyper-Generators</span></a></li>
-                    <li><a href="#sec-ch2"><span data-lang="ja">第2章 素朴差分商と3つの世界</span><span data-lang="en">2. Naive Quotient &amp; Three Worlds</span></a></li>
-                    <li><a href="#sec-ch3"><span data-lang="ja">第3章 無限階層の奇偶交替則</span><span data-lang="en">3. Infinite Parity Alternation</span></a></li>
-                    <li><a href="#sec-ch4"><span data-lang="ja">第4章 一般化積分と基本定理</span><span data-lang="en">4. Generalized Integration</span></a></li>
-                    <li><a href="#sec-ch5"><span data-lang="ja">第5章 高階微分・固有関数・展開</span><span data-lang="en">5. Higher Derivatives &amp; Taylor</span></a></li>
-                    <li><a href="#sec-ch6"><span data-lang="ja">第6章 微分幾何化と接続1形式</span><span data-lang="en">6. Connection 1-Forms</span></a></li>
-                    <li><a href="#sec-ch7"><span data-lang="ja">第7章 Kneser公理とRobbins近似</span><span data-lang="en">7. Kneser &amp; Robbins Solver</span></a></li>
+                    <li><a href="#sec-1"><span data-lang="ja">§1 統一生成子と一般化微分</span><span data-lang="en">§1 Unified Hyper-Generators</span></a></li>
+                    <li><a href="#sec-2"><span data-lang="ja">§2 素朴差分商と3つの世界</span><span data-lang="en">§2 Naive Quotient &amp; 3 Worlds</span></a></li>
+                    <li><a href="#sec-3"><span data-lang="ja">§3 定義域切断と奇偶交替則</span><span data-lang="en">§3 Parity Alternation</span></a></li>
+                    <li><a href="#sec-4"><span data-lang="ja">§4 一般化積分と高階微積分</span><span data-lang="en">§4 Integration &amp; Higher Calculus</span></a></li>
+                    <li><a href="#sec-5"><span data-lang="ja">§5 微分幾何化と接続1形式</span><span data-lang="en">§5 Connection 1-Forms</span></a></li>
+                    <li><a href="#sec-6"><span data-lang="ja">§6 Kneser公理とRobbins近似</span><span data-lang="en">§6 Kneser &amp; Robbins Solver</span></a></li>
+                    <li><a href="#sec-7"><span data-lang="ja">§7 未解決課題と次期目標</span><span data-lang="en">§7 Open Problems</span></a></li>
+                    <!-- DYNAMIC_TOC_END -->
                 </ul>
             </aside>
 
-            <main id="paper-main">
+            <main id="paper-main" class="article-paper">
                 <details class="mobile-toc no-print">
                     <summary><span data-lang="ja">目次を開く</span><span data-lang="en">Table of Contents</span></summary>
-                    <ul>
+                    <ul id="mobile-toc-list">
                         <li><a href="#sec-meta"><span data-lang="ja">概要・改訂履歴</span><span data-lang="en">Abstract &amp; Changelog</span></a></li>
-                        <li><a href="#sec-ch1"><span data-lang="ja">第1章 統一生成子と一般化微分</span><span data-lang="en">1. Unified Hyper-Generators</span></a></li>
-                        <li><a href="#sec-ch2"><span data-lang="ja">第2章 素朴差分商と3つの世界</span><span data-lang="en">2. Naive Quotient &amp; Three Worlds</span></a></li>
-                        <li><a href="#sec-ch3"><span data-lang="ja">第3章 無限階層の奇偶交替則</span><span data-lang="en">3. Infinite Parity Alternation</span></a></li>
-                        <li><a href="#sec-ch4"><span data-lang="ja">第4章 一般化積分と基本定理</span><span data-lang="en">4. Generalized Integration</span></a></li>
-                        <li><a href="#sec-ch5"><span data-lang="ja">第5章 高階微分・固有関数・展開</span><span data-lang="en">5. Higher Derivatives &amp; Taylor</span></a></li>
-                        <li><a href="#sec-ch6"><span data-lang="ja">第6章 微分幾何化と接続1形式</span><span data-lang="en">6. Connection 1-Forms</span></a></li>
-                        <li><a href="#sec-ch7"><span data-lang="ja">第7章 Kneser公理とRobbins近似</span><span data-lang="en">7. Kneser &amp; Robbins Solver</span></a></li>
+                        <li><a href="#sec-1"><span data-lang="ja">§1 統一生成子と一般化微分</span><span data-lang="en">§1 Unified Hyper-Generators</span></a></li>
+                        <li><a href="#sec-2"><span data-lang="ja">§2 素朴差分商と3つの世界</span><span data-lang="en">§2 Naive Quotient &amp; 3 Worlds</span></a></li>
+                        <li><a href="#sec-3"><span data-lang="ja">§3 定義域切断と奇偶交替則</span><span data-lang="en">§3 Parity Alternation</span></a></li>
+                        <li><a href="#sec-4"><span data-lang="ja">§4 一般化積分と高階微積分</span><span data-lang="en">§4 Integration &amp; Higher Calculus</span></a></li>
+                        <li><a href="#sec-5"><span data-lang="ja">§5 微分幾何化と接続1形式</span><span data-lang="en">§5 Connection 1-Forms</span></a></li>
+                        <li><a href="#sec-6"><span data-lang="ja">§6 Kneser公理とRobbins近似</span><span data-lang="en">§6 Kneser &amp; Robbins Solver</span></a></li>
+                        <li><a href="#sec-7"><span data-lang="ja">§7 未解決課題と次期目標</span><span data-lang="en">§7 Open Problems</span></a></li>
                     </ul>
                 </details>
 
-                <!-- Paper Header (Title, Subtitle, Version, Date only - NO Author) -->
+                <!-- Paper Header -->
                 <section id="sec-meta" class="chapter">
                     <div class="meta-block">
                         <div class="meta-kicker">Working Paper v1.1</div>
@@ -808,25 +1006,25 @@
                         </h1>
                         <p class="paper-sub">
                             <span data-lang="ja">ハイパー演算における一般化微積分学の構築：生成子共役微分・素朴差分商の乖離・無限奇偶交替則・接続の階層理論</span>
-                            <span data-lang="en">Generalized Calculus on Hyperoperations: Generator-Conjugate Derivatives, Naive Quotient Splitting, Infinite Parity Alternation, and Connection 1-Forms</span>
+                            <span data-lang="en">Constructing Generalized Calculus on Hyperoperations: Generator-Conjugate Derivatives, Naive Quotient Splitting, Infinite Parity Alternation, and Connection 1-Forms</span>
                         </p>
-                        <div class="meta-line">Working Paper v1.1 ｜ 2026-12</div>
+                        <div class="meta-line">Working Paper v1.1 ｜ 2026-12 ｜ <a href="https://vrnz496.github.io/-/">https://vrnz496.github.io/-/</a></div>
                     </div>
 
                     <div class="meta-grid">
                         <div class="meta-box">
                             <h3><span data-lang="ja">改訂履歴 (Changelog)</span><span data-lang="en">Changelog</span></h3>
                             <ul data-lang="ja">
-                                <li><strong>v1.1 (2026-12)</strong>：全自然数階層 $n \ge 3$ の奇偶交替と負の整数格子ロックを完全証明（定理 4）。第6章を新設し、接続1形式の階層漸化式（定理 6）と偶数階層スペクトル分解（定理 7）を確立。</li>
+                                <li><strong>v1.1 (2026-12)</strong>：全自然数階層 $n \ge 3$ の奇偶交替と負の整数格子ロックを完全証明（定理 3.1）。§5 を新設し、接続1形式の階層漸化式（定理 5.1）と偶数階層スペクトル分解（定理 5.2）を確立。ダイレクト共同編集スタジオを統合。</li>
                                 <li><strong>v1.0 (2026-12)</strong>：統一生成子 $H_{n,\alpha}$、基本定理群、素朴差分商の厳密帰着・ゲージ歪み崩壊定理、$(n,\alpha)$-積分、Robbins近似を統合。</li>
                             </ul>
                             <ul data-lang="en">
-                                <li><strong>v1.1 (2026-12)</strong>: Complete inductive proof of Infinite Parity Alternation and Negative Integer Lattice Lock for all $n \ge 3$ (Theorem 4). Added Chapter 6 establishing the Connection 1-Form Cohomology Recurrence (Theorem 6) and Even-Level Spectral Decomposition (Theorem 7).</li>
+                                <li><strong>v1.1 (2026-12)</strong>: Complete inductive proof of Infinite Parity Alternation and Negative Integer Lattice Lock for all $n \ge 3$ (Theorem 3.1). Added §5 establishing the Connection 1-Form Cohomology Recurrence (Theorem 5.1) and Even-Level Spectral Decomposition (Theorem 5.2).</li>
                                 <li><strong>v1.0 (2026-12)</strong>: Unified hyper-generator $H_{n,\alpha}$, fundamental theorems, naive quotient reduction &amp; gauge distortion collapse, $(n,\alpha)$-integration, and Robbins approximation.</li>
                             </ul>
                         </div>
                         <div class="meta-box">
-                            <h3><span data-lang="ja">6段階ロードマップ</span><span data-lang="en">6-Phase Roadmap</span></h3>
+                            <h3><span data-lang="ja">6段階研究計画</span><span data-lang="en">6-Phase Roadmap</span></h3>
                             <ol data-lang="ja">
                                 <li>統一生成子 $H_{n,\alpha}, L_{n,\alpha}$ の公理的定義と一意性確定</li>
                                 <li>自然な加法 $\oplus_{n,\alpha}$ の構築と基本定理の証明</li>
@@ -847,30 +1045,29 @@
                     </div>
                 </section>
 
-                <!-- CHAPTER 1 -->
-                <section id="sec-ch1" class="chapter">
+                <!-- SECTION 1 -->
+                <section id="sec-1" class="chapter">
                     <h2 class="ch-title">
-                        <span data-lang="ja">第1章　統一ハイパー生成子と一般化微分</span>
-                        <span data-lang="en">Chapter 1. Unified Hyper-Generators &amp; Generalized Calculus</span>
+                        <span data-lang="ja">§1　統一ハイパー生成子と一般化微分</span>
+                        <span data-lang="en">§1. Unified Hyper-Generator &amp; Generalized Derivative</span>
                     </h2>
-
                     <p data-lang="ja">
-                        通常微分（第1階層：加法）と乗法微分（第2階層：乗法）をテトレーション（第3階層）、ペンテーション（第4階層）、および任意の自然数階層 $n \in \mathbb{N}$ へ統一的に拡張するため、1つ下位の反復作用素 $\mathcal{F}_{n-1,\alpha}$ と単位元 $e_{n-1}$ による連続反復として統一生成子を定義する。
+                        通常の微分 $f'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}$（第1階層：加法）と乗法微分 $f^*(x) = \lim_{h \to 0} (f(x+h)/f(x))^{1/h} = \exp(f'(x)/f(x))$（第2階層：乗法）を、テトレーション（第3階層）、ペンテーション（第4階層）、および任意の自然数階層 $n$ のハイパー演算へ統一的に拡張する。
                     </p>
                     <p data-lang="en">
-                        To unify standard additive calculus (level 1) and multiplicative calculus (level 2) across tetration (level 3), pentation (level 4), and all natural levels $n \in \mathbb{N}$, we define unified hyper-generators via continuous iteration of the lower-level operator $\mathcal{F}_{n-1,\alpha}$ starting from the identity element $e_{n-1}$.
+                        We unify ordinary differentiation $f'(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$ (level 1: addition) and multiplicative differentiation $f^*(x) = \lim_{h\to 0}(f(x+h)/f(x))^{1/h} = \exp(f'(x)/f(x))$ (level 2: multiplication) into a single framework valid across tetration ($n=3$), pentation ($n=4$), and arbitrary natural levels $n$.
                     </p>
 
                     <div class="math-env def">
                         <span class="env-head">
-                            <span data-lang="ja">定義 1.1（統一ハイパー生成子と自然な演算）</span>
-                            <span data-lang="en">Definition 1.1 (Unified Hyper-Generators &amp; Natural Operations).</span>
+                            <span data-lang="ja">定義 1.1（統一ハイパー生成子と一般化微分）</span>
+                            <span data-lang="en">Definition 1.1 (Unified Hyper-Generator &amp; Generalized Derivative).</span>
                         </span>
-                        <p data-lang="ja">アーベル型反復方程式 $H_{n,\alpha}(z+1) = \mathcal{F}_{n-1,\alpha}(H_{n,\alpha}(z))$、初期条件 $H_{n,\alpha}(0) = e_{n-1}$ の最大開区間 $J_{n,\alpha} \subseteq \mathbb{R}$ 上での狭義単調増加な実解析的主解を<strong>第 $n$ 階層生成子</strong> $H_{n,\alpha}(z) = \mathcal{F}_{n-1,\alpha}^{\circ z}(e_{n-1}) : J_{n,\alpha} \xrightarrow{\sim} I_{n,\alpha}$ とし、逆写像を $L_{n,\alpha} := H_{n,\alpha}^{-1}$ と定める。値域 $I_{n,\alpha}$ 上の自然な加法 $\oplus_{n,\alpha}$、減法 $\ominus_{n,\alpha}$、スカラー倍 $\odot_{n,\alpha}$ を次で定義する：</p>
-                        <p data-lang="en">Let $H_{n,\alpha}(z) = \mathcal{F}_{n-1,\alpha}^{\circ z}(e_{n-1}) : J_{n,\alpha} \xrightarrow{\sim} I_{n,\alpha}$ be the strictly increasing real-analytic principal solution to $H_{n,\alpha}(z+1) = \mathcal{F}_{n-1,\alpha}(H_{n,\alpha}(z))$ with $H_{n,\alpha}(0) = e_{n-1}$, and let $L_{n,\alpha} := H_{n,\alpha}^{-1}$. Define natural addition, subtraction, and scalar multiplication on $I_{n,\alpha}$ (whenever the argument lies in $J_{n,\alpha}$) by:</p>
+                        <p data-lang="ja">アーベル型反復方程式 $H_{n,\alpha}(z+1) = \mathcal{F}_{n-1,\alpha}(H_{n,\alpha}(z))$、初期条件 $H_{n,\alpha}(0) = e_{n-1}$ の最大開区間 $J_{n,\alpha} \subseteq \mathbb{R}$ 上での狭義単調増加な実解析的主解を<strong>第 $n$ 階層生成子</strong> $H_{n,\alpha}(z) : J_{n,\alpha} \xrightarrow{\sim} I_{n,\alpha}$ とし、逆写像を $L_{n,\alpha} := H_{n,\alpha}^{-1}$ と定める。自然な加法 $\oplus_{n,\alpha}$ とスカラー倍 $\odot_{n,\alpha}$ を</p>
+                        <p data-lang="en">Let $H_{n,\alpha}(z) : J_{n,\alpha} \xrightarrow{\sim} I_{n,\alpha}$ be the strictly increasing real-analytic principal solution to the Abelian inverse equation $H_{n,\alpha}(z+1) = \mathcal{F}_{n-1,\alpha}(H_{n,\alpha}(z))$ with $H_{n,\alpha}(0) = e_{n-1}$, and set $L_{n,\alpha} := H_{n,\alpha}^{-1}$. Define natural addition $\oplus_{n,\alpha}$ and scalar multiplication $\odot_{n,\alpha}$ by</p>
                         $$u \oplus_{n,\alpha} v := H_{n,\alpha}\!\left(L_{n,\alpha}(u) + L_{n,\alpha}(v)\right), \qquad c \odot_{n,\alpha} u := H_{n,\alpha}\!\left(c \cdot L_{n,\alpha}(u)\right)$$
-                        <p data-lang="ja">さらに、<strong>第 $n$ 階層一般化微分</strong> $D_{n,\alpha} f(x)$ を次で定義する：</p>
-                        <p data-lang="en">The <em>level-$n$ generalized derivative</em> $D_{n,\alpha} f(x)$ is defined as:</p>
+                        <p data-lang="ja">と定め、<strong>第 $n$ 階層一般化微分</strong> $D_{n,\alpha} f(x)$ を次で定義する：</p>
+                        <p data-lang="en">and define the <em>level-$n$ generalized derivative</em> $D_{n,\alpha} f(x)$ as:</p>
                         $$D_{n,\alpha} f(x) := \lim_{h \to 0} H_{n,\alpha}\!\left(\frac{L_{n,\alpha}(f(x+h)) - L_{n,\alpha}(f(x))}{h}\right) = H_{n,\alpha}\!\left(\frac{d}{dx}\,L_{n,\alpha}(f(x))\right)$$
                     </div>
 
@@ -896,11 +1093,11 @@
 
                     <div class="math-env thm">
                         <span class="env-head">
-                            <span data-lang="ja">定理 1（基本性質パッケージ）</span>
-                            <span data-lang="en">Theorem 1 (Basic Properties Package).</span>
+                            <span data-lang="ja">定理 1.1（基本性質パッケージ）</span>
+                            <span data-lang="en">Theorem 1.1 (Basic Properties Package).</span>
                         </span>
                         <ol data-lang="ja">
-                            <li><strong>ベクトル空間構造</strong>：$J_{n,\alpha} = \mathbb{R}$ のとき $(I_{n,\alpha}, \oplus_{n,\alpha}, \odot_{n,\alpha})$ は $e_{n-1}$ を零元とする1次元実ベクトル空間をなす。</li>
+                            <li><strong>既存微分の包含</strong>：$n=1$ で通常微分 $f'(x)$、$n=2$ で底 $\alpha$ に依存しない乗法微分 $\exp(f'(x)/f(x))$ に一致する。</li>
                             <li><strong>線形性の回復</strong>：$D_{n,\alpha}(f \oplus_{n,\alpha} g) = D_{n,\alpha} f \oplus_{n,\alpha} D_{n,\alpha} g$、$D_{n,\alpha}(c \odot_{n,\alpha} f) = c \odot_{n,\alpha} D_{n,\alpha} f$。</li>
                             <li><strong>定数関数の消滅</strong>：任意の定数 $C \in I_{n,\alpha}$ に対し $D_{n,\alpha} C = e_{n-1}$（$n=1$ で $0$、$n \ge 2$ で $1$）。</li>
                             <li><strong>底の抽出公式</strong>：$f(x) = H_{n,\alpha}(cx + d)$ に対し $D_{n,\alpha} f(x) = c \odot_{n,\alpha} \alpha$。特に $D_{n,\alpha}(H_{n,\alpha}(x)) = \alpha$（$n \ge 2$）。</li>
@@ -908,28 +1105,28 @@
                             <li><strong>タワー上昇不変性</strong>：$D_{n,\alpha}\!\left(\mathcal{F}_{n-1,\alpha}(f(x))\right) = D_{n,\alpha} f(x)$。</li>
                         </ol>
                         <ol data-lang="en">
-                            <li><strong>Vector space structure</strong>: When $J_{n,\alpha} = \mathbb{R}$, $(I_{n,\alpha}, \oplus_{n,\alpha}, \odot_{n,\alpha})$ forms a 1-dimensional real vector space with zero element $e_{n-1}$.</li>
+                            <li><strong>Containment of classical calculi</strong>: $n=1$ recovers ordinary differentiation $f'(x)$; $n=2$ recovers base-independent multiplicative differentiation $\exp(f'(x)/f(x))$.</li>
                             <li><strong>Linearity</strong>: $D_{n,\alpha}(f \oplus_{n,\alpha} g) = D_{n,\alpha} f \oplus_{n,\alpha} D_{n,\alpha} g$ and $D_{n,\alpha}(c \odot_{n,\alpha} f) = c \odot_{n,\alpha} D_{n,\alpha} f$.</li>
-                            <li><strong>Constant annihilation</strong>: $D_{n,\alpha} C = e_{n-1}$ for any constant $C \in I_{n,\alpha}$ ($0$ for $n=1$, and $1$ for $n \ge 2$).</li>
+                            <li><strong>Vanishing on constants</strong>: $D_{n,\alpha} C = e_{n-1}$ for any constant $C \in I_{n,\alpha}$ ($0$ for $n=1$, $1$ for $n \ge 2$).</li>
                             <li><strong>Base extraction</strong>: For $f(x) = H_{n,\alpha}(cx+d)$, $D_{n,\alpha} f(x) = c \odot_{n,\alpha} \alpha$; in particular $D_{n,\alpha}(H_{n,\alpha}(x)) = \alpha$ ($n \ge 2$).</li>
                             <li><strong>Chain rule</strong>: $D_{n,\alpha}(f \circ g)(x) = g'(x) \odot_{n,\alpha} D_{n,\alpha} f(g(x))$.</li>
-                            <li><strong>Tower-shift invariance</strong>: $D_{n,\alpha}\!\left(\mathcal{F}_{n-1,\alpha}(f(x))\right) = D_{n,\alpha} f(x)$.</li>
+                            <li><strong>Tower-climb invariance</strong>: $D_{n,\alpha}\!\left(\mathcal{F}_{n-1,\alpha}(f(x))\right) = D_{n,\alpha} f(x)$.</li>
                         </ol>
                         <details class="proof">
                             <summary><span data-lang="ja">証明</span><span data-lang="en">Proof.</span></summary>
                             <div class="proof-body">
                                 <p data-lang="ja">1〜5 は $L_{n,\alpha} \circ H_{n,\alpha} = \mathrm{id}$ および通常微分の線形性・連鎖律から従う。6 について、$H_{n,\alpha}(z+1) = \mathcal{F}_{n-1,\alpha}(H_{n,\alpha}(z))$ に $z = L_{n,\alpha}(y)$ を代入して $L_{n,\alpha}$ を施すと $L_{n,\alpha}(\mathcal{F}_{n-1,\alpha}(y)) = L_{n,\alpha}(y) + 1$ を得る。両辺を $x$ で微分すれば定数 $+1$ が消滅する。<span class="qed">$\square$</span></p>
-                                <p data-lang="en">Properties 1–5 follow directly from $L_{n,\alpha} \circ H_{n,\alpha} = \mathrm{id}$ and the linearity and chain rule of ordinary differentiation. For 6, substituting $z = L_{n,\alpha}(y)$ into $H_{n,\alpha}(z+1) = \mathcal{F}_{n-1,\alpha}(H_{n,\alpha}(z))$ and applying $L_{n,\alpha}$ gives $L_{n,\alpha}(\mathcal{F}_{n-1,\alpha}(y)) = L_{n,\alpha}(y) + 1$; differentiating with respect to $x$ annihilates $+1$.<span class="qed">$\square$</span></p>
+                                <p data-lang="en">Properties 1–5 follow from $L_{n,\alpha} \circ H_{n,\alpha} = \mathrm{id}$ and the linearity and chain rule of ordinary differentiation. For 6, substituting $z = L_{n,\alpha}(y)$ into $H_{n,\alpha}(z+1) = \mathcal{F}_{n-1,\alpha}(H_{n,\alpha}(z))$ and applying $L_{n,\alpha}$ yields $L_{n,\alpha}(\mathcal{F}_{n-1,\alpha}(y)) = L_{n,\alpha}(y) + 1$; differentiating with respect to $x$ annihilates $+1$.<span class="qed">$\square$</span></p>
                             </div>
                         </details>
                     </div>
                 </section>
 
-                <!-- CHAPTER 2 -->
-                <section id="sec-ch2" class="chapter">
+                <!-- SECTION 2 -->
+                <section id="sec-2" class="chapter">
                     <h2 class="ch-title">
-                        <span data-lang="ja">第2章　素朴なハイパー差分商の帰着と「3つの世界」</span>
-                        <span data-lang="en">Chapter 2. Resolution of the Naive Hyper-Difference Quotient at $n=3$</span>
+                        <span data-lang="ja">§2　素朴なハイパー差分商と第3階層「3つの世界」の分裂</span>
+                        <span data-lang="en">§2. Naive Hyper-Difference Quotient &amp; Three Worlds Splitting at $n=3$</span>
                     </h2>
                     <p data-lang="ja">
                         第3演算 $a^b$ は非可換であり、単位元 $1$ は右単位元のみ（$a^1=a$、$1^a \neq a$）である。そのため左逆演算 $f(x+h)^{1/f(x)}$ は $h \to 0$ で $1$ に収束せず破綻する。唯一非自明に収束し得る素朴な第3階層差分商は、右逆演算 $\log_{f(x)}$ とスーパー冪根 $\operatorname{ssrt}_h$ を組んだ $L_3^{\mathrm{naive}} f(x) := \lim_{h \to 0} \operatorname{ssrt}_h(\log_{f(x)} f(x+h))$ である。
@@ -940,8 +1137,8 @@
 
                     <div class="math-env thm">
                         <span class="env-head">
-                            <span data-lang="ja">定理 2（素朴な第3階層差分商の厳密帰着）</span>
-                            <span data-lang="en">Theorem 2 (Exact Reduction of Naive 3rd-Order Difference Quotient).</span>
+                            <span data-lang="ja">定理 2.1（素朴な第3階層差分商の厳密帰着）</span>
+                            <span data-lang="en">Theorem 2.1 (Exact Reduction of Naive 3rd-Order Difference Quotient).</span>
                         </span>
                         <p data-lang="ja">$f(x) > 1$ が微分可能であり、連続テトレーション $H_{3,g}(h) = g \uparrow\uparrow h$ が $h=0$ 近傍で $C^1$ 級かつ $H_{3,g}(0) = 1$ を満たすとする。特性傾き $\psi_3(g) := \left.\frac{\partial}{\partial h}(g \uparrow\uparrow h)\right|_{h=0} = 1/\operatorname{slog}'_g(1)$ に対し、局所可逆な範囲で次が成立する：</p>
                         <p data-lang="en">Let $f(x) > 1$ be differentiable and $H_{3,g}(h) = g \uparrow\uparrow h$ be $C^1$ near $h=0$ with $H_{3,g}(0)=1$. With characteristic slope $\psi_3(g) := \left.\frac{\partial}{\partial h}(g \uparrow\uparrow h)\right|_{h=0} = 1/\operatorname{slog}'_g(1)$, we have:</p>
@@ -980,7 +1177,7 @@
                                     <td><span data-lang="ja">破綻</span><span data-lang="en">Fails</span></td>
                                 </tr>
                                 <tr class="row-highlight">
-                                    <td><strong><span data-lang="ja">世界 III（共役 $D_{3,\alpha}$）</span><span data-lang="en">World III (Conjugated $D_{3,\alpha}$)</span></strong></td>
+                                    <td><strong><span data-lang="ja">世界 III（共役 $D_{3,\alpha}$）</span><span data-lang="en">World III (Conjugate $D_{3,\alpha}$)</span></strong></td>
                                     <td>$H_{3,\alpha}((\operatorname{slog}_\alpha f)')$</td><td>$1$</td>
                                     <td><strong>$\alpha$</strong></td>
                                     <td><strong><span data-lang="ja">成立</span><span data-lang="en">Holds</span></strong></td>
@@ -991,14 +1188,14 @@
 
                     <div class="math-env thm">
                         <span class="env-head">
-                            <span data-lang="ja">定理 3（ゲージ歪みの超指数崩壊定理）</span>
-                            <span data-lang="en">Theorem 3 (Super-Exponential Decay of Gauge Distortion).</span>
+                            <span data-lang="ja">定理 2.2（ゲージ歪みの超指数崩壊定理）</span>
+                            <span data-lang="en">Theorem 2.2 (Super-Exponential Collapse of Gauge Distortion).</span>
                         </span>
                         <p data-lang="ja">ゲージ歪み因子 $J_{3,\alpha}(y) := y \ln y \cdot \operatorname{slog}'_\alpha(y)$（$y > 1$）は次を満たす：</p>
                         <p data-lang="en">The gauge distortion factor $J_{3,\alpha}(y) := y \ln y \cdot \operatorname{slog}'_\alpha(y)$ ($y > 1$) satisfies:</p>
                         $$J_{3,\alpha}(\alpha^y) = \frac{J_{3,\alpha}(y)}{\ln y}$$
                         <p data-lang="ja">ゆえにいかなる定数正規化を施しても、素朴差分商 $\log_{f(x)} f(x+h)$ は共役微分 $D_{3,\alpha}$ に帰着しない。</p>
-                        <p data-lang="en">Hence no constant normalization can reduce the naive quotient $\log_{f(x)} f(x+h)$ to the conjugated derivative $D_{3,\alpha}$.</p>
+                        <p data-lang="en">Hence no constant normalization can reduce the naive quotient $\log_{f(x)} f(x+h)$ to the conjugate derivative $D_{3,\alpha}$.</p>
                         <details class="proof">
                             <summary><span data-lang="ja">証明</span><span data-lang="en">Proof.</span></summary>
                             <div class="proof-body">
@@ -1009,23 +1206,23 @@
                     </div>
                 </section>
 
-                <!-- CHAPTER 3 -->
-                <section id="sec-ch3" class="chapter">
+                <!-- SECTION 3 -->
+                <section id="sec-3" class="chapter">
                     <h2 class="ch-title">
-                        <span data-lang="ja">第3章　無限階層の奇偶交替則と負の整数格子ロック</span>
-                        <span data-lang="en">Chapter 3. Odd-Even Alternation &amp; Negative Integer Lattice Lock</span>
+                        <span data-lang="ja">§3　定義域切断・奇偶交替則・負の整数格子ロック</span>
+                        <span data-lang="en">§3. Domain Cutoffs, Odd-Even Alternation &amp; Negative Integer Lattice Lock</span>
                     </h2>
                     <p data-lang="ja">
-                        第3階層生成子 $H_{3,\alpha}$ は $z \to -2^+$ で $-\infty$ に発散するため、定義域が $(-2, +\infty) \xrightarrow{\sim} \mathbb{R}$ に切断され、実数値微分には減少速度の臨界障壁 $\operatorname{slog}'_\alpha(f) f' > -2$ が課される。しかし全自然数階層を追跡すると、厳密な奇偶交替サイクルが成立する。
+                        第3階層生成子 $H_{3,\alpha}$ は $z \to -2^+$ で $-\infty$ に発散するため、定義域が $(-2, +\infty) \xrightarrow{\sim} \mathbb{R}$ に切断され、実数値微分には減少速度の臨界障壁 $\operatorname{slog}'_\alpha(f) f' > -2$ が課される。しかし実反発不動点 $y^*_3 \in (-2,-1)$ の存在により第4階層ペンテーションでは $H_{4,\alpha}: \mathbb{R} \xrightarrow{\sim} (y^*_3, \infty)$ と大域性が回復し、全自然数階層で厳密な奇偶交替サイクルが成立する。
                     </p>
                     <p data-lang="en">
-                        Because $H_{3,\alpha}(z) \to -\infty$ as $z \to -2^+$, its domain is truncated to $(-2, +\infty) \xrightarrow{\sim} \mathbb{R}$, imposing a critical decay-rate barrier $\operatorname{slog}'_\alpha(f) f' > -2$ for real-valued derivatives. Across all natural levels, an exact odd-even alternation cycle emerges.
+                        Because $H_{3,\alpha}(z) \to -\infty$ as $z \to -2^+$, its domain is truncated to $(-2, +\infty) \xrightarrow{\sim} \mathbb{R}$, imposing a decay-rate barrier $\operatorname{slog}'_\alpha(f) f' > -2$ for real-valued derivatives. However, a real repelling fixed point $y^*_3 \in (-2,-1)$ restores a global domain $H_{4,\alpha}: \mathbb{R} \xrightarrow{\sim} (y^*_3, \infty)$ at level 4 (pentation), initiating an exact odd-even alternation across all natural levels.
                     </p>
 
                     <div class="math-env thm">
                         <span class="env-head">
-                            <span data-lang="ja">定理 4（負の整数格子ロックと奇偶交替の普遍則）</span>
-                            <span data-lang="en">Theorem 4 (Negative Integer Lattice Lock &amp; Universal Parity Alternation).</span>
+                            <span data-lang="ja">定理 3.1（負の整数格子ロックと奇偶交替の普遍則）</span>
+                            <span data-lang="en">Theorem 3.1 (Negative Integer Lattice Lock &amp; Universal Parity Alternation).</span>
                         </span>
                         <p data-lang="ja">底 $\alpha \ge e$ に対し、各階層 $n \ge 2$ の生成子 $H_{n,\alpha}$ が連続・狭義単調増加で $H_{n,\alpha}(0)=1, H_{n,\alpha}(1)=\alpha$ を満たすとする。任意の $m \ge 1$ に対し以下が成立する：</p>
                         <p data-lang="en">For $\alpha \ge e$, suppose each $H_{n,\alpha}$ ($n \ge 2$) is continuous and strictly increasing with $H_{n,\alpha}(0)=1, H_{n,\alpha}(1)=\alpha$. Then for every $m \ge 1$:</p>
@@ -1055,17 +1252,17 @@
                     </div>
                 </section>
 
-                <!-- CHAPTER 4 -->
-                <section id="sec-ch4" class="chapter">
+                <!-- SECTION 4 -->
+                <section id="sec-4" class="chapter">
                     <h2 class="ch-title">
-                        <span data-lang="ja">第4章　一般化積分と微積分学の基本定理</span>
-                        <span data-lang="en">Chapter 4. Generalized Integration &amp; Fundamental Theorem of Calculus</span>
+                        <span data-lang="ja">§4　一般化積分・固有関数・ライプニッツ則・テイラー展開</span>
+                        <span data-lang="en">§4. Generalized Integration, Eigenfunctions, Leibniz Rule &amp; Taylor Series</span>
                     </h2>
 
                     <div class="math-env thm">
                         <span class="env-head">
-                            <span data-lang="ja">定義 4.1 ＆ 定理 5（$(n,\alpha)$-積分と微積分学の基本定理）</span>
-                            <span data-lang="en">Definition 4.1 &amp; Theorem 5 ($(n,\alpha)$-Riemann Sum Integral &amp; FTC).</span>
+                            <span data-lang="ja">定義 4.1 ＆ 定理 4.1（$(n,\alpha)$-リーマン積分と微積分学の基本定理）</span>
+                            <span data-lang="en">Definition 4.1 &amp; Theorem 4.1 ($(n,\alpha)$-Riemann Integral &amp; FTC).</span>
                         </span>
                         <p data-lang="ja">連続関数 $f : [a,b] \to I_{n,\alpha}$ に対し、$\int_a^b L_{n,\alpha}(f(x))\,dx \in J_{n,\alpha}$ のとき一般化リーマン和の極限として $(n,\alpha)$-定積分を次で定義する：</p>
                         <p data-lang="en">For continuous $f : [a,b] \to I_{n,\alpha}$ with $\int_a^b L_{n,\alpha}(f(x))\,dx \in J_{n,\alpha}$, define the $(n,\alpha)$-integral via generalized Riemann sums:</p>
@@ -1073,42 +1270,34 @@
                         <p data-lang="ja">このとき第1基本定理 $D_{n,\alpha}\int_a^x f(t)\,d_{n,\alpha}t = f(x)$ および第2基本定理 $\int_a^b D_{n,\alpha} F(x)\,d_{n,\alpha}x = F(b) \ominus_{n,\alpha} F(a)$ が成立する。</p>
                         <p data-lang="en">Then both parts of the Fundamental Theorem of Calculus hold: $D_{n,\alpha}\int_a^x f(t)\,d_{n,\alpha}t = f(x)$ and $\int_a^b D_{n,\alpha} F(x)\,d_{n,\alpha}x = F(b) \ominus_{n,\alpha} F(a)$.</p>
                     </div>
-                </section>
-
-                <!-- CHAPTER 5 -->
-                <section id="sec-ch5" class="chapter">
-                    <h2 class="ch-title">
-                        <span data-lang="ja">第5章　高階微分・固有関数・テイラー展開・階層復元</span>
-                        <span data-lang="en">Chapter 5. Higher-Order Derivatives, Eigenfunctions, Taylor Expansion &amp; Recovery</span>
-                    </h2>
 
                     <div class="math-env thm">
                         <span class="env-head">
-                            <span data-lang="ja">命題 5.1（高階微積分・固有関数論・下位階層復元公式）</span>
-                            <span data-lang="en">Proposition 5.1 (Higher-Order Calculus, Eigenfunctions &amp; Lower-Level Recovery).</span>
+                            <span data-lang="ja">命題 4.1（高階微積分・固有関数・ライプニッツ則・テイラー展開・下位復元）</span>
+                            <span data-lang="en">Proposition 4.1 (Higher-Order Calculus, Eigenfunctions, Leibniz Rule, Taylor Series &amp; Recovery).</span>
                         </span>
                         <ul data-lang="ja">
                             <li><strong>高階微分</strong>：$D_{n,\alpha}^{(k)} f(x) = H_{n,\alpha}\!\left(\frac{d^k}{dx^k} L_{n,\alpha}(f(x))\right)$。</li>
                             <li><strong>固有関数</strong>：$D_{n,\alpha} f = \lambda \odot_{n,\alpha} f$ の一般解は $f(x) = H_{n,\alpha}(C e^{\lambda x})$（$n=3, C>0$ なら $\mathbb{R}$ 全域で定義）。</li>
                             <li><strong>輸送乗法とライプニッツ則</strong>：$u \otimes_{n,\alpha} v := H_{n,\alpha}(L_{n,\alpha}(u) L_{n,\alpha}(v))$ に対し $D_{n,\alpha}(f \otimes_{n,\alpha} g) = (D_{n,\alpha} f \otimes_{n,\alpha} g) \oplus_{n,\alpha} (f \otimes_{n,\alpha} D_{n,\alpha} g)$。</li>
                             <li><strong>$(n,\alpha)$-テイラー展開</strong>：$f(x) = \bigoplus_{k=0}^{\infty} \left(\frac{(x-x_0)^k}{k!} \odot_{n,\alpha} D_{n,\alpha}^{(k)} f(x_0)\right)$。</li>
-                            <li><strong>下位階層復元公式</strong>（$\Phi_n := L_{n,\alpha}$）：$f'(x) = \dfrac{\Phi_n(D_{n,\alpha} f(x))}{\Phi_n'(f(x))}$。</li>
+                            <li><strong>下位微分復元公式</strong>：$f'(x) = \dfrac{L_{n,\alpha}\!\left(D_{n,\alpha} f(x)\right)}{L'_{n,\alpha}(f(x))}$。</li>
                         </ul>
                         <ul data-lang="en">
                             <li><strong>Higher-order derivatives</strong>: $D_{n,\alpha}^{(k)} f(x) = H_{n,\alpha}\!\left(\frac{d^k}{dx^k} L_{n,\alpha}(f(x))\right)$.</li>
                             <li><strong>Eigenfunctions</strong>: $D_{n,\alpha} f = \lambda \odot_{n,\alpha} f$ has general solution $f(x) = H_{n,\alpha}(C e^{\lambda x})$ (global on $\mathbb{R}$ for $n=3, C>0$).</li>
                             <li><strong>Transported multiplication &amp; Leibniz rule</strong>: With $u \otimes_{n,\alpha} v := H_{n,\alpha}(L_{n,\alpha}(u) L_{n,\alpha}(v))$, $D_{n,\alpha}(f \otimes_{n,\alpha} g) = (D_{n,\alpha} f \otimes_{n,\alpha} g) \oplus_{n,\alpha} (f \otimes_{n,\alpha} D_{n,\alpha} g)$.</li>
                             <li><strong>$(n,\alpha)$-Taylor expansion</strong>: $f(x) = \bigoplus_{k=0}^{\infty} \left(\frac{(x-x_0)^k}{k!} \odot_{n,\alpha} D_{n,\alpha}^{(k)} f(x_0)\right)$.</li>
-                            <li><strong>Lower-level recovery formula</strong> ($\Phi_n := L_{n,\alpha}$): $f'(x) = \dfrac{\Phi_n(D_{n,\alpha} f(x))}{\Phi_n'(f(x))}$.</li>
+                            <li><strong>Lower-order derivative recovery</strong>: $f'(x) = \dfrac{L_{n,\alpha}\!\left(D_{n,\alpha} f(x)\right)}{L'_{n,\alpha}(f(x))}$.</li>
                         </ul>
                     </div>
                 </section>
 
-                <!-- CHAPTER 6 -->
-                <section id="sec-ch6" class="chapter">
+                <!-- SECTION 5 -->
+                <section id="sec-5" class="chapter">
                     <h2 class="ch-title">
-                        <span data-lang="ja">第6章　微分幾何化と平坦接続1形式の階層理論</span>
-                        <span data-lang="en">Chapter 6. Differential Geometry of Hyper-Calculus &amp; Connection 1-Forms</span>
+                        <span data-lang="ja">§5　ハイパー演算の微分幾何学と平坦接続1形式</span>
+                        <span data-lang="en">§5. Differential Geometry of Hyperoperations &amp; Flat Connection 1-Forms</span>
                     </h2>
                     <p data-lang="ja">
                         第 $n$ 階層の測地線方程式 $D_{n,\alpha}^{(2)} f = e_{n-1}$ は $f'' + \Gamma_{n,\alpha}(f)(f')^2 = 0$ と展開され、平坦接続のクリストッフェル記号 $\Gamma_{n,\alpha}(y) := L''_{n,\alpha}(y)/L'_{n,\alpha}(y)$ および接続1形式 $\omega_n := \Gamma_{n,\alpha}(u)\,du = d\ln L'_{n,\alpha}(u)$ を誘導する。
@@ -1119,8 +1308,8 @@
 
                     <div class="math-env thm">
                         <span class="env-head">
-                            <span data-lang="ja">定理 6（接続1形式の階層コホモロジー漸化式）</span>
-                            <span data-lang="en">Theorem 6 (Hierarchy Cohomology Recurrence for Connection 1-Forms).</span>
+                            <span data-lang="ja">定理 5.1（接続1形式の階層コホモロジー漸化式）</span>
+                            <span data-lang="en">Theorem 5.1 (Hierarchical Recurrence for Connection 1-Forms).</span>
                         </span>
                         <p data-lang="ja">任意の階層 $n \ge 3$ に対し、引き戻し $L_{n-1,\alpha}^*$ を用いて次が厳密に成立する：</p>
                         <p data-lang="en">For any level $n \ge 3$, under the pullback $L_{n-1,\alpha}^*$:</p>
@@ -1136,8 +1325,8 @@
 
                     <div class="math-env thm">
                         <span class="env-head">
-                            <span data-lang="ja">定理 7（偶数階層接続のスペクトル分解）</span>
-                            <span data-lang="en">Theorem 7 (Spectral Decomposition at Even Levels via Koenigs Linearization).</span>
+                            <span data-lang="ja">定理 5.2（偶数階層接続のスペクトル分解）</span>
+                            <span data-lang="en">Theorem 5.2 (Spectral Decomposition of Even-Order Connections via Koenigs Linearization).</span>
                         </span>
                         <p data-lang="ja">偶数階層 $n = 2m+2 \ge 4$ において、$y^*_{2m+1}$ が $L_{2m+1,\alpha}$ の双曲型吸引不動点（$0 < \lambda := L'_{2m+1,\alpha}(y^*_{2m+1}) < 1$）であるとき、Koenigs線形化関数 $\Psi_{2m+1}(u) = \lim_{k\to\infty} (L_{2m+1,\alpha}^{\circ k}(u) - y^*_{2m+1})/\lambda^k$ を用いて次が成立する：</p>
                         <p data-lang="en">At even levels $n = 2m+2 \ge 4$, if $y^*_{2m+1}$ is a hyperbolic attracting fixed point of $L_{2m+1,\alpha}$ with $0 < \lambda := L'_{2m+1,\alpha}(y^*_{2m+1}) < 1$, then via the Koenigs function $\Psi_{2m+1}(u) = \lim_{k\to\infty} (L_{2m+1,\alpha}^{\circ k}(u) - y^*_{2m+1})/\lambda^k$:</p>
@@ -1152,11 +1341,11 @@
                     </div>
                 </section>
 
-                <!-- CHAPTER 7 -->
-                <section id="sec-ch7" class="chapter">
+                <!-- SECTION 6 -->
+                <section id="sec-6" class="chapter">
                     <h2 class="ch-title">
-                        <span data-lang="ja">第7章　Kneserの一意性公理とRobbins型多項式近似</span>
-                        <span data-lang="en">Chapter 7. Kneser Holomorphic Uniqueness &amp; Robbins Polynomial Approximation</span>
+                        <span data-lang="ja">§6　Kneserの一意性公理とRobbins型多項式近似</span>
+                        <span data-lang="en">§6. Kneser Holomorphic Uniqueness &amp; Robbins Polynomial Approximation</span>
                     </h2>
                     <p data-lang="ja">
                         底 $\alpha > e^{1/e}$ に対し、$\{\operatorname{Re}(z) > -2\}$ 上の正則性と $\operatorname{Im}(z) \to \pm\infty$ での複素不動点 $L_\pm$ への収束を課す <strong>Kneser の正則性公理</strong>により、実解析的テトレーション $H_{3,\alpha}$ および超対数 $\operatorname{slog}_\alpha$ は一意に定まる。数値計算では、$y=0$ 周りの $N$ 次多項式 $g_N(y) = -1 + \sum_{k=1}^N c_k y^k$ に対する Carleman 行列の打ち切り連立一次方程式（<strong>Robbins 近似</strong>）を用いる：
@@ -1172,6 +1361,28 @@
                         For $\alpha = e$, the radius of convergence is $|L| = |-W_0(-1)| \approx 1.37455 > 1$, strictly enclosing $[0, 1]$ and yielding rapid convergence.
                     </p>
                 </section>
+
+                <!-- SECTION 7 -->
+                <section id="sec-7" class="chapter">
+                    <h2 class="ch-title">
+                        <span data-lang="ja">§7　未解決課題と次期マイルストーン</span>
+                        <span data-lang="en">§7. Open Problems &amp; Next Milestones</span>
+                    </h2>
+                    <ol data-lang="ja">
+                        <li><strong>定義域の美学</strong>：奇数階層の臨界障壁 $\operatorname{slog}'_\alpha(f)f' > -2$ と奇偶交替構造を実解析的主軸とするか、複素リーマン面への多価拡張により障壁を解消する方針をとるかの決定。</li>
+                        <li><strong>素朴差分商の再構成</strong>：ゲージ歪み因子 $J_{3,\alpha}(f)$ を直接掛ける以外に、固定底 $\alpha$ を経由する2段階極限などハイパー演算の記号のみで $D_{3,\alpha}$ に収束する極限表示の構成。</li>
+                        <li><strong>$y^*_3$ の一意性・双曲性証明</strong>：$(-2,-1)$ 内の実不動点 $y^*_3$ の一意性と $H'_{3,e}(y^*_3) > 1$ を厳密証明し、定理 5.2 を完全に無条件化すること。</li>
+                        <li><strong>$n \to \infty$ 凍結回帰と奇数階層接続の分解</strong>：$n \to \infty$ での二相極限の証明、および奇数階層接続 $\omega_{2m+1}$ の複素不動点 $L_\pm$ によるスペクトル分解。</li>
+                    </ol>
+                    <ol data-lang="en">
+                        <li><strong>Domain Aesthetics</strong>: Deciding between real-analytic parity alternation and multi-valued complex Riemann surface continuation across singular walls.</li>
+                        <li><strong>Salvaging Naive Difference Quotients</strong>: Constructing a pure hyperoperation limit (e.g., two-step limit via fixed base $\alpha$) converging to $D_{3,\alpha}$ without explicit $J_{3,\alpha}$ weighting.</li>
+                        <li><strong>Uniqueness &amp; Hyperbolicity of $y^*_3$</strong>: Rigorously proving uniqueness and $H'_{3,e}(y^*_3) > 1$ on $(-2,-1)$ to make Theorem 5.2 unconditional.</li>
+                        <li><strong>$n \to \infty$ Freezing Regression &amp; Odd Connections</strong>: Proving the two-phase limit as $n \to \infty$ and decomposing odd-level connections $\omega_{2m+1}$ via $L_\pm$.</li>
+                    </ol>
+                </section>
+
+                <!-- DYNAMIC_SECTIONS_END -->
             </main>
         </div>
     </div>
@@ -1181,135 +1392,137 @@
     <!-- ===================================================================== -->
     <div id="tab-sim" class="tab-panel">
         <div class="wide-shell">
-            <h2 class="ch-title">
-                <span data-lang="ja">数値シミュレーション（Robbins近似・3つの世界・Koenigs線形化）</span>
-                <span data-lang="en">Numerical Simulations (Robbins Solver, Three Worlds, Koenigs Linearization)</span>
-            </h2>
+            <div class="panel-card">
+                <h2 class="ch-title">
+                    <span data-lang="ja">数値シミュレーション（Robbins近似・3つの世界・Koenigs線形化）</span>
+                    <span data-lang="en">Numerical Simulations (Robbins Solver, Three Worlds, Koenigs Linearization)</span>
+                </h2>
 
-            <!-- MODEL 1 -->
-            <div class="sim-section">
-                <h3 class="sub-title">
-                    <span data-lang="ja">Model 1：Robbins近似ソルバー ＆ 連続テトレーション $H_{3,\alpha}(z), \operatorname{slog}_\alpha(y)$</span>
-                    <span data-lang="en">Model 1: Robbins Polynomial Approximation Solver &amp; Continuous Tetration $H_{3,\alpha}(z), \operatorname{slog}_\alpha(y)$</span>
-                </h3>
+                <!-- MODEL 1 -->
+                <div class="sim-section">
+                    <h3 class="sub-title">
+                        <span data-lang="ja">Model 1：Robbins近似ソルバー ＆ 連続テトレーション $H_{3,\alpha}(z), \operatorname{slog}_\alpha(y)$</span>
+                        <span data-lang="en">Model 1: Robbins Polynomial Approximation Solver &amp; Continuous Tetration $H_{3,\alpha}(z), \operatorname{slog}_\alpha(y)$</span>
+                    </h3>
 
-                <div class="sim-controls">
-                    <div class="ctrl-group">
-                        <div class="ctrl-label">
-                            <span><span data-lang="ja">底 α</span><span data-lang="en">Base α</span></span>
-                            <span id="val-alpha">2.7183</span>
+                    <div class="sim-controls">
+                        <div class="ctrl-group">
+                            <div class="ctrl-label">
+                                <span><span data-lang="ja">底 α</span><span data-lang="en">Base α</span></span>
+                                <span id="val-alpha">2.7183</span>
+                            </div>
+                            <input id="sim-alpha" type="range" min="1.50" max="4.00" step="0.01" value="2.7183">
                         </div>
-                        <input id="sim-alpha" type="range" min="1.50" max="4.00" step="0.01" value="2.7183">
-                    </div>
-                    <div class="ctrl-group">
-                        <div class="ctrl-label">
-                            <span><span data-lang="ja">多項式次数 N</span><span data-lang="en">Polynomial Degree N</span></span>
-                            <span id="val-order">12</span>
+                        <div class="ctrl-group">
+                            <div class="ctrl-label">
+                                <span><span data-lang="ja">多項式次数 N</span><span data-lang="en">Polynomial Degree N</span></span>
+                                <span id="val-order">12</span>
+                            </div>
+                            <input id="sim-order" type="range" min="4" max="16" step="1" value="12">
                         </div>
-                        <input id="sim-order" type="range" min="4" max="18" step="1" value="12">
-                    </div>
-                    <div class="preset-row">
-                        <button class="btn-plain" onclick="setAlphaPreset(Math.E)">α = e</button>
-                        <button class="btn-plain" onclick="setAlphaPreset(2.0)">α = 2</button>
-                        <button class="btn-plain" onclick="setAlphaPreset(3.0)">α = 3</button>
-                    </div>
-                </div>
-
-                <div class="readout-strip">
-                    <div class="readout-item">
-                        <div class="readout-k">ψ₃(α) = 1 / slog'ₐ(1)</div>
-                        <div class="readout-v" id="stat-psi3">—</div>
-                    </div>
-                    <div class="readout-item">
-                        <div class="readout-k"><span data-lang="ja">実反発不動点 y₃*</span><span data-lang="en">Repelling Fixed Point y₃*</span></div>
-                        <div class="readout-v" id="stat-fp">—</div>
-                    </div>
-                    <div class="readout-item">
-                        <div class="readout-k">H'₃,ₐ(y₃*)</div>
-                        <div class="readout-v" id="stat-fpslope">—</div>
-                    </div>
-                    <div class="readout-item">
-                        <div class="readout-k"><span data-lang="ja">ホバー座標</span><span data-lang="en">Hover Readout</span></div>
-                        <div class="readout-v" id="stat-hover1" style="font-size:0.82rem;">—</div>
-                    </div>
-                </div>
-
-                <div class="canvas-frame">
-                    <canvas id="canvas-m1"></canvas>
-                </div>
-                <div class="legend-line">
-                    <span><span class="swatch" style="background:#1a1a1a;"></span>y = H₃,ₐ(z)</span>
-                    <span><span class="swatch" style="background:#1e3a5f;"></span>y = slogₐ(z)</span>
-                    <span><span class="swatch" style="background:#7a1c1c;"></span>y₃* &amp; z = -2</span>
-                </div>
-
-                <div class="sim-controls" style="margin-top:1rem;">
-                    <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                        <label style="font-family:var(--font-mono); font-size:0.78rem;">z =</label>
-                        <input id="calc-z" class="acad-input" type="number" step="0.1" value="0.5" style="width:90px;">
-                        <span style="font-family:var(--font-mono); font-size:0.82rem;">H₃,ₐ(z) = <strong id="calc-h3-out">—</strong></span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                        <label style="font-family:var(--font-mono); font-size:0.78rem;">y =</label>
-                        <input id="calc-y" class="acad-input" type="number" step="0.1" value="2.0" style="width:90px;">
-                        <span style="font-family:var(--font-mono); font-size:0.82rem;">slogₐ(y) = <strong id="calc-slog-out">—</strong></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MODEL 2 -->
-            <div class="sim-section">
-                <h3 class="sub-title">
-                    <span data-lang="ja">Model 2：第3階層「3つの世界」微分比較 ＆ ゲージ歪み $J_{3,\alpha}(y)$</span>
-                    <span data-lang="en">Model 2: Level-3 "Three Worlds" Derivative Comparator &amp; Gauge Distortion $J_{3,\alpha}(y)$</span>
-                </h3>
-                <div class="sim-controls">
-                    <label for="sim-func" style="font-family:var(--font-mono); font-size:0.8rem;"><span data-lang="ja">テスト関数 f(x)：</span><span data-lang="en">Test function f(x):</span></label>
-                    <select id="sim-func" class="acad-select">
-                        <option value="exp">f(x) = e^x</option>
-                        <option value="expexp">f(x) = e^{e^x}</option>
-                        <option value="quad">f(x) = x^2 + 2</option>
-                        <option value="tet">f(x) = H_{3,α}(x)</option>
-                    </select>
-                    <span id="stat-hover2" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);">—</span>
-                </div>
-                <div id="m2-alert" class="alert-bar"></div>
-                <div class="sim-two-col">
-                    <div>
-                        <div class="canvas-frame sm"><canvas id="canvas-m2-diff"></canvas></div>
-                        <div class="legend-line">
-                            <span><span class="swatch" style="background:#7a1c1c;"></span>World III: D₃,ₐf</span>
-                            <span><span class="swatch" style="background:#1e3a5f;"></span>World I: exp(exp((ln ln f)'))</span>
-                            <span><span class="swatch" style="background:#3f6212;"></span>World II: L₃^naive f</span>
+                        <div class="preset-row">
+                            <button class="btn-plain" onclick="setAlphaPreset(Math.E)">α = e</button>
+                            <button class="btn-plain" onclick="setAlphaPreset(2.0)">α = 2</button>
+                            <button class="btn-plain" onclick="setAlphaPreset(3.0)">α = 3</button>
                         </div>
                     </div>
-                    <div>
-                        <div class="canvas-frame sm"><canvas id="canvas-m2-gauge"></canvas></div>
-                        <div class="legend-line">
-                            <span><span class="swatch" style="background:#1a1a1a;"></span>J₃,ₐ(y) = y ln(y) slog'ₐ(y)</span>
+
+                    <div class="readout-strip">
+                        <div class="readout-item">
+                            <div class="readout-k">ψ₃(α) = 1 / slog'ₐ(1)</div>
+                            <div class="readout-v" id="stat-psi3">—</div>
+                        </div>
+                        <div class="readout-item">
+                            <div class="readout-k"><span data-lang="ja">実反発不動点 y₃*</span><span data-lang="en">Repulsive Fixed Point y₃*</span></div>
+                            <div class="readout-v" id="stat-fp">—</div>
+                        </div>
+                        <div class="readout-item">
+                            <div class="readout-k">H'₃,ₐ(y₃*)</div>
+                            <div class="readout-v" id="stat-fpslope">—</div>
+                        </div>
+                        <div class="readout-item">
+                            <div class="readout-k"><span data-lang="ja">ホバー座標</span><span data-lang="en">Hover Readout</span></div>
+                            <div class="readout-v" id="stat-hover1" style="font-size:0.82rem;">—</div>
+                        </div>
+                    </div>
+
+                    <div class="canvas-frame">
+                        <canvas id="canvas-m1"></canvas>
+                    </div>
+                    <div class="legend-line">
+                        <span><span class="swatch" style="background:#18181b;"></span>y = H₃,ₐ(z)</span>
+                        <span><span class="swatch" style="background:#1e3a5f;"></span>y = slogₐ(z)</span>
+                        <span><span class="swatch" style="background:#7c2d12;"></span>y₃* &amp; z = -2</span>
+                    </div>
+
+                    <div class="sim-controls" style="margin-top:1rem;">
+                        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                            <label style="font-family:var(--font-mono); font-size:0.78rem;">z =</label>
+                            <input id="calc-z" class="acad-input" type="number" step="0.1" value="0.5" style="width:90px;">
+                            <span style="font-family:var(--font-mono); font-size:0.82rem;">H₃,ₐ(z) = <strong id="calc-h3-out">—</strong></span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                            <label style="font-family:var(--font-mono); font-size:0.78rem;">y =</label>
+                            <input id="calc-y" class="acad-input" type="number" step="0.1" value="2.0" style="width:90px;">
+                            <span style="font-family:var(--font-mono); font-size:0.82rem;">slogₐ(y) = <strong id="calc-slog-out">—</strong></span>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- MODEL 3 -->
-            <div class="sim-section">
-                <h3 class="sub-title">
-                    <span data-lang="ja">Model 3：第4階層ペンテーション $H_{4,\alpha}(z)$（Koenigs線形化）＆ 接続係数 $\Gamma_{3,\alpha}(y)$</span>
-                    <span data-lang="en">Model 3: Level-4 Pentation $H_{4,\alpha}(z)$ (Koenigs Linearization) &amp; Connection $\Gamma_{3,\alpha}(y)$</span>
-                </h3>
-                <div class="sim-two-col">
-                    <div>
-                        <div class="canvas-frame sm"><canvas id="canvas-m3-pent"></canvas></div>
-                        <div class="legend-line">
-                            <span><span class="swatch" style="background:#1a1a1a;"></span>y = H₄,ₐ(z)</span>
-                            <span><span class="swatch" style="background:#7a1c1c;"></span>Horizon y = y₃*</span>
+                <!-- MODEL 2 -->
+                <div class="sim-section">
+                    <h3 class="sub-title">
+                        <span data-lang="ja">Model 2：第3階層「3つの世界」微分比較 ＆ ゲージ歪み $J_{3,e}(y)$</span>
+                        <span data-lang="en">Model 2: Level-3 "Three Worlds" Derivative Comparator &amp; Gauge Distortion $J_{3,e}(y)$</span>
+                    </h3>
+                    <div class="sim-controls">
+                        <label for="sim-func" style="font-family:var(--font-mono); font-size:0.8rem;"><span data-lang="ja">テスト関数 f(x)：</span><span data-lang="en">Test function f(x):</span></label>
+                        <select id="sim-func" class="acad-select">
+                            <option value="tet_e" selected>f(x) = {^x}e (H_{3,e}(x))</option>
+                            <option value="exp_exp">f(x) = e^{e^x}</option>
+                            <option value="exp">f(x) = e^x</option>
+                            <option value="quad">f(x) = x^2 + 2</option>
+                        </select>
+                        <span id="stat-hover2" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);">—</span>
+                    </div>
+                    <div id="m2-alert" class="alert-bar"></div>
+                    <div class="sim-two-col">
+                        <div>
+                            <div class="canvas-frame sm"><canvas id="canvas-m2-diff"></canvas></div>
+                            <div class="legend-line">
+                                <span><span class="swatch" style="background:#7c2d12;"></span>World III: D₃,e f</span>
+                                <span><span class="swatch" style="background:#1e3a5f;"></span>World I: exp(exp((ln ln f)'))</span>
+                                <span><span class="swatch" style="background:#3f6212;"></span>World II: L₃^naive f</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="canvas-frame sm"><canvas id="canvas-m2-gauge"></canvas></div>
+                            <div class="legend-line">
+                                <span><span class="swatch" style="background:#18181b;"></span>J₃,e(y) = y ln(y) slog'ₑ(y)</span>
+                            </div>
                         </div>
                     </div>
-                    <div>
-                        <div class="canvas-frame sm"><canvas id="canvas-m3-gamma"></canvas></div>
-                        <div class="legend-line">
-                            <span><span class="swatch" style="background:#1e3a5f;"></span>Γ₃,ₐ(y) = slog''ₐ(y) / slog'ₐ(y)</span>
+                </div>
+
+                <!-- MODEL 3 -->
+                <div class="sim-section">
+                    <h3 class="sub-title">
+                        <span data-lang="ja">Model 3：第4階層ペンテーション $H_{4,\alpha}(z)$（Koenigs線形化）＆ 接続係数 $\Gamma_{3,\alpha}(y)$</span>
+                        <span data-lang="en">Model 3: Level-4 Pentation $H_{4,\alpha}(z)$ (Koenigs Linearization) &amp; Connection $\Gamma_{3,\alpha}(y)$</span>
+                    </h3>
+                    <div class="sim-two-col">
+                        <div>
+                            <div class="canvas-frame sm"><canvas id="canvas-m3-pent"></canvas></div>
+                            <div class="legend-line">
+                                <span><span class="swatch" style="background:#18181b;"></span>y = H₄,ₐ(z)</span>
+                                <span><span class="swatch" style="background:#7c2d12;"></span>Horizon y = y₃*</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="canvas-frame sm"><canvas id="canvas-m3-gamma"></canvas></div>
+                            <div class="legend-line">
+                                <span><span class="swatch" style="background:#1e3a5f;"></span>Γ₃,ₐ(y) = slog''ₐ(y) / slog'ₐ(y)</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1318,177 +1531,318 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: 課題 / PROBLEMS -->
+    <!-- TAB 3: 課題 / CHALLENGES -->
     <!-- ===================================================================== -->
     <div id="tab-problems" class="tab-panel">
         <div class="narrow-shell">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:1rem; border-bottom:1px solid var(--rule); padding-bottom:0.8rem;">
-                <h2 style="margin:0; font-size:1.32rem;">
-                    <span data-lang="ja">未解決課題・研究メモ</span>
-                    <span data-lang="en">Open Research Problems &amp; Notes</span>
-                </h2>
-                <div style="display:flex; gap:0.5rem;">
-                    <button class="btn-plain" onclick="copyProblemsMd()"><span data-lang="ja">Markdownコピー</span><span data-lang="en">Copy Markdown</span></button>
-                    <button class="btn-plain" onclick="downloadProblemsMd()"><span data-lang="ja">Export Notes as Markdown</span><span data-lang="en">Export Notes as Markdown</span></button>
+            <div class="panel-card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:1rem; border-bottom:1px solid var(--border-muted); padding-bottom:0.8rem;">
+                    <h2 style="margin:0; font-family:var(--font-serif-ja); font-size:1.3rem;">
+                        <span data-lang="ja">未解決課題・研究メモ</span>
+                        <span data-lang="en">Open Research Challenges &amp; Notes</span>
+                    </h2>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <button class="btn-plain" onclick="copyProblemsMd()"><span data-lang="ja">Copy Report for Bob</span><span data-lang="en">Copy Report for Bob</span></button>
+                        <button class="btn-primary" onclick="commitNotesToGitHub()"><span data-lang="ja">Commit Notes to GitHub</span><span data-lang="en">Commit Notes to GitHub</span></button>
+                    </div>
                 </div>
-            </div>
 
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-muted); margin-top:0.8rem;">
-                <span><span data-lang="ja">進捗状況</span><span data-lang="en">Progress</span></span>
-                <span id="prob-progress-text">0 / 4</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" id="prob-progress-bar"></div></div>
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-muted); margin-top:0.8rem;">
+                    <span><span data-lang="ja">進捗状況</span><span data-lang="en">Progress</span></span>
+                    <span id="prob-progress-text">0 / 4</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="prob-progress-bar"></div></div>
 
-            <div class="problem-item">
-                <div class="problem-head">
-                    <h3 class="problem-title">
-                        <span data-lang="ja">課題 1　定義域の美学：奇偶交替か、複素リーマン面か</span>
-                        <span data-lang="en">Problem 1. Domain Aesthetics: Parity Alternation vs. Complex Riemann Surface</span>
+                <div class="problem-item">
+                    <div class="problem-head">
+                        <h3 class="problem-title">
+                            <span data-lang="ja">課題 1　定義域の美学：奇偶交替か、複素リーマン面か</span>
+                            <span data-lang="en">Challenge 1. Domain Aesthetics: Parity Alternation vs. Complex Riemann Surface</span>
+                        </h3>
+                        <select class="acad-select prob-status" data-key="p1" onchange="saveProblemStatus('p1', this.value)"></select>
+                    </div>
+                    <p data-lang="ja">第3階層の臨界障壁 $\operatorname{slog}'_\alpha(f)f' > -2$ に対し、実軸上の局所ベクトル空間と奇偶交替構造を主軸とするか、複素リーマン面への多価拡張により障壁を解消する路線をとるか。</p>
+                    <p data-lang="en">Should we center the theory on the real local vector space and parity alternation induced by $\operatorname{slog}'_\alpha(f)f' > -2$, or lift $H_{n,\alpha}$ to a complex Riemann surface from the outset?</p>
+                    <textarea class="acad-textarea no-math" id="prob-note-p1" rows="3" oninput="saveProblemNote('p1', this.value)" placeholder="Notes (auto-saved)..."></textarea>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-head">
+                        <h3 class="problem-title">
+                            <span data-lang="ja">課題 2　素朴差分商の救済（2段階極限・固定底経由の構成）</span>
+                            <span data-lang="en">Challenge 2. Salvaging Naive Difference Quotients</span>
+                        </h3>
+                        <select class="acad-select prob-status" data-key="p2" onchange="saveProblemStatus('p2', this.value)"></select>
+                    </div>
+                    <p data-lang="ja">ゲージ歪み因子 $J_{3,\alpha}(f)$ を直接掛ける以外に、固定底 $\alpha$ を経由する2段階極限など、ハイパー演算の記号だけで $D_{3,\alpha}$ に収束する自然な極限表示は構成可能か。</p>
+                    <p data-lang="en">Beyond multiplying by $J_{3,\alpha}(f)$, can one construct a natural limit expression using only hyperoperation symbols (such as a two-step limit via fixed base $\alpha$) that converges to $D_{3,\alpha}$?</p>
+                    <textarea class="acad-textarea no-math" id="prob-note-p2" rows="3" oninput="saveProblemNote('p2', this.value)" placeholder="Notes (auto-saved)..."></textarea>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-head">
+                        <h3 class="problem-title">
+                            <span data-lang="ja">課題 3　$y^*_3$ の一意性・双曲性証明と具体関数計算</span>
+                            <span data-lang="en">Challenge 3. Uniqueness &amp; Hyperbolicity of $y^*_3$ and Explicit Computations</span>
+                        </h3>
+                        <select class="acad-select prob-status" data-key="p3" onchange="saveProblemStatus('p3', this.value)"></select>
+                    </div>
+                    <p data-lang="ja">$(-2,-1)$ 内の実不動点 $y^*_3$ の一意性と $H'_{3,e}(y^*_3) > 1$ を厳密証明して定理 5.2 を無条件化すること、および $x, e^x, e^{e^x}$ に対する $D_{3,e} f$ と $(3,e)$-積分の挙動解析。</p>
+                    <p data-lang="en">Rigorously prove uniqueness and hyperbolicity $H'_{3,e}(y^*_3) > 1$ to make Theorem 5.2 unconditional, and compute explicit $D_{3,e} f$ and $(3,e)$-integrals for $x, e^x, e^{e^x}$.</p>
+                    <textarea class="acad-textarea no-math" id="prob-note-p3" rows="3" oninput="saveProblemNote('p3', this.value)" placeholder="Notes (auto-saved)..."></textarea>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-head">
+                        <h3 class="problem-title">
+                            <span data-lang="ja">課題 4　$n \to \infty$ 凍結回帰予想と奇数階層の複素接続分解</span>
+                            <span data-lang="en">Challenge 4. $n \to \infty$ Freezing Regression &amp; Odd-Level Complex Connections</span>
+                        </h3>
+                        <select class="acad-select prob-status" data-key="p4" onchange="saveProblemStatus('p4', this.value)"></select>
+                    </div>
+                    <p data-lang="ja">$n \to \infty$ で $z < 0$ が $z+1$ へ各点収束するかの検証、および実不動点を持たない奇数階層接続 $\omega_{2m+1}$ の複素不動点 $L_\pm$ によるスペクトル分解の定式化。</p>
+                    <p data-lang="en">Verify pointwise convergence $H_{n,\alpha}(z) \to z+1$ on $z < 0$ as $n \to \infty$, and formulate a complex connection decomposition of $\omega_{2m+1}$ via the conjugate fixed points $L_\pm$.</p>
+                    <textarea class="acad-textarea no-math" id="prob-note-p4" rows="3" oninput="saveProblemNote('p4', this.value)" placeholder="Notes (auto-saved)..."></textarea>
+                </div>
+
+                <div style="margin-top:1.75rem;">
+                    <h3 class="problem-title" style="margin-bottom:0.4rem;">
+                        <span data-lang="ja">自由研究メモ（スクラッチパッド）</span>
+                        <span data-lang="en">General Scratchpad</span>
                     </h3>
-                    <select class="acad-select prob-status" data-key="p1" onchange="saveProblemStatus('p1', this.value)"></select>
+                    <textarea class="acad-textarea no-math" id="prob-scratch" rows="5" oninput="localStorage.setItem('frontier_scratch_v11', this.value)" placeholder="Free notes (auto-saved)..."></textarea>
                 </div>
-                <p data-lang="ja">第3階層の臨界障壁 $\operatorname{slog}'_\alpha(f)f' > -2$ に対し、実軸上の局所ベクトル空間と奇偶交替構造を主軸とするか、複素リーマン面への多価拡張により障壁を解消する路線をとるか。</p>
-                <p data-lang="en">Should we center the theory on the real local vector space and parity alternation induced by $\operatorname{slog}'_\alpha(f)f' > -2$, or lift $H_{n,\alpha}$ to a complex Riemann surface from the outset?</p>
-                <textarea class="acad-textarea no-math" id="prob-note-p1" rows="3" oninput="saveProblemNote('p1', this.value)" placeholder="Notes (auto-saved)..."></textarea>
-            </div>
-
-            <div class="problem-item">
-                <div class="problem-head">
-                    <h3 class="problem-title">
-                        <span data-lang="ja">課題 2　素朴差分商の救済（2段階極限・固定底経由の構成）</span>
-                        <span data-lang="en">Problem 2. Salvaging Naive Difference Quotients</span>
-                    </h3>
-                    <select class="acad-select prob-status" data-key="p2" onchange="saveProblemStatus('p2', this.value)"></select>
-                </div>
-                <p data-lang="ja">ゲージ歪み因子 $J_{3,\alpha}(f)$ を直接掛ける以外に、固定底 $\alpha$ を経由する2段階極限など、ハイパー演算の記号だけで $D_{3,\alpha}$ に収束する自然な極限表示は構成可能か。</p>
-                <p data-lang="en">Beyond multiplying by $J_{3,\alpha}(f)$, can one construct a natural limit expression using only hyperoperation symbols (such as a two-step limit via fixed base $\alpha$) that converges to $D_{3,\alpha}$?</p>
-                <textarea class="acad-textarea no-math" id="prob-note-p2" rows="3" oninput="saveProblemNote('p2', this.value)" placeholder="Notes (auto-saved)..."></textarea>
-            </div>
-
-            <div class="problem-item">
-                <div class="problem-head">
-                    <h3 class="problem-title">
-                        <span data-lang="ja">課題 3　$y^*_3$ の一意性・双曲性証明と具体関数計算</span>
-                        <span data-lang="en">Problem 3. Uniqueness &amp; Hyperbolicity of $y^*_3$ and Explicit Computations</span>
-                    </h3>
-                    <select class="acad-select prob-status" data-key="p3" onchange="saveProblemStatus('p3', this.value)"></select>
-                </div>
-                <p data-lang="ja">$(-2,-1)$ 内の実不動点 $y^*_3$ の一意性と $H'_{3,e}(y^*_3) > 1$ を厳密証明して定理 7 を無条件化すること、および $x, e^x, e^{e^x}$ に対する $D_{3,e} f$ と $(3,e)$-積分の挙動解析。</p>
-                <p data-lang="en">Rigorously prove uniqueness and hyperbolicity $H'_{3,e}(y^*_3) > 1$ to make Theorem 7 unconditional, and compute explicit $D_{3,e} f$ and $(3,e)$-integrals for $x, e^x, e^{e^x}$.</p>
-                <textarea class="acad-textarea no-math" id="prob-note-p3" rows="3" oninput="saveProblemNote('p3', this.value)" placeholder="Notes (auto-saved)..."></textarea>
-            </div>
-
-            <div class="problem-item">
-                <div class="problem-head">
-                    <h3 class="problem-title">
-                        <span data-lang="ja">課題 4　$n \to \infty$ 凍結回帰予想と奇数階層の複素接続分解</span>
-                        <span data-lang="en">Problem 4. $n \to \infty$ Freezing Regression &amp; Odd-Level Complex Connections</span>
-                    </h3>
-                    <select class="acad-select prob-status" data-key="p4" onchange="saveProblemStatus('p4', this.value)"></select>
-                </div>
-                <p data-lang="ja">$n \to \infty$ で $z < 0$ が $z+1$ へ各点収束するかの検証、および実不動点を持たない奇数階層接続 $\omega_{2m+1}$ の複素不動点 $L_\pm$ によるスペクトル分解の定式化。</p>
-                <p data-lang="en">Verify pointwise convergence $H_{n,\alpha}(z) \to z+1$ on $z < 0$ as $n \to \infty$, and formulate a complex connection decomposition of $\omega_{2m+1}$ via the conjugate fixed points $L_\pm$.</p>
-                <textarea class="acad-textarea no-math" id="prob-note-p4" rows="3" oninput="saveProblemNote('p4', this.value)" placeholder="Notes (auto-saved)..."></textarea>
-            </div>
-
-            <div style="margin-top:1.75rem;">
-                <h3 class="problem-title" style="margin-bottom:0.4rem;">
-                    <span data-lang="ja">自由研究メモ（スクラッチパッド）</span>
-                    <span data-lang="en">General Scratchpad</span>
-                </h3>
-                <textarea class="acad-textarea no-math" id="prob-scratch" rows="5" oninput="localStorage.setItem('frontier_scratch_v11', this.value)" placeholder="Free notes (auto-saved)..."></textarea>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: MATHLOG (STANDALONE INAUGURAL ARTICLE #1 FOR NEW ACCOUNT) -->
+    <!-- TAB 4: MATHLOG -->
     <!-- ===================================================================== -->
     <div id="tab-mathlog" class="tab-panel">
         <div class="narrow-shell">
-            <h2 class="ch-title">Mathlog</h2>
-            <div class="sub-tabs">
-                <button class="sub-tab-btn active" id="ml-tab-1" onclick="switchMathlogSub(1)">
-                    <span data-lang="ja">#1 新規投稿用原稿</span><span data-lang="en">#1 Inaugural Article Draft</span>
-                </button>
-                <button class="sub-tab-btn" id="ml-tab-2" onclick="switchMathlogSub(2)">
-                    <span data-lang="ja">#2・#3 構成メモ</span><span data-lang="en">#2 &amp; #3 Outlines</span>
-                </button>
-            </div>
+            <div class="panel-card">
+                <h2 class="ch-title">Mathlog</h2>
+                <div class="sub-tabs">
+                    <button class="sub-tab-btn active" id="ml-tab-1" onclick="switchMathlogSub(1)">
+                        <span data-lang="ja">#1 新規投稿用原稿</span><span data-lang="en">#1 Inaugural Article Draft</span>
+                    </button>
+                    <button class="sub-tab-btn" id="ml-tab-2" onclick="switchMathlogSub(2)">
+                        <span data-lang="ja">#2・#3 構成メモ</span><span data-lang="en">#2 &amp; #3 Outlines</span>
+                    </button>
+                </div>
 
-            <div id="ml-sub-1">
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem; margin-bottom:1rem;">
-                    <div style="display:flex; gap:0.4rem;">
-                        <button class="btn-plain" id="ml-btn-prev" onclick="setMlView('preview')"><span data-lang="ja">プレビュー</span><span data-lang="en">Preview</span></button>
-                        <button class="btn-plain" id="ml-btn-raw" onclick="setMlView('raw')"><span data-lang="ja">生 Markdown</span><span data-lang="en">Raw Markdown</span></button>
+                <div id="ml-sub-1">
+                    <div class="title-copy-box">
+                        <span class="title-copy-text" id="ml-title-text">フロンティアへの挑戦 #1：ハイパー演算の微積分はなぜ第3階層で分裂するのか？</span>
+                        <button class="btn-plain" onclick="copyText(document.getElementById('ml-title-text').textContent, 'Copied Title')">
+                            <span data-lang="ja">タイトルコピー</span><span data-lang="en">Copy Title</span>
+                        </button>
                     </div>
-                    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-                        <button class="btn-primary" onclick="copyText(MATHLOG_MD, 'Copied Mathlog #1 Markdown')"><span data-lang="ja">Markdownコピー</span><span data-lang="en">Copy Markdown</span></button>
-                        <button class="btn-plain" onclick="downloadFile('frontier_mathlog_01.md', MATHLOG_MD)">.md</button>
-                        <button class="btn-plain" onclick="copyText('微積分 ハイパー演算 テトレーション 乗法微分 非ニュートン微積分 フロンティアへの挑戦', 'Copied tags')"><span data-lang="ja">タグコピー</span><span data-lang="en">Copy Tags</span></button>
+
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem; margin-bottom:1rem;">
+                        <div style="display:flex; gap:0.4rem;">
+                            <button class="btn-plain" onclick="setMlView('preview')">Rendered Preview</button>
+                            <button class="btn-plain" onclick="setMlView('raw')">Raw Mathlog Markdown</button>
+                        </div>
+                        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                            <button class="btn-primary" onclick="copyText(MATHLOG_MD, 'Copied Mathlog Markdown')">Copy Markdown</button>
+                            <button class="btn-plain" onclick="downloadFile('frontier_mathlog_01.md', MATHLOG_MD)">Download .md</button>
+                            <button class="btn-plain" onclick="copyText('微積分 ハイパー演算 テトレーション 非ニュートン微積分 フロンティアへの挑戦', 'Copied tags')">
+                                <span data-lang="ja">タグコピー</span><span data-lang="en">Copy Tags</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="alert-bar" style="margin-bottom:1.25rem;">
+                        <span data-lang="ja">Mathlogの <code>[形式▼]</code> 枠（<code>:::definition</code> / <code>:::proposition</code> / <code>:::theorem</code> / <code>:::proof</code>）、インライン数式前後の半角スペース、単独行 <code>$$</code> ブロックに完全対応した原稿です。</span>
+                        <span data-lang="en">Formatted for Mathlog's custom parser (<code>:::definition</code>, <code>:::proposition</code>, <code>:::theorem</code>, <code>:::proof</code> blocks, half-width spacing around inline math, and standalone <code>$$</code> delimiters).</span>
+                    </div>
+
+                    <div id="ml-preview-box">
+                        <h3 class="sub-title">1. はじめに</h3>
+                        <p>通常微分（第1階層：加法）と乗法微分（第2階層：乗法）を並べて眺めたとき、次の疑問が自然に浮かぶ。</p>
+                        <p><em>「べき乗、テトレーション、ペンテーション……ハイパー演算の各階層に対応する『微積分』を統一的に構成できないか？」</em></p>
+                        <p>しかし実際に第3階層（テトレーション）へ足を踏み入れると、第2階層まで機能していた素朴な直感が音を立てて崩れ始める。本シリーズ <strong>『フロンティアへの挑戦』</strong> では、ハイパー演算の微積分学を公理的・幾何学的に体系化することを目指す。</p>
+
+                        <h3 class="sub-title">2. 統一ハイパー生成子と一般化微分の定義</h3>
+                        <div class="math-env def">
+                            <span class="env-head">定義（第 n 階層一般化微分）</span>
+                            $$D_{n,\alpha} f(x) := \lim_{h \to 0} H_{n,\alpha}\left(\frac{L_{n,\alpha}(f(x+h)) - L_{n,\alpha}(f(x))}{h}\right) = H_{n,\alpha}\left(\frac{d}{dx} L_{n,\alpha}(f(x))\right)$$
+                        </div>
+
+                        <h3 class="sub-title">3. 素朴なハイパー差分商の帰着とゲージ歪みの超指数崩壊</h3>
+                        <div class="math-env thm">
+                            <span class="env-head">定理（素朴な第3階層差分商の厳密帰着）</span>
+                            $$L_3^{\mathrm{naive}} f(x) = \psi_3^{-1}\left(\frac{f'(x)}{f(x)\ln f(x)}\right) = \psi_3^{-1}\left(\frac{d}{dx}\ln\ln f(x)\right)$$
+                        </div>
+
+                        <div class="math-env thm">
+                            <span class="env-head">定理（ゲージ歪みの超指数崩壊定理）</span>
+                            $$J_{3,\alpha}(\alpha^y) = \frac{J_{3,\alpha}(y)}{\ln y}$$
+                        </div>
+
+                        <p>研究ポータル ＆ シミュレータ：<br>
+                        <a href="https://vrnz496.github.io/-/" target="_blank" rel="noopener noreferrer">https://vrnz496.github.io/-/</a></p>
+                    </div>
+
+                    <div id="ml-raw-box" style="display:none;" class="no-math">
+                        <textarea id="ml-raw-ta" class="acad-textarea no-math" rows="24" readonly></textarea>
                     </div>
                 </div>
 
-                <div data-lang="en" class="alert-bar" style="margin-bottom:1.25rem;">
-                    <strong>Note:</strong> Below is the standalone Japanese submission draft for a brand-new Mathlog account (with zero references to prior accounts or past articles), ready to paste directly into Mathlog's Markdown + KaTeX editor.
+                <div id="ml-sub-2" style="display:none;">
+                    <h3 class="sub-title">#2：負の整数格子ロックと奇偶交替現象</h3>
+                    <textarea id="ml-draft-2" class="acad-textarea no-math" rows="6" oninput="localStorage.setItem('frontier_mldraft2', this.value)"></textarea>
+                    <h3 class="sub-title">#3：一般化積分・テイラー展開・接続1形式のスペクトル分解</h3>
+                    <textarea id="ml-draft-3" class="acad-textarea no-math" rows="6" oninput="localStorage.setItem('frontier_mldraft3', this.value)"></textarea>
                 </div>
-
-                <div id="ml-preview-box">
-                    <h3 class="sub-title">フロンティアへの挑戦 #1：ハイパー演算の微積分はなぜ第3階層で分裂するのか？</h3>
-                    <p>通常微分（第1階層：加法）と乗法微分（第2階層：乗法）を並べたとき、誰もが一度は次のような問いを抱くはずだ。</p>
-                    <p><em>「べき乗、テトレーション、ペンテーション……ハイパー演算の各階層に対応する『微積分』を統一的に構成できないか？」</em></p>
-                    <p>しかし実際に第3階層（テトレーション）へ足を踏み入れると、第2階層まで機能していた素朴な直感が音を立てて崩れ始める。本シリーズ <strong>『フロンティアへの挑戦』</strong> では、ハイパー演算の微積分学を公理的・微分幾何学的に体系化することを目指す。</p>
-                    <p>第1回となる本稿では、<strong>統一的な一般化微分の定式化</strong>と、第3階層で起きる<strong>「素朴な差分商と共役微分の分裂」</strong>の正体を厳密に突き止める。</p>
-
-                    <h3 class="sub-title">1. 統一ハイパー生成子と一般化微分の定義</h3>
-                    <p>第 $n-1$ 階層の反復作用素 $\mathcal{F}_{n-1,\alpha}$ と初期単位元 $e_{n-1}$ に関するアーベル型反復方程式</p>
-                    $$H_{n,\alpha}(z+1) = \mathcal{F}_{n-1,\alpha}\!\left(H_{n,\alpha}(z)\right), \qquad H_{n,\alpha}(0) = e_{n-1}$$
-                    <p>の狭義単調増加な実解析的主解を<strong>第 $n$ 階層生成子 $H_{n,\alpha}$</strong>、その逆写像を $L_{n,\alpha} := H_{n,\alpha}^{-1}$ と定める（$n=3$ では Kneser の正則解による連続テトレーション ${}^z\alpha$ と超対数 $\operatorname{slog}_\alpha$ を採用する）。これを用いて自然な加法 $u \oplus_{n,\alpha} v := H_{n,\alpha}(L_{n,\alpha}(u) + L_{n,\alpha}(v))$、スカラー倍 $c \odot_{n,\alpha} u := H_{n,\alpha}(c \cdot L_{n,\alpha}(u))$、および<strong>第 $n$ 階層一般化微分</strong>を次で定義する：</p>
-                    $$D_{n,\alpha} f(x) := \lim_{h \to 0} H_{n,\alpha}\!\left(\frac{L_{n,\alpha}(f(x+h)) - L_{n,\alpha}(f(x))}{h}\right) = H_{n,\alpha}\!\left(\frac{d}{dx}\,L_{n,\alpha}(f(x))\right)$$
-                    <p>この定義は $n=1$ で通常微分、$n=2$ で底 $\alpha$ に依存しない乗法微分 $\exp(f'/f)$ を再現し、任意の階層で線形性・定数関数の消滅（$D_{n,\alpha} C = e_{n-1}$）・底の抽出（$D_{n,\alpha}(H_{n,\alpha}(x)) = \alpha$）・タワー上昇不変性（$D_{n,\alpha}(\mathcal{F}_{n-1,\alpha}(f)) = D_{n,\alpha} f$）を満足する。</p>
-
-                    <h3 class="sub-title">2. 素朴なハイパー差分商の帰着と「3つの世界の分裂」</h3>
-                    <p>べき乗の右逆演算 $\log_{f(x)}$ とスーパー冪根 $\operatorname{ssrt}_h$ を直接組んだ素朴な第3階層差分商 $L_3^{\mathrm{naive}} f(x) := \lim_{h \to 0} \operatorname{ssrt}_h(\log_{f(x)} f(x+h))$ を計算すると、特性傾き $\psi_3(g) := \left.\frac{\partial}{\partial h}(g \uparrow\uparrow h)\right|_{h=0} = 1/\operatorname{slog}'_g(1)$ を用いて次へ帰着する：</p>
-                    $$L_3^{\mathrm{naive}} f(x) = \psi_3^{-1}\!\left(\frac{f'(x)}{f(x)\ln f(x)}\right) = \psi_3^{-1}\!\left(\frac{d}{dx}\ln\ln f(x)\right)$$
-                    <p>内側が $\ln\ln y$ であるのに対し外側は $\psi_3^{-1}$ となるため両者は食い違い、第3階層の微分は「世界 I（可換 $\ln\ln$）」「世界 II（素朴差分商）」「世界 III（共役微分 $D_{3,\alpha}$）」の3世界へ分裂する。さらにゲージ歪み因子 $J_{3,\alpha}(y) := y\ln y \cdot \operatorname{slog}'_\alpha(y)$ は</p>
-                    $$J_{3,\alpha}(\alpha^y) = \frac{J_{3,\alpha}(y)}{\ln y}$$
-                    <p>を満たすため、いかなる定数正規化を施しても素朴差分商は $D_{3,\alpha}$ に帰着しない。次回は第3階層の特異壁と第4階層ペンテーションの奇偶交替現象へ踏み込む。</p>
-                </div>
-
-                <div id="ml-raw-box" style="display:none;" class="no-math">
-                    <textarea id="ml-raw-ta" class="acad-textarea no-math" rows="22" readonly></textarea>
-                </div>
-            </div>
-
-            <div id="ml-sub-2" style="display:none;">
-                <h3 class="sub-title">#2：負の整数格子ロックと奇偶交替現象</h3>
-                <textarea id="ml-draft-2" class="acad-textarea no-math" rows="6" oninput="localStorage.setItem('frontier_mldraft2', this.value)"></textarea>
-                <h3 class="sub-title">#3：一般化積分・テイラー展開・接続1形式のスペクトル分解</h3>
-                <textarea id="ml-draft-3" class="acad-textarea no-math" rows="6" oninput="localStorage.setItem('frontier_mldraft3', this.value)"></textarea>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 5: 出典 / REFERENCES (PLAIN URLS ONLY, NO AUTHOR ATTRIBUTION) -->
+    <!-- TAB 5: 出典 / REFERENCES -->
     <!-- ===================================================================== -->
     <div id="tab-refs" class="tab-panel">
         <div class="narrow-shell">
-            <h2 class="ch-title">
-                <span data-lang="ja">出典・参考文献</span>
-                <span data-lang="en">References &amp; Bibliography</span>
-            </h2>
-            <div id="ref-list"></div>
+            <div class="panel-card">
+                <h2 class="ch-title">
+                    <span data-lang="ja">出典・参考文献</span>
+                    <span data-lang="en">References &amp; Bibliography</span>
+                </h2>
 
-            <div class="plain-links">
-                <h3 class="sub-title" style="margin-top:0;">
-                    <span data-lang="ja">関連リンク</span>
-                    <span data-lang="en">Related Links</span>
-                </h3>
-                <ul>
-                    <li><a href="https://mathlog.info/articles/4BxO27muB6UiFjY1P3TT" target="_blank" rel="noopener noreferrer">https://mathlog.info/articles/4BxO27muB6UiFjY1P3TT</a></li>
-                    <li><a href="https://mathlog.info/articles/07cjpOXlZpBzzc3jRtW5" target="_blank" rel="noopener noreferrer">https://mathlog.info/articles/07cjpOXlZpBzzc3jRtW5</a></li>
-                </ul>
+                <div class="filter-bar" id="ref-filters">
+                    <button class="filter-btn active" data-cat="all" onclick="filterRefs('all')"><span data-lang="ja">すべて</span><span data-lang="en">All</span></button>
+                    <button class="filter-btn" data-cat="iter" onclick="filterRefs('iter')"><span data-lang="ja">反復関数・線形化</span><span data-lang="en">Iteration &amp; Linearization</span></button>
+                    <button class="filter-btn" data-cat="tet" onclick="filterRefs('tet')"><span data-lang="ja">テトレーション・超対数</span><span data-lang="en">Tetration &amp; Super-Log</span></button>
+                    <button class="filter-btn" data-cat="calc" onclick="filterRefs('calc')"><span data-lang="ja">非ニュートン微積分・可換ハイパー演算</span><span data-lang="en">Non-Newtonian Calculus</span></button>
+                </div>
+
+                <div id="ref-list"></div>
+
+                <div class="plain-links">
+                    <ul>
+                        <li><a href="https://mathlog.info/articles/4BxO27muB6UiFjY1P3TT" target="_blank" rel="noopener noreferrer">https://mathlog.info/articles/4BxO27muB6UiFjY1P3TT</a></li>
+                        <li><a href="https://mathlog.info/articles/07cjpOXlZpBzzc3jRtW5" target="_blank" rel="noopener noreferrer">https://mathlog.info/articles/07cjpOXlZpBzzc3jRtW5</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BUILT-IN CO-EDITING STUDIO DRAWER (GITHUB REST API INTEGRATION) -->
+    <!-- ===================================================================== -->
+    <div id="studio-backdrop" class="studio-backdrop no-print" onclick="if(event.target===this) closeStudio()">
+        <div class="studio-drawer" role="dialog" aria-modal="true" aria-label="Direct Co-Editing Studio">
+            <div class="studio-header">
+                <h2>
+                    <span data-lang="ja">ダイレクト共同編集スタジオ (GitHub API)</span>
+                    <span data-lang="en">Direct Co-Editing Studio (GitHub API)</span>
+                </h2>
+                <button class="btn-plain" onclick="closeStudio()">Close</button>
+            </div>
+            <div class="studio-body">
+                <div class="studio-box">
+                    <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted); margin-bottom:0.5rem;">
+                        Target Repository: <strong>vrnz496/-</strong> (Branch: <strong>main</strong> / File: <strong>index.html</strong>)
+                    </div>
+                    <div class="form-row" style="margin-bottom:0.55rem;">
+                        <label for="gh-pat">
+                            <span data-lang="ja">GitHub Fine-grained Personal Access Token（ブラウザ内 localStorage のみに保存）</span>
+                            <span data-lang="en">GitHub Fine-grained Personal Access Token (stored strictly in localStorage)</span>
+                        </label>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                            <input id="gh-pat" type="password" class="acad-input" style="flex:1; min-width:200px;" placeholder="github_pat_..." oninput="savePat(this.value)">
+                            <button class="btn-plain" onclick="testGitHubConnection()">
+                                <span data-lang="ja">接続テスト</span><span data-lang="en">Test Connection</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="gh-conn-status" class="status-line"></div>
+                </div>
+
+                <div class="sub-tabs">
+                    <button class="sub-tab-btn active" id="st-tab-append" onclick="switchStudioTab('append')">
+                        <span data-lang="ja">新セクション・定理を追加</span><span data-lang="en">Append Section / Theorem</span>
+                    </button>
+                    <button class="sub-tab-btn" id="st-tab-full" onclick="switchStudioTab('full')">
+                        <span data-lang="ja">HTMLソース更新 (v1.2〜)</span><span data-lang="en">Direct HTML Update</span>
+                    </button>
+                </div>
+
+                <!-- SUB-TAB 1: APPEND SECTION / THEOREM -->
+                <div id="st-panel-append">
+                    <div class="form-grid-2">
+                        <div class="form-row">
+                            <label><span data-lang="ja">セクション番号 (例: §8)</span><span data-lang="en">Section ID (e.g. §8)</span></label>
+                            <input id="sec-num" class="acad-input" style="width:100%;" value="§8">
+                        </div>
+                        <div class="form-row">
+                            <label><span data-lang="ja">ブロック種別</span><span data-lang="en">Block Type</span></label>
+                            <select id="sec-type" class="acad-select" style="width:100%;" onchange="renderStudioPreview()">
+                                <option value="section">一般セクション / Section</option>
+                                <option value="thm">定理 / Theorem</option>
+                                <option value="def">定義 / Definition</option>
+                                <option value="prop">命題 / Proposition</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-row">
+                            <label><span data-lang="ja">日本語タイトル</span><span data-lang="en">Japanese Title</span></label>
+                            <input id="sec-title-ja" class="acad-input" style="width:100%;" placeholder="例：第3階層の複素解析接続と固有関数" oninput="renderStudioPreview()">
+                        </div>
+                        <div class="form-row">
+                            <label><span data-lang="ja">英語タイトル</span><span data-lang="en">English Title</span></label>
+                            <input id="sec-title-en" class="acad-input" style="width:100%;" placeholder="e.g. Complex Continuation at Level 3" oninput="renderStudioPreview()">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label><span data-lang="ja">日本語本文（$ ... $ および $$ ... $$ の数式対応）</span><span data-lang="en">Japanese Content ($ ... $ and $$ ... $$ supported)</span></label>
+                        <textarea id="sec-body-ja" class="acad-textarea no-math" rows="4" placeholder="ボブが作成した日本語テキスト・数式をここに貼り付け..." oninput="renderStudioPreview()"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <label><span data-lang="ja">英語本文（空欄の場合は日本語と同一内容を表示）</span><span data-lang="en">English Content (defaults to Japanese if empty)</span></label>
+                        <textarea id="sec-body-en" class="acad-textarea no-math" rows="4" placeholder="English text and formulas..." oninput="renderStudioPreview()"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <label><span data-lang="ja">ライブ数式プレビュー (KaTeX)</span><span data-lang="en">Live KaTeX Preview</span></label>
+                        <div id="studio-live-preview" class="preview-box"></div>
+                    </div>
+
+                    <div style="display:flex; gap:0.65rem; align-items:center; flex-wrap:wrap; margin-top:1rem;">
+                        <button class="btn-primary" onclick="publishNewSectionToGitHub()">
+                            <span data-lang="ja">GitHubへコミットして公開</span><span data-lang="en">Publish to GitHub</span>
+                        </button>
+                    </div>
+                    <div id="studio-pub-status" class="status-line"></div>
+                </div>
+
+                <!-- SUB-TAB 2: FULL HTML SOURCE UPDATE -->
+                <div id="st-panel-full" style="display:none;">
+                    <p style="font-size:0.86rem; color:var(--ink-muted);">
+                        <span data-lang="ja">大型アップデート（v1.2以降）でボブが新しい全体HTMLコードを生成した際、ここに貼り付けて1クリックで <code>vrnz496/-/index.html</code> を直接上書き更新できます。</span>
+                        <span data-lang="en">Paste full updated HTML code (for major version upgrades like v1.2) to overwrite <code>vrnz496/-/index.html</code> directly in one click.</span>
+                    </p>
+                    <div class="form-row">
+                        <label><span data-lang="ja">コミットメッセージ</span><span data-lang="en">Commit Message</span></label>
+                        <input id="full-commit-msg" class="acad-input" style="width:100%;" value="Update Working Paper via Co-Editing Studio">
+                    </div>
+                    <div class="form-row">
+                        <label><span data-lang="ja">完全HTMLソースコード</span><span data-lang="en">Full HTML Source Code</span></label>
+                        <textarea id="full-html-input" class="acad-textarea no-math" rows="12" placeholder="<!DOCTYPE html>..."></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="publishFullHtmlToGitHub()">
+                        <span data-lang="ja">全体HTMLをGitHubへ上書き公開</span><span data-lang="en">Overwrite &amp; Publish Full HTML</span>
+                    </button>
+                    <div id="studio-full-status" class="status-line"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -1497,12 +1851,15 @@
     <!-- SCRIPT -->
     <!-- ===================================================================== -->
     <script>
+        const GH_CONFIG = { owner: 'vrnz496', repo: '-', branch: 'main', path: 'index.html', notesPath: 'research_notes.md' };
+        const PAT_STORAGE_KEY = 'vrnz_gh_pat';
+
         function showToast(msg) {
             const el = document.getElementById('toast');
             el.textContent = msg;
             el.classList.add('show');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
         }
 
         function copyText(text, msg) {
@@ -1528,6 +1885,7 @@
 
         let currentLang = localStorage.getItem('frontier_lang') || 'ja';
         let currentTab = 'paper';
+        let currentRefCat = 'all';
 
         function setLang(lang) {
             currentLang = lang;
@@ -1537,7 +1895,7 @@
             document.getElementById('lang-en').classList.toggle('active', lang === 'en');
             document.title = lang === 'ja'
                 ? 'フロンティアへの挑戦：ハイパー演算における一般化微積分学の構築 (Working Paper v1.1)'
-                : 'Challenge to the Frontier: Generalized Calculus on Hyperoperations (Working Paper v1.1)';
+                : 'Challenge to the Frontier: Constructing Generalized Calculus on Hyperoperations (Working Paper v1.1)';
             renderProblemSelectors();
             renderRefs();
             if (currentTab === 'sim') updateAllSimulations();
@@ -1559,7 +1917,286 @@
         }
 
         // ---------------------------------------------------------------------
-        // Numerical Math Engine
+        // GitHub REST API Co-Editing Studio
+        // ---------------------------------------------------------------------
+        function openStudio() {
+            document.getElementById('studio-backdrop').classList.add('open');
+            const saved = localStorage.getItem(PAT_STORAGE_KEY) || '';
+            document.getElementById('gh-pat').value = saved;
+            renderStudioPreview();
+        }
+        function closeStudio() {
+            document.getElementById('studio-backdrop').classList.remove('open');
+        }
+        function savePat(val) {
+            localStorage.setItem(PAT_STORAGE_KEY, val.trim());
+        }
+        function switchStudioTab(mode) {
+            document.getElementById('st-panel-append').style.display = mode === 'append' ? 'block' : 'none';
+            document.getElementById('st-panel-full').style.display = mode === 'full' ? 'block' : 'none';
+            document.getElementById('st-tab-append').classList.toggle('active', mode === 'append');
+            document.getElementById('st-tab-full').classList.toggle('active', mode === 'full');
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunk) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+            }
+            return btoa(binary);
+        }
+
+        function base64ToUtf8(b64) {
+            const clean = b64.replace(/\s/g, '');
+            const binary = atob(clean);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return new TextDecoder('utf-8').decode(bytes);
+        }
+
+        async function testGitHubConnection() {
+            const pat = (localStorage.getItem(PAT_STORAGE_KEY) || '').trim();
+            const statusEl = document.getElementById('gh-conn-status');
+            if (!pat) {
+                statusEl.textContent = 'Error: Personal Access Token is empty.';
+                return;
+            }
+            statusEl.textContent = 'Testing connection to vrnz496/- ...';
+            try {
+                const res = await fetch(`https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}`, {
+                    headers: {
+                        'Authorization': `Bearer ${pat}`,
+                        'Accept': 'application/vnd.github+json',
+                        'X-GitHub-Api-Version': '2022-11-28'
+                    }
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                const pushOk = data.permissions && data.permissions.push;
+                statusEl.textContent = `Connected: ${data.full_name} (Push permission: ${pushOk ? 'OK' : 'Read-only'})`;
+            } catch (err) {
+                statusEl.textContent = `Connection failed: ${err.message}`;
+            }
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function formatMathParagraphs(rawText) {
+            const lines = rawText.trim().split(/\n\s*\n/);
+            return lines.map(block => {
+                const t = block.trim();
+                if (!t) return '';
+                if (t.startsWith('$$') && t.endsWith('$$')) return t;
+                return `<p>${escapeHtml(t).replace(/\n/g, '<br>')}</p>`;
+            }).join('\n');
+        }
+
+        function buildDynamicSectionHtml() {
+            const num = document.getElementById('sec-num').value.trim() || '§8';
+            const type = document.getElementById('sec-type').value;
+            const titleJa = document.getElementById('sec-title-ja').value.trim() || '新規追加セクション';
+            const titleEn = document.getElementById('sec-title-en').value.trim() || titleJa;
+            const bodyJa = document.getElementById('sec-body-ja').value.trim();
+            const bodyEn = document.getElementById('sec-body-en').value.trim() || bodyJa;
+
+            const slug = 'sec-dyn-' + Date.now();
+            const jaHtml = formatMathParagraphs(bodyJa);
+            const enHtml = formatMathParagraphs(bodyEn);
+
+            let innerBlock = '';
+            if (type === 'section') {
+                innerBlock = `<div data-lang="ja">${jaHtml}</div>\n<div data-lang="en">${enHtml}</div>`;
+            } else {
+                const envClass = type === 'def' ? 'def' : 'thm';
+                const labelMapJa = { thm: '定理', def: '定義', prop: '命題' };
+                const labelMapEn = { thm: 'Theorem', def: 'Definition', prop: 'Proposition' };
+                innerBlock = `
+<div class="math-env ${envClass}">
+    <span class="env-head">
+        <span data-lang="ja">${escapeHtml(labelMapJa[type])}（${escapeHtml(titleJa)}）</span>
+        <span data-lang="en">${escapeHtml(labelMapEn[type])} (${escapeHtml(titleEn)}).</span>
+    </span>
+    <div data-lang="ja">${jaHtml}</div>
+    <div data-lang="en">${enHtml}</div>
+</div>`;
+            }
+
+            const sectionHtml = `
+                <section id="${slug}" class="chapter">
+                    <h2 class="ch-title">
+                        <span data-lang="ja">${escapeHtml(num)}　${escapeHtml(titleJa)}</span>
+                        <span data-lang="en">${escapeHtml(num)}. ${escapeHtml(titleEn)}</span>
+                    </h2>
+                    ${innerBlock}
+                </section>`;
+
+            const tocLi = `<li><a href="#${slug}"><span data-lang="ja">${escapeHtml(num)} ${escapeHtml(titleJa)}</span><span data-lang="en">${escapeHtml(num)} ${escapeHtml(titleEn)}</span></a></li>`;
+            return { sectionHtml, tocLi, titleJa };
+        }
+
+        function renderStudioPreview() {
+            const box = document.getElementById('studio-live-preview');
+            if (!box) return;
+            const { sectionHtml } = buildDynamicSectionHtml();
+            box.innerHTML = sectionHtml;
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(box, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        async function putFileToGitHub(filePath, newContentStr, commitMessage, statusEl) {
+            const pat = (localStorage.getItem(PAT_STORAGE_KEY) || '').trim();
+            if (!pat) {
+                statusEl.textContent = 'Error: Please enter your GitHub PAT above first.';
+                return false;
+            }
+            const apiUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${filePath}`;
+            const headers = {
+                'Authorization': `Bearer ${pat}`,
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+                'Content-Type': 'application/json'
+            };
+
+            let sha = undefined;
+            const getRes = await fetch(`${apiUrl}?ref=${GH_CONFIG.branch}`, { headers });
+            if (getRes.ok) {
+                const getData = await getRes.json();
+                sha = getData.sha;
+            } else if (getRes.status !== 404) {
+                throw new Error(`GET failed (HTTP ${getRes.status})`);
+            }
+
+            const bodyPayload = {
+                message: commitMessage,
+                content: utf8ToBase64(newContentStr),
+                branch: GH_CONFIG.branch
+            };
+            if (sha) bodyPayload.sha = sha;
+
+            const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers,
+                body: JSON.stringify(bodyPayload)
+            });
+            if (!putRes.ok) {
+                const errJson = await putRes.json().catch(() => ({}));
+                throw new Error(errJson.message || `PUT failed (HTTP ${putRes.status})`);
+            }
+            return true;
+        }
+
+        async function publishNewSectionToGitHub() {
+            const statusEl = document.getElementById('studio-pub-status');
+            const pat = (localStorage.getItem(PAT_STORAGE_KEY) || '').trim();
+            if (!pat) {
+                statusEl.textContent = 'Error: GitHub PAT is not set.';
+                return;
+            }
+            const bodyJa = document.getElementById('sec-body-ja').value.trim();
+            if (!bodyJa) {
+                statusEl.textContent = 'Error: Japanese content is empty.';
+                return;
+            }
+
+            statusEl.textContent = 'Fetching current index.html from GitHub...';
+            try {
+                const apiUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}?ref=${GH_CONFIG.branch}`;
+                const getRes = await fetch(apiUrl, {
+                    headers: {
+                        'Authorization': `Bearer ${pat}`,
+                        'Accept': 'application/vnd.github+json',
+                        'X-GitHub-Api-Version': '2022-11-28'
+                    }
+                });
+                if (!getRes.ok) throw new Error(`Failed to fetch index.html (HTTP ${getRes.status})`);
+                const fileObj = await getRes.json();
+                let htmlSource = base64ToUtf8(fileObj.content);
+
+                const { sectionHtml, tocLi, titleJa } = buildDynamicSectionHtml();
+                const tocMarker = '<!-- DYNAMIC_TOC_END -->';
+                const secMarker = '<!-- DYNAMIC_SECTIONS_END -->';
+
+                if (!htmlSource.includes(secMarker)) {
+                    throw new Error('Marker <!-- DYNAMIC_SECTIONS_END --> not found in index.html');
+                }
+                if (htmlSource.includes(tocMarker)) {
+                    htmlSource = htmlSource.replace(tocMarker, `${tocLi}\n                    ${tocMarker}`);
+                }
+                htmlSource = htmlSource.replace(secMarker, `${sectionHtml}\n\n                ${secMarker}`);
+
+                statusEl.textContent = 'Committing updated index.html to GitHub...';
+                const putRes = await fetch(`https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${pat}`,
+                        'Accept': 'application/vnd.github+json',
+                        'X-GitHub-Api-Version': '2022-11-28',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `Add section: ${titleJa}`,
+                        content: utf8ToBase64(htmlSource),
+                        sha: fileObj.sha,
+                        branch: GH_CONFIG.branch
+                    })
+                });
+                if (!putRes.ok) {
+                    const errData = await putRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `Commit failed (HTTP ${putRes.status})`);
+                }
+                statusEl.textContent = 'Published! GitHub Pages will reflect the update in ~1 minute.';
+                showToast('Committed to GitHub!');
+            } catch (err) {
+                statusEl.textContent = `Error: ${err.message}`;
+            }
+        }
+
+        async function publishFullHtmlToGitHub() {
+            const statusEl = document.getElementById('studio-full-status');
+            const newHtml = document.getElementById('full-html-input').value.trim();
+            const msg = document.getElementById('full-commit-msg').value.trim() || 'Update index.html';
+            if (!newHtml.includes('</html>')) {
+                statusEl.textContent = 'Error: Please paste a complete HTML document ending with </html>.';
+                return;
+            }
+            statusEl.textContent = 'Uploading full HTML to GitHub...';
+            try {
+                const ok = await putFileToGitHub(GH_CONFIG.path, newHtml, msg, statusEl);
+                if (ok) {
+                    statusEl.textContent = 'Full HTML committed! Reload page in ~1 minute.';
+                    showToast('Full HTML updated!');
+                }
+            } catch (err) {
+                statusEl.textContent = `Error: ${err.message}`;
+            }
+        }
+
+        async function commitNotesToGitHub() {
+            const md = buildProblemsMd();
+            const dummyStatus = { set textContent(v) { showToast(v); } };
+            try {
+                const ok = await putFileToGitHub(GH_CONFIG.notesPath, md, 'Sync research notes from portal', dummyStatus);
+                if (ok) showToast('Synced research_notes.md to GitHub!');
+            } catch (err) {
+                showToast('Sync failed: ' + err.message);
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // Numerical Math Engine (Robbins Carleman Solver & Koenigs Linearization)
         // ---------------------------------------------------------------------
         function solveRobbins(alpha, N) {
             const lnA = Math.log(alpha);
@@ -1651,7 +2288,7 @@
         // ---------------------------------------------------------------------
         // Canvas Plotting
         // ---------------------------------------------------------------------
-        let sim = { alpha: Math.E, N: 12, c: null, psi3: NaN, fp: NaN, fpSlope: NaN };
+        let sim = { alpha: Math.E, N: 12, c: null, psi3: NaN, fp: NaN, fpSlope: NaN, cE: null };
 
         function setupHiDPI(canvas) {
             const rect = canvas.getBoundingClientRect();
@@ -1686,6 +2323,7 @@
             document.getElementById('val-order').textContent = N;
 
             const c = solveRobbins(alpha, N);
+            const cE = solveRobbins(Math.E, Math.max(N, 12));
             const psi3 = 1.0 / evalPolyDeriv(1.0, c);
 
             let lo = -1.992, hi = -1.005, fp = NaN, fpSlope = NaN;
@@ -1701,7 +2339,7 @@
                 fpSlope = (tetEval(fp + eps, alpha, c) - tetEval(fp - eps, alpha, c)) / (2 * eps);
             }
 
-            sim = { alpha, N, c, psi3, fp, fpSlope };
+            sim = { alpha, N, c, psi3, fp, fpSlope, cE };
             document.getElementById('stat-psi3').textContent = isFinite(psi3) ? psi3.toFixed(5) : '—';
             document.getElementById('stat-fp').textContent = isFinite(fp) ? fp.toFixed(5) : '—';
             document.getElementById('stat-fpslope').textContent = isFinite(fpSlope) ? fpSlope.toFixed(4) : '—';
@@ -1716,9 +2354,9 @@
         function drawAxes(ctx, W, H, xMin, xMax, yMin, yMax) {
             const toX = x => ((x - xMin) / (xMax - xMin)) * W;
             const toY = y => H - ((y - yMin) / (yMax - yMin)) * H;
-            ctx.fillStyle = '#fdfcf9';
+            ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, W, H);
-            ctx.strokeStyle = '#e8e5de';
+            ctx.strokeStyle = '#eceae2';
             ctx.lineWidth = 1;
             for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
                 ctx.beginPath(); ctx.moveTo(toX(x), 0); ctx.lineTo(toX(x), H); ctx.stroke();
@@ -1726,7 +2364,7 @@
             for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
                 ctx.beginPath(); ctx.moveTo(0, toY(y)); ctx.lineTo(W, toY(y)); ctx.stroke();
             }
-            ctx.strokeStyle = '#a8a399';
+            ctx.strokeStyle = '#b8b4a8';
             if (yMin <= 0 && yMax >= 0) { ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.stroke(); }
             if (xMin <= 0 && xMax >= 0) { ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke(); }
             return { toX, toY };
@@ -1739,10 +2377,10 @@
             const zMin = -2.5, zMax = 3.0, yMin = -2.6, yMax = 4.5;
             const { toX, toY } = drawAxes(ctx, W, H, zMin, zMax, yMin, yMax);
 
-            ctx.strokeStyle = '#7a1c1c';
+            ctx.strokeStyle = '#7c2d12';
             ctx.setLineDash([4, 4]);
             ctx.beginPath(); ctx.moveTo(toX(-2), 0); ctx.lineTo(toX(-2), H); ctx.stroke();
-            ctx.strokeStyle = '#a8a399';
+            ctx.strokeStyle = '#b8b4a8';
             ctx.setLineDash([2, 3]);
             ctx.beginPath(); ctx.moveTo(toX(zMin), toY(zMin)); ctx.lineTo(toX(zMax), toY(zMax)); ctx.stroke();
             ctx.setLineDash([]);
@@ -1757,7 +2395,7 @@
             }
             ctx.stroke();
 
-            ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2.2; ctx.beginPath();
+            ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2; ctx.beginPath();
             st = false;
             for (let i = 0; i <= 240; i++) {
                 const z = -1.985 + (zMax - (-1.985)) * (i / 240);
@@ -1767,30 +2405,33 @@
             }
             ctx.stroke();
 
-            ctx.fillStyle = '#1a1a1a';
+            ctx.fillStyle = '#18181b';
             [[-1, 0], [0, 1], [1, sim.alpha]].forEach(([px, py]) => {
                 ctx.beginPath(); ctx.arc(toX(px), toY(py), 3, 0, Math.PI * 2); ctx.fill();
             });
             if (isFinite(sim.fp)) {
-                ctx.fillStyle = '#7a1c1c';
+                ctx.fillStyle = '#7c2d12';
                 ctx.beginPath(); ctx.arc(toX(sim.fp), toY(sim.fp), 4.5, 0, Math.PI * 2); ctx.fill();
             }
             if (hoverZ !== null) {
-                ctx.strokeStyle = 'rgba(122,28,28,0.45)';
+                ctx.strokeStyle = 'rgba(124,45,18,0.45)';
                 ctx.beginPath(); ctx.moveTo(toX(hoverZ), 0); ctx.lineTo(toX(hoverZ), H); ctx.stroke();
             }
         }
 
         function evalTestFunc(type, x) {
-            if (type === 'exp') return { fx: Math.exp(x), dfx: Math.exp(x) };
-            if (type === 'expexp') { const f = Math.exp(Math.exp(x)); return { fx: f, dfx: f * Math.exp(x) }; }
             if (type === 'quad') return { fx: x * x + 2.0, dfx: 2.0 * x };
-            const fx = tetEval(x, sim.alpha, sim.c);
+            if (type === 'exp') return { fx: Math.exp(x), dfx: Math.exp(x) };
+            if (type === 'exp_exp') {
+                const ex = Math.exp(x);
+                const eex = Math.exp(ex);
+                return { fx: eex, dfx: eex * ex };
+            }
+            const fx = tetEval(x, Math.E, sim.cE);
             const eps = 1e-4;
-            return { fx, dfx: (tetEval(x + eps, sim.alpha, sim.c) - tetEval(x - eps, sim.alpha, sim.c)) / (2 * eps) };
+            return { fx, dfx: (tetEval(x + eps, Math.E, sim.cE) - tetEval(x - eps, Math.E, sim.cE)) / (2 * eps) };
         }
 
-        // Solve psi_3(g) = target numerically for World II comparison
         function invPsi3(target) {
             if (!isFinite(target) || target <= 0.1) return NaN;
             let lo = 1.46, hi = 6.0;
@@ -1806,9 +2447,9 @@
         function drawModel2() {
             const type = document.getElementById('sim-func').value;
             const s1 = setupHiDPI(document.getElementById('canvas-m2-diff'));
-            if (s1 && sim.c) {
+            if (s1 && sim.cE) {
                 const { ctx, W, H } = s1;
-                const xMin = 0.1, xMax = 1.35, yMin = 0.5, yMax = 6.0;
+                const xMin = 0.1, xMax = 1.25, yMin = 0.5, yMax = 6.0;
                 const { toX, toY } = drawAxes(ctx, W, H, xMin, xMax, yMin, yMax);
                 const p1 = [], p2 = [], p3 = [];
                 for (let i = 0; i <= 60; i++) {
@@ -1817,8 +2458,8 @@
                     const lnlnD = fx > 1.01 ? dfx / (fx * Math.log(fx)) : NaN;
                     p1.push([x, isFinite(lnlnD) ? Math.exp(Math.exp(lnlnD)) : NaN]);
                     p2.push([x, isFinite(lnlnD) ? invPsi3(lnlnD) : NaN]);
-                    const inner = slogEval(fx, sim.alpha, sim.c).deriv * dfx;
-                    p3.push([x, inner > -2.0 ? tetEval(inner, sim.alpha, sim.c) : NaN]);
+                    const inner = slogEval(fx, Math.E, sim.cE).deriv * dfx;
+                    p3.push([x, inner > -2.0 ? tetEval(inner, Math.E, sim.cE) : NaN]);
                 }
                 const plot = (pts, col, lw) => {
                     ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
@@ -1831,22 +2472,22 @@
                 };
                 plot(p1, '#1e3a5f', 1.7);
                 plot(p2, '#3f6212', 1.7);
-                plot(p3, '#7a1c1c', 2.2);
+                plot(p3, '#7c2d12', 2.2);
             }
             const alertEl = document.getElementById('m2-alert');
-            alertEl.textContent = type === 'tet'
-                ? (currentLang === 'ja' ? `基本関数 H₃,ₐ(x)：世界 III（赤）は全点で定数 α = ${sim.alpha.toFixed(3)} を抽出します。` : `Basic function H₃,ₐ(x): World III (burgundy) extracts constant α = ${sim.alpha.toFixed(3)} identically.`)
-                : (currentLang === 'ja' ? '世界 I（可換 ln ln）・世界 II（素朴差分商）・世界 III（共役微分 D₃,ₐ）の3曲線を比較表示しています。' : 'Comparing World I (commutative ln ln), World II (naive quotient), and World III (conjugated D₃,ₐ).');
+            alertEl.textContent = type === 'tet_e'
+                ? (currentLang === 'ja' ? '基本関数 H₃,e(x)：世界 III（赤茶）は全点で定数 e ≈ 2.71828 を抽出します。' : 'Basic function H₃,e(x): World III (burgundy) extracts constant e ≈ 2.71828 identically.')
+                : (currentLang === 'ja' ? '世界 I（可換 ln ln）・世界 II（素朴差分商）・世界 III（共役微分 D₃,e）の3曲線を比較表示しています。' : 'Comparing World I (commutative ln ln), World II (naive quotient), and World III (conjugate D₃,e).');
 
             const s2 = setupHiDPI(document.getElementById('canvas-m2-gauge'));
-            if (s2 && sim.c) {
+            if (s2 && sim.cE) {
                 const { ctx, W, H } = s2;
                 const xMin = 1.05, xMax = 10.0, yMin = 0, yMax = 1.2;
                 const { toX, toY } = drawAxes(ctx, W, H, xMin, xMax, yMin, yMax);
-                ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2.0; ctx.beginPath();
+                ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.0; ctx.beginPath();
                 for (let i = 0; i <= 150; i++) {
                     const y = xMin + (xMax - xMin) * (i / 150);
-                    const J = y * Math.log(y) * slogEval(y, sim.alpha, sim.c).deriv;
+                    const J = y * Math.log(y) * slogEval(y, Math.E, sim.cE).deriv;
                     if (i === 0) ctx.moveTo(toX(y), toY(J)); else ctx.lineTo(toX(y), toY(J));
                 }
                 ctx.stroke();
@@ -1881,10 +2522,10 @@
                 const { ctx, W, H } = s1;
                 const zMin = -5.5, zMax = 1.3, yMin = -2.3, yMax = 3.2;
                 const { toX, toY } = drawAxes(ctx, W, H, zMin, zMax, yMin, yMax);
-                ctx.strokeStyle = '#7a1c1c'; ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = '#7c2d12'; ctx.setLineDash([4, 4]);
                 ctx.beginPath(); ctx.moveTo(0, toY(sim.fp)); ctx.lineTo(W, toY(sim.fp)); ctx.stroke();
                 ctx.setLineDash([]);
-                ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2.1; ctx.beginPath();
+                ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.1; ctx.beginPath();
                 let st = false;
                 for (let i = 0; i <= 100; i++) {
                     const z = zMin + (zMax - zMin) * (i / 100);
@@ -1916,7 +2557,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // Problems Log & Progress Bar
+        // Challenges Log & Progress Bar
         // ---------------------------------------------------------------------
         const PROB_KEYS = ['p1', 'p2', 'p3', 'p4'];
         function getProbStore() { try { return JSON.parse(localStorage.getItem('frontier_probs_v11')) || {}; } catch { return {}; } }
@@ -1933,7 +2574,7 @@
             const store = getProbStore();
             const opts = currentLang === 'ja'
                 ? [['open', '未着手'], ['progress', '検討中'], ['resolved', '解決済']]
-                : [['open', 'Open'], ['progress', 'In Progress'], ['resolved', 'Resolved']];
+                : [['open', 'Not Started'], ['progress', 'In Progress'], ['resolved', 'Resolved']];
             document.querySelectorAll('.prob-status').forEach(sel => {
                 const k = sel.dataset.key;
                 const cur = store[k]?.status || 'open';
@@ -1950,55 +2591,136 @@
         function buildProblemsMd() {
             const d = getProbStore();
             let md = '# Challenge to the Frontier — Research Notes\n\n';
-            PROB_KEYS.forEach((k, i) => { md += `## Problem ${i+1} (${d[k]?.status || 'open'})\n${d[k]?.note || '(empty)'}\n\n`; });
+            PROB_KEYS.forEach((k, i) => { md += `## Challenge ${i+1} (${d[k]?.status || 'open'})\n${d[k]?.note || '(empty)'}\n\n`; });
             const sc = localStorage.getItem('frontier_scratch_v11') || '';
             if (sc.trim()) md += `## Scratchpad\n${sc}\n`;
             return md;
         }
-        function copyProblemsMd() { copyText(buildProblemsMd(), 'Copied research notes'); }
-        function downloadProblemsMd() { downloadFile('frontier_research_notes.md', buildProblemsMd()); }
+        function copyProblemsMd() { copyText(buildProblemsMd(), 'Copied report for Bob'); }
 
         // ---------------------------------------------------------------------
-        // Mathlog Standalone Inaugural Draft #1
+        // Mathlog Official Compatible Markdown (:::definition / :::theorem / :::proof)
         // ---------------------------------------------------------------------
         const MATHLOG_MD = [
-            '# フロンティアへの挑戦 #1：ハイパー演算の微積分はなぜ第3階層で分裂するのか？',
+            '## 1. はじめに',
             '',
-            '通常微分（第1階層：加法）と乗法微分（第2階層：乗法）を並べたとき、誰もが一度は次のような問いを抱くはずだ。',
+            '通常微分（第1階層：加法）と乗法微分（第2階層：乗法）を並べて眺めたとき、次の疑問が自然に浮かぶ。',
             '',
             '> **「べき乗、テトレーション、ペンテーション……ハイパー演算の各階層に対応する『微積分』を統一的に構成できないか？」**',
             '',
-            'しかし実際に第3階層（テトレーション）へ足を踏み入れると、第2階層まで機能していた素朴な直感が音を立てて崩れ始める。本シリーズ **『フロンティアへの挑戦』** では、ハイパー演算の微積分学を公理的・微分幾何学的に体系化することを目指す。',
+            'しかし実際に第3階層（テトレーション）へ足を踏み入れると、第2階層まで機能していた素朴な直感が音を立てて崩れ始める。本シリーズ **『フロンティアへの挑戦』** では、ハイパー演算の微積分学を公理的・幾何学的に体系化することを目指す。',
             '',
-            '第1回となる本稿では、**統一的な一般化微分の定式化**と、第3階層で起きる**「素朴な差分商と共役微分の分裂」**の正体を厳密に突き止める。',
-            '',
-            '---',
-            '',
-            '## 1. 統一ハイパー生成子と一般化微分の定義',
-            '',
-            '第 $n-1$ 階層の反復作用素 $\\mathcal{F}_{n-1,\\alpha}$ と初期単位元 $e_{n-1}$ に関するアーベル型反復方程式',
-            '$$H_{n,\\alpha}(z+1) = \\mathcal{F}_{n-1,\\alpha}\\!\\left(H_{n,\\alpha}(z)\\right), \\qquad H_{n,\\alpha}(0) = e_{n-1}$$',
-            'の狭義単調増加な実解析的主解を**第 $n$ 階層生成子 $H_{n,\\alpha}$**、その逆写像を $L_{n,\\alpha} := H_{n,\\alpha}^{-1}$ と定める（$n=3$ では Kneser の正則解による連続テトレーション ${}^z\\alpha$ と超対数 $\\operatorname{slog}_\\alpha$ を採用する）。',
-            '',
-            'これを用いて自然な加法とスカラー倍を',
-            '$$u \\oplus_{n,\\alpha} v := H_{n,\\alpha}\\!\\left(L_{n,\\alpha}(u) + L_{n,\\alpha}(v)\\right), \\qquad c \\odot_{n,\\alpha} u := H_{n,\\alpha}\\!\\left(c \\cdot L_{n,\\alpha}(u)\\right)$$',
-            'と定め、**第 $n$ 階層一般化微分**を次で定義する：',
-            '$$D_{n,\\alpha} f(x) := \\lim_{h \\to 0} H_{n,\\alpha}\\!\\left(\\frac{L_{n,\\alpha}(f(x+h)) - L_{n,\\alpha}(f(x))}{h}\\right) = H_{n,\\alpha}\\!\\left(\\frac{d}{dx}\\,L_{n,\\alpha}(f(x))\\right)$$',
-            '',
-            'この定義は $n=1$ で通常微分、$n=2$ で底 $\\alpha$ に依存しない乗法微分 $\\exp(f\'/f)$ を再現し、任意の階層で線形性・定数関数の消滅（$D_{n,\\alpha} C = e_{n-1}$）・底の抽出（$D_{n,\\alpha}(H_{n,\\alpha}(x)) = \\alpha$）・タワー上昇不変性（$D_{n,\\alpha}(\\mathcal{F}_{n-1,\\alpha}(f)) = D_{n,\\alpha} f$）を満足する。',
+            '第1回となる今回は、**統一的な一般化微分の定式化**と、第3階層で起きる**「素朴な差分商と共役微分の分裂」**の正体を厳密に突き止める。',
             '',
             '---',
             '',
-            '## 2. 素朴なハイパー差分商の帰着と「3つの世界の分裂」',
+            '## 2. 統一ハイパー生成子と一般化微分の定義',
             '',
-            'べき乗の右逆演算 $\\log_{f(x)}$ とスーパー冪根 $\\operatorname{ssrt}_h$ を直接組んだ素朴な第3階層差分商 $L_3^{\\mathrm{naive}} f(x) := \\lim_{h \\to 0} \\operatorname{ssrt}_h(\\log_{f(x)} f(x+h))$ を計算すると、特性傾き $\\psi_3(g) := \\left.\\frac{\\partial}{\\partial h}(g \\uparrow\\uparrow h)\\right|_{h=0} = 1/\\operatorname{slog}\'_g(1)$ を用いて次へ帰着する：',
-            '$$L_3^{\\mathrm{naive}} f(x) = \\psi_3^{-1}\\!\\left(\\frac{f\'(x)}{f(x)\\ln f(x)}\\right) = \\psi_3^{-1}\\!\\left(\\frac{d}{dx}\\ln\\ln f(x)\\right)$$',
+            '通常微分と乗法微分を見比べると、両者は「加法の世界へ変換する写像」で共役をとった形になっている。',
             '',
-            '内側が $\\ln\\ln y$ であるのに対し外側は $\\psi_3^{-1}$ となるため両者は食い違い、第3階層の微分は「世界 I（可換 $\\ln\\ln$）」「世界 II（素朴差分商）」「世界 III（共役微分 $D_{3,\\alpha}$）」の3世界へ分裂する。さらにゲージ歪み因子 $J_{3,\\alpha}(y) := y\\ln y \\cdot \\operatorname{slog}\'_\\alpha(y)$ は',
-            '$$J_{3,\\alpha}(\\alpha^y) = \\frac{J_{3,\\alpha}(y)}{\\ln y}$$',
-            'を満たすため、いかなる定数正規化を施しても素朴差分商は $D_{3,\\alpha}$ に帰着しない。',
+            '- 通常微分： $f\'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$',
+            '- 乗法微分： $f^*(x) = \\lim_{h \\to 0} \\left(\\frac{f(x+h)}{f(x)}\\right)^{1/h} = \\exp\\left(\\lim_{h \\to 0}\\frac{\\ln f(x+h) - \\ln f(x)}{h}\\right)$',
             '',
-            '次回は第3階層の特異壁と第4階層ペンテーションの奇偶交替現象へ踏み込む。'
+            'これを任意の自然数階層 $n$ へ統一するために、第 $n-1$ 階層の反復作用素 $\\mathcal{F}_{n-1,\\alpha}$ と単位元 $e_{n-1}$ に関するアーベル方程式の逆問題',
+            '',
+            '$$',
+            'H_{n,\\alpha}(z+1) = \\mathcal{F}_{n-1,\\alpha}\\left(H_{n,\\alpha}(z)\\right), \\qquad H_{n,\\alpha}(0) = e_{n-1}',
+            '$$',
+            '',
+            'を満足する実解析的・狭義単調増加な主解を**第 $n$ 階層生成子 $H_{n,\\alpha}$** とし、その逆関数を $L_{n,\\alpha} := H_{n,\\alpha}^{-1}$ と定める（ $n=3$ では Kneser の複素正則解による連続テトレーション ${}^z \\alpha$ 、およびその逆関数である超対数 $\\mathrm{slog}_\\alpha$ を採用する）。',
+            '',
+            '各階層での対応は次のようになる。',
+            '',
+            '| 階層 $n$ | 反復作用素 $\\mathcal{F}_{n-1,\\alpha}(y)$ | 単位元 $e_{n-1}$ | 生成子 $H_{n,\\alpha}(z)$ | 逆写像 $L_{n,\\alpha}(y)$ |',
+            '| --- | --- | --- | --- | --- |',
+            '| $1$ | $y + 1$ | $0$ | $z$ | $y$ |',
+            '| $2$ | $\\alpha \\cdot y$ | $1$ | $\\alpha^z$ | $\\log_\\alpha y$ |',
+            '| $3$ | $\\alpha^y$ | $1$ | ${}^z \\alpha$ | $\\mathrm{slog}_\\alpha y$ |',
+            '| $4$ | ${}^y \\alpha$ | $1$ | $\\alpha \\uparrow\\uparrow\\uparrow z$ | $\\mathrm{slog}^{(4)}_\\alpha y$ |',
+            '',
+            'この $H_{n,\\alpha}$ と $L_{n,\\alpha}$ を用いて、第 $n$ 階層の**自然な加法**と**スカラー倍**を次のように定義する。',
+            '',
+            '$$',
+            'u \\oplus_{n,\\alpha} v := H_{n,\\alpha}\\left(L_{n,\\alpha}(u) + L_{n,\\alpha}(v)\\right), \\qquad c \\odot_{n,\\alpha} u := H_{n,\\alpha}\\left(c \\cdot L_{n,\\alpha}(u)\\right)',
+            '$$',
+            '',
+            'さらに、第 $n$ 階層一般化微分を次の極限で定める。',
+            '',
+            ':::definition 第 n 階層一般化微分',
+            '関数 $f$ に対し、第 $n$ 階層一般化微分 $D_{n,\\alpha} f(x)$ を次で定義する。',
+            '',
+            '$$',
+            'D_{n,\\alpha} f(x) := \\lim_{h \\to 0} H_{n,\\alpha}\\left(\\frac{L_{n,\\alpha}(f(x+h)) - L_{n,\\alpha}(f(x))}{h}\\right) = H_{n,\\alpha}\\left(\\frac{d}{dx} L_{n,\\alpha}(f(x))\\right)',
+            '$$',
+            ':::',
+            '',
+            'この定義は既存理論を自然に包含しつつ、第3階層以上でも基本法則を保つ。',
+            '',
+            ':::proposition 基本性質パッケージ',
+            '定義域が保たれる範囲で、以下が成立する。',
+            '',
+            '1. **既存微分の包含**： $n=1$ で通常微分 $f\'(x)$ 、 $n=2$ で乗法微分 $\\exp(f\'(x)/f(x))$ に一致する（ $n=2$ では底 $\\alpha$ が約分されて消える）。',
+            '2. **線形性の回復**： $D_{n,\\alpha}(f \\oplus_{n,\\alpha} g) = D_{n,\\alpha} f \\oplus_{n,\\alpha} D_{n,\\alpha} g$ および $D_{n,\\alpha}(c \\odot_{n,\\alpha} f) = c \\odot_{n,\\alpha} D_{n,\\alpha} f$ が成り立つ。',
+            '3. **定数関数の消滅**：定数 $C$ に対して $D_{n,\\alpha} C = H_{n,\\alpha}(0) = e_{n-1}$ （ $n=1$ で $0$ 、 $n \\ge 2$ で $1$ ）となる。',
+            '4. **底の抽出定理**：基本関数 $f(x) = H_{n,\\alpha}(x)$ に対して $D_{n,\\alpha}(H_{n,\\alpha}(x)) = H_{n,\\alpha}(1) = \\alpha$ が成り立つ。',
+            '5. **タワー上昇不変性**：',
+            '',
+            '$$',
+            'D_{n,\\alpha}\\left(\\mathcal{F}_{n-1,\\alpha}(f(x))\\right) = D_{n,\\alpha} f(x)',
+            '$$',
+            ':::',
+            '',
+            '---',
+            '',
+            '## 3. 本題：素朴なハイパー差分商は共役微分に一致するか？',
+            '',
+            ':::theorem 素朴な第3階層差分商の厳密帰着',
+            '$f(x) > 1$ が $x$ で微分可能であり、連続テトレーション $H_{3,g}(h) = g \\uparrow\\uparrow h$ が $h=0$ の近傍で $C^1$ 級かつ $H_{3,g}(0) = 1$ を満足するとする。特性傾き関数を',
+            '',
+            '$$',
+            '\\psi_3(g) := \\left.\\frac{\\partial}{\\partial h}(g \\uparrow\\uparrow h)\\right|_{h=0} = \\frac{1}{\\mathrm{slog}\'_g(1)}',
+            '$$',
+            '',
+            'とおくと、 $\\psi_3$ が局所可逆な範囲で次が成立する。',
+            '',
+            '$$',
+            'L_3^{\\mathrm{naive}} f(x) = \\psi_3^{-1}\\left(\\frac{f\'(x)}{f(x)\\ln f(x)}\\right) = \\psi_3^{-1}\\left(\\frac{d}{dx}\\ln\\ln f(x)\\right)',
+            '$$',
+            ':::',
+            '',
+            ':::proof',
+            '$g(h) := \\mathrm{ssrt}_h\\left(\\log_{f(x)} f(x+h)\\right)$ とおくと、定義より $H_{3,g(h)}(h) = \\frac{\\ln f(x+h)}{\\ln f(x)}$ となる。両辺から $1 = H_{3,g(h)}(0)$ を引いて $h$ で割り、 $h \\to 0$ の極限をとると $\\psi_3(g) = (\\ln\\ln f(x))\'$ に収束する。',
+            ':::',
+            '',
+            '---',
+            '',
+            '## 4. 「3つの世界の分裂」とゲージ歪みの超指数崩壊',
+            '',
+            '| 世界 | 微分作用素の形 | 定数関数の微分 | ${}^x \\alpha$ の微分 | 微積分学の基本定理 |',
+            '| --- | --- | --- | --- | --- |',
+            '| 世界 I（可換 $\\ln\\ln$ ） | $\\exp\\exp\\left((\\ln\\ln f)\'\\right)$ | $e$ | 定数にならない | 成立 |',
+            '| 世界 II（素朴差分商） | $\\psi_3^{-1}\\left((\\ln\\ln f)\'\\right)$ | $1$ | 定数にならない | 破綻（共役でない） |',
+            '| 世界 III（共役 $D_{3,\\alpha}$ ） | $H_{3,\\alpha}\\left((\\mathrm{slog}_\\alpha f)\'\\right)$ | $1$ | $\\alpha$ を抽出 | 成立 |',
+            '',
+            ':::theorem ゲージ歪みの超指数崩壊定理',
+            'ゲージ歪み因子 $J_{3,\\alpha}(y) := y \\ln y \\cdot \\mathrm{slog}\'_\\alpha(y)$ に対し、任意の $y > 1$ で次が厳密に成立する。',
+            '',
+            '$$',
+            'J_{3,\\alpha}(\\alpha^y) = \\frac{J_{3,\\alpha}(y)}{\\ln y}',
+            '$$',
+            ':::',
+            '',
+            ':::proof',
+            'アーベル方程式 $\\mathrm{slog}_\\alpha(\\alpha^y) = \\mathrm{slog}_\\alpha(y) + 1$ の両辺を $y$ で微分すると $\\mathrm{slog}\'_\\alpha(\\alpha^y) \\cdot \\alpha^y \\ln \\alpha = \\mathrm{slog}\'_\\alpha(y)$ を得る。これに $\\ln(\\alpha^y) = y\\ln\\alpha$ を代入すれば直ちに従う。',
+            ':::',
+            '',
+            '---',
+            '',
+            '## 5. 次回予告',
+            '',
+            '本シリーズの全論文ドラフトや数値シミュレーションモデルは、以下の研究ポータルでも公開している。',
+            '',
+            '- [フロンティアへの挑戦：研究ポータル ＆ シミュレータ](https://vrnz496.github.io/-/)'
         ].join('\n');
 
         function switchMathlogSub(idx) {
@@ -2013,23 +2735,33 @@
         }
 
         // ---------------------------------------------------------------------
-        // Academic References (No Author Attribution on Mathlog Links)
+        // Academic References (Bare URLs only for prior notes, NO author attribution)
         // ---------------------------------------------------------------------
         const REFS = [
-            { author: 'N. H. Abel', year: '1826', title: "Détermination d'une fonction au moyen d'une équation qui ne contient qu'une seule variable", venue: 'Œuvres complètes, Tome II', ch: 'Ch. 1, 6', ja: 'アーベル方程式の起源。統一生成子とタワー上昇不変性の根幹。', en: 'Origin of Abel’s functional equation underlying unified hyper-generators.', bib: '@article{abel1826,\n  author = {Abel, Niels Henrik},\n  title = {Determination d\'une fonction},\n  year = {1826}\n}' },
-            { author: 'E. Schröder', year: '1870', title: 'Ueber iterirte Functionen', venue: 'Mathematische Annalen, 3, 296–322', ch: 'Ch. 3, 6', ja: 'シュレーダー方程式による反復線形化理論の基礎。', en: 'Foundational paper on Schröder’s linearization equation.', bib: '@article{schroder1870,\n  author = {Schroder, Ernst},\n  title = {Ueber iterirte Functionen},\n  journal = {Mathematische Annalen},\n  volume = {3},\n  pages = {296--322},\n  year = {1870}\n}' },
-            { author: 'G. Koenigs', year: '1884', title: 'Recherches sur les intégrales de certaines équations fonctionnelles', venue: 'Ann. Sci. Éc. Norm. Supér., 1, 3–41', ch: 'Ch. 3, 6', ja: '双曲型不動点におけるケーニヒス線形化。第4階層ペンテーション構成の要。', en: 'Koenigs linearization at hyperbolic fixed points; key to 4th-level pentation.', bib: '@article{koenigs1884,\n  author = {Koenigs, Gabriel},\n  title = {Recherches sur les integrales de certaines equations fonctionnelles},\n  year = {1884}\n}' },
-            { author: 'H. Kneser', year: '1950', title: 'Reelle analytische Lösungen der Gleichung φ(φ(x)) = e^x', venue: 'J. Reine Angew. Math., 187, 56–67', ch: 'Ch. 3, 7', ja: '複素解析接続により一意な実解析的テトレーションを構成。', en: 'Constructed the unique real-analytic tetration via complex analytic continuation.', bib: '@article{kneser1950,\n  author = {Kneser, Hellmuth},\n  title = {Reelle analytische Losungen der Gleichung phi(phi(x))=e^x},\n  journal = {J. Reine Angew. Math.},\n  volume = {187},\n  pages = {56--67},\n  year = {1950}\n}' },
-            { author: 'M. Grossman & R. Katz', year: '1972', title: 'Non-Newtonian Calculus', venue: 'Lee Press, Pigeon Cove, MA', ch: 'Ch. 1, 4, 5', ja: '生成子共役微積分（幾何微積分等）の体系を確立した古典。', en: 'Classic monograph systematizing generator-conjugate non-Newtonian calculus.', bib: '@book{grossman1972,\n  author = {Grossman, Michael and Katz, Robert},\n  title = {Non-Newtonian Calculus},\n  publisher = {Lee Press},\n  year = {1972}\n}' },
-            { author: 'A. Robbins / D. Kouznetsov', year: '2007 / 2009', title: 'Analytic Extension of Tetration & Super-logarithm via Carleman Matrix Truncation', venue: 'Mathematics of Computation, 78, 1647–1661', ch: 'Ch. 7, Model 1', ja: 'Carleman行列の打ち切り連立一次方程式およびCauchy積分による超対数・テトレーションの厳密解析。', en: 'Truncated Carleman linear system and Cauchy integral solution for analytic tetration and super-logarithm.', bib: '@article{kouznetsov2009,\n  author = {Kouznetsov, Dmitrii},\n  title = {Solution of F(z+1) = exp(F(z)) in complex z-plane},\n  journal = {Mathematics of Computation},\n  volume = {78},\n  pages = {1647--1661},\n  year = {2009}\n}' }
+            { cat: 'iter', author: 'N. H. Abel', year: '1826', title: "Détermination d'une fonction au moyen d'une équation qui ne contient qu'une seule variable", venue: 'Œuvres complètes, Tome II', ch: '§1, §5', ja: 'アーベル方程式の起源。統一生成子とタワー上昇不変性の根幹。', en: 'Origin of Abel’s functional equation underlying unified hyper-generators.', bib: '@article{abel1826,\n  author = {Abel, Niels Henrik},\n  title = {Determination d\'une fonction},\n  year = {1826}\n}' },
+            { cat: 'iter', author: 'E. Schröder', year: '1870', title: 'Ueber iterirte Functionen', venue: 'Mathematische Annalen, 3, 296–322', ch: '§3, §5', ja: 'シュレーダー方程式による反復線形化理論の基礎。', en: 'Foundational paper on Schröder’s linearization equation.', bib: '@article{schroder1870,\n  author = {Schroder, Ernst},\n  title = {Ueber iterirte Functionen},\n  journal = {Mathematische Annalen},\n  volume = {3},\n  pages = {296--322},\n  year = {1870}\n}' },
+            { cat: 'iter', author: 'G. Koenigs', year: '1884', title: 'Recherches sur les intégrales de certaines équations fonctionnelles', venue: 'Ann. Sci. Éc. Norm. Supér., 1, 3–41', ch: '§3, §5', ja: '双曲型不動点におけるケーニヒス線形化。第4階層ペンテーション構成の要。', en: 'Koenigs linearization at hyperbolic fixed points; key to 4th-level pentation.', bib: '@article{koenigs1884,\n  author = {Koenigs, Gabriel},\n  title = {Recherches sur les integrales de certaines equations fonctionnelles},\n  year = {1884}\n}' },
+            { cat: 'calc', author: 'A. A. Bennett', year: '1915', title: 'Note on an Operation of the Third Grade', venue: 'Annals of Mathematics, 17(2), 74–75', ch: '§2', ja: '可換ハイパー演算（世界 I の系譜）の先駆的定式化。', en: 'Pioneering formulation of commutative hyperoperations (World I).', bib: '@article{bennett1915,\n  author = {Bennett, Albert A.},\n  title = {Note on an Operation of the Third Grade},\n  journal = {Annals of Mathematics},\n  volume = {17},\n  pages = {74--75},\n  year = {1915}\n}' },
+            { cat: 'tet', author: 'H. Kneser', year: '1950', title: 'Reelle analytische Lösungen der Gleichung φ(φ(x)) = e^x', venue: 'J. Reine Angew. Math., 187, 56–67', ch: '§3, §6', ja: '複素解析接続により一意な実解析的テトレーションを構成。', en: 'Constructed the unique real-analytic tetration via complex analytic continuation.', bib: '@article{kneser1950,\n  author = {Kneser, Hellmuth},\n  title = {Reelle analytische Losungen der Gleichung phi(phi(x))=e^x},\n  journal = {J. Reine Angew. Math.},\n  volume = {187},\n  pages = {56--67},\n  year = {1950}\n}' },
+            { cat: 'calc', author: 'M. Grossman & R. Katz', year: '1972', title: 'Non-Newtonian Calculus', venue: 'Lee Press, Pigeon Cove, MA', ch: '§1, §4', ja: '生成子共役微積分（幾何微積分等）の体系を確立した古典。', en: 'Classic monograph systematizing generator-conjugate non-Newtonian calculus.', bib: '@book{grossman1972,\n  author = {Grossman, Michael and Katz, Robert},\n  title = {Non-Newtonian Calculus},\n  publisher = {Lee Press},\n  year = {1972}\n}' },
+            { cat: 'tet', author: 'A. Robbins', year: '2005', title: 'Solving for the Analytic Piecewise Extension of Tetration and the Super-logarithm', venue: 'Preprint / Tetration Forum', ch: '§6, Model 1', ja: 'Carleman行列の打ち切り連立一次方程式による超対数・テトレーションの多項式近似解法。', en: 'Polynomial approximation of the super-logarithm and tetration via truncated Carleman linear systems.', bib: '@misc{robbins2005,\n  author = {Robbins, Andrew},\n  title = {Solving for the Analytic Piecewise Extension of Tetration and the Super-logarithm},\n  year = {2005}\n}' },
+            { cat: 'tet', author: 'D. Kouznetsov', year: '2009', title: 'Solution of F(z+1) = exp(F(z)) in complex z-plane', venue: 'Mathematics of Computation, 78, 1647–1661', ch: '§6, Model 1', ja: '複素平面上のCauchy積分による正則テトレーションの精密解析と収束検証。', en: 'Rigorous Cauchy-integral construction and convergence analysis of holomorphic tetration.', bib: '@article{kouznetsov2009,\n  author = {Kouznetsov, Dmitrii},\n  title = {Solution of F(z+1) = exp(F(z)) in complex z-plane},\n  journal = {Mathematics of Computation},\n  volume = {78},\n  pages = {1647--1661},\n  year = {2009}\n}' }
         ];
 
+        function filterRefs(cat) {
+            currentRefCat = cat;
+            document.querySelectorAll('#ref-filters .filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+            renderRefs();
+        }
+
         function renderRefs() {
-            document.getElementById('ref-list').innerHTML = REFS.map((r, idx) => {
+            const list = currentRefCat === 'all' ? REFS : REFS.filter(r => r.cat === currentRefCat);
+            document.getElementById('ref-list').innerHTML = list.map(r => {
+                const origIdx = REFS.indexOf(r);
                 return `<div class="ref-item no-math">
                     <div class="ref-meta">
                         <span>${r.author} (${r.year}) — ${r.ch}</span>
-                        <button class="btn-plain" onclick="copyText(REFS[${idx}].bib, 'Copied BibTeX')">BibTeX</button>
+                        <button class="btn-plain" onclick="copyText(REFS[${origIdx}].bib, 'Copied BibTeX')">BibTeX</button>
                     </div>
                     <div class="ref-title">${r.title}</div>
                     <div style="font-size:0.84rem; color:var(--ink-faint); font-style:italic;">${r.venue}</div>
@@ -2056,7 +2788,7 @@
 
             document.getElementById('ml-raw-ta').value = MATHLOG_MD;
             document.getElementById('prob-scratch').value = localStorage.getItem('frontier_scratch_v11') || '';
-            document.getElementById('ml-draft-2').value = localStorage.getItem('frontier_mldraft2') || '#2 構成メモ：\n- 第3階層の特異壁 z = -2 と減少速度の臨界障壁\n- 実不動点 y_3^* の存在と第4階層ペンテーションの回復\n- 全自然数階層の奇偶交替定理（定理 4）';
+            document.getElementById('ml-draft-2').value = localStorage.getItem('frontier_mldraft2') || '#2 構成メモ：\n- 第3階層の特異壁 z = -2 と減少速度の臨界障壁\n- 実不動点 y_3^* の存在と第4階層ペンテーションの回復\n- 全自然数階層の奇偶交替定理（定理 3.1）';
             document.getElementById('ml-draft-3').value = localStorage.getItem('frontier_mldraft3') || '#3 構成メモ：\n- 一般化リーマン和と微積分学の基本定理\n- 測地線方程式と平坦接続1形式\n- 偶数階層接続のノイマン級数＋地平線の極';
 
             setLang(currentLang);
@@ -2085,11 +2817,11 @@
             const c2 = document.getElementById('canvas-m2-diff');
             c2.addEventListener('mousemove', e => {
                 const r = c2.getBoundingClientRect();
-                const x = 0.1 + ((e.clientX - r.left) / r.width) * 1.25;
+                const x = 0.1 + ((e.clientX - r.left) / r.width) * 1.15;
                 const { fx, dfx } = evalTestFunc(document.getElementById('sim-func').value, x);
-                const inner = slogEval(fx, sim.alpha, sim.c).deriv * dfx;
-                const d3 = inner > -2.0 ? tetEval(inner, sim.alpha, sim.c) : NaN;
-                document.getElementById('stat-hover2').textContent = `x=${x.toFixed(2)}, D₃,ₐf=${isFinite(d3) ? d3.toFixed(3) : 'undef'}`;
+                const inner = slogEval(fx, Math.E, sim.cE).deriv * dfx;
+                const d3 = inner > -2.0 ? tetEval(inner, Math.E, sim.cE) : NaN;
+                document.getElementById('stat-hover2').textContent = `x=${x.toFixed(2)}, D₃,e f=${isFinite(d3) ? d3.toFixed(3) : 'undef'}`;
             });
             c2.addEventListener('mouseleave', () => {
                 document.getElementById('stat-hover2').textContent = '—';
