@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>フロンティアへの挑戦：ハイパー演算における一般化微積分学の構築 | Working Paper v1.1</title>
-  <meta name="description" content="ハイパー演算における一般化微積分学の構築（Working Paper v1.1 完全統合版）。統一ハイパー生成子、第3階層の3世界分裂とゲージ歪み崩壊、負の整数格子ロックと無限奇偶交替則、平坦接続1形式の階層漸化式とスペクトル分解、Robbins型近似を収録。">
+  <title>フロンティアへの挑戦：ハイパー演算における一般化微積分学の構築 | Working Paper v1.3</title>
+  <meta name="description" content="ハイパー演算における一般化微積分学の構築（Working Paper v1.3 極限深化版）。統一ハイパー生成子、3世界分裂とゲージ歪み崩壊、格子ロックと二項保存則、偶数階層の乗法微分帰着、平坦接続1形式・シュワルツ二次微分階層、普遍対数特異壁と複素モノドロミー連鎖、Kneser実軸対称性アノマリーを収録。">
 
   <!-- Tailwind CSS for responsive layout utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -65,51 +65,84 @@
       overflow-x: hidden;
     }
 
+    /* Protect typography, lists, links, and KaTeX borders against Tailwind Preflight */
+    html body {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: var(--ink);
+      background-color: var(--bg);
+    }
+
+    #public-content ol {
+      list-style-type: decimal;
+    }
+    #public-content ul:not(.toc-list) {
+      list-style-type: disc;
+    }
+    #public-content a:not(.ui-btn):not(.term-link) {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    #public-content a:not(.ui-btn):not(.term-link):hover {
+      color: var(--burgundy);
+    }
+
+    .katex *,
+    .katex *::before,
+    .katex *::after {
+      border-color: currentColor;
+    }
+    .ui-btn .katex { font-size: 0.94em; }
+
     /* Strict bilingual visibility rules: ONLY hide inactive language */
     body.mode-jp .lang-en,
     body.mode-en .lang-jp {
       display: none !important;
     }
 
-    a {
-      color: var(--navy);
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-    }
-    a:hover { color: var(--burgundy); }
-
-    /* KaTeX & Table Overflow Protection */
+    /* Display math horizontal overflow protection */
     .katex-display {
       overflow-x: auto;
       overflow-y: hidden;
       max-width: 100%;
-      padding: 0.45rem 0;
-      margin: 0.75rem 0;
+      padding: 0.35rem 0;
+      margin: 0.85rem 0;
+      -webkit-overflow-scrolling: touch;
     }
     .katex { font-size: 1.02em; }
 
+    /* Tables: crisp outer border & cell grid dividers */
     .table-wrap {
       width: 100%;
-      max-width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      margin: 1.05rem 0 1.25rem;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 6px;
-      margin: 1rem 0;
+      box-shadow: 0 1px 2px rgba(26, 29, 33, 0.04);
     }
     .table-wrap table {
       width: 100%;
+      min-width: 520px;
       border-collapse: collapse;
-      font-size: 0.89rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
     }
     .table-wrap th,
     .table-wrap td {
       padding: 0.65rem 0.85rem;
       text-align: left;
-      border-bottom: 1px solid var(--border);
       vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .table-wrap th:last-child,
+    .table-wrap td:last-child {
+      border-right: none;
     }
     .table-wrap th {
       background: var(--surface-alt);
@@ -117,7 +150,11 @@
       font-size: 0.81rem;
       font-weight: 600;
       color: var(--ink);
-      white-space: nowrap;
+      white-space: normal;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .table-wrap tbody tr:nth-child(even) {
+      background-color: #fcfbf8;
     }
     .table-wrap tr:last-child td { border-bottom: none; }
 
@@ -219,9 +256,46 @@
       font-size: 1.38rem;
       font-weight: 700;
       margin: 0 0 1.05rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--navy);
       color: var(--ink);
+    }
+    .sub-head {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 1.85rem 0 0.8rem;
+      padding: 0.15rem 0 0.15rem 0.7rem;
+      border-left: 3.5px solid var(--navy);
+      color: var(--navy);
+    }
+
+    /* Clear visual separation between major steps in Intro / Glossary / Tasks */
+    #tab-intro > .sec-head,
+    #tab-intro > .sub-head {
+      margin-top: 2.2rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border-strong);
+    }
+    #tab-intro > .sub-head {
+      border-left: none;
+      padding-left: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 1.5px solid var(--border);
+    }
+    #tab-glossary > .sub-head,
+    #tab-problems > .sub-head {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .paper-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 1.15rem 1.35rem;
+      min-width: 0;
+      box-shadow: 0 1px 3px rgba(26, 29, 33, 0.05);
     }
     .sub-head {
       font-size: 1.12rem;
@@ -290,9 +364,11 @@
       background: var(--bg);
       border: 1.5px solid var(--navy);
       border-radius: 6px;
-      padding: 0.8rem 0.7rem;
+      padding: 0.75rem 0.6rem;
       text-align: center;
       min-width: 0;
+      overflow-x: auto;
+      font-size: 0.93rem;
     }
     .flow-node.flat { background: var(--surface-alt); border-color: var(--border-strong); }
     .flow-node.result { background: #f2f5f9; border-color: var(--navy); border-width: 2px; }
@@ -302,11 +378,11 @@
       align-items: center;
       justify-content: center;
       gap: 0.25rem;
-      min-width: 66px;
+      min-width: 58px;
       text-align: center;
     }
     .css-arrow-right {
-      width: 44px;
+      width: 40px;
       height: 2px;
       background: var(--navy);
       position: relative;
@@ -320,7 +396,7 @@
       border-top: 5px solid transparent;
       border-bottom: 5px solid transparent;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .flow-grid { grid-template-columns: 1fr; gap: 0.45rem; }
       .css-arrow-right { width: 2px; height: 24px; }
       .css-arrow-right::after {
@@ -378,21 +454,26 @@
 
     section.chapter {
       margin-bottom: 2.8rem;
-      scroll-margin-top: 7.6rem;
+      scroll-margin-top: 8.5rem;
+    }
+    section.chapter + section.chapter {
+      padding-top: 2.1rem;
+      border-top: 1.5px dashed var(--border-strong);
     }
 
     .math-box {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-left: 3.5px solid var(--navy);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--navy);
       border-radius: 0 6px 6px 0;
       padding: 1.05rem 1.3rem;
-      margin: 1.2rem 0;
+      margin: 1.25rem 0;
     }
     .math-box.thm { border-left-color: var(--burgundy); }
     .math-box.rem { border-left-color: var(--slate); background: var(--surface-alt); font-size: 0.93rem; }
     .math-box.ex { border-left-color: var(--forest); background: #f5faf7; font-size: 0.93rem; }
     .math-box.prf { border-left-color: #8c877e; background: #f8f7f3; font-size: 0.93rem; }
+    .math-box.prf::after { content: ""; display: table; clear: both; }
     .env-title {
       font-weight: 700;
       font-size: 1rem;
@@ -403,16 +484,17 @@
     .math-box.thm .env-title { color: var(--burgundy); }
     .math-box.ex .env-title { color: var(--forest); }
     .math-box.prf .env-title { color: var(--ink); font-style: italic; }
-    .qed { float: right; font-family: var(--font-mono); color: var(--ink-muted); }
+    .qed { float: right; font-family: var(--font-mono); color: var(--ink-muted); margin-left: 0.5rem; }
 
     .eq-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin: 0.6rem 0;
+      margin: 0.65rem 0;
     }
     .eq-body { flex: 1 1 auto; min-width: 0; overflow-x: auto; }
+    .eq-body .katex-display { margin: 0.25rem 0; }
     .eq-num {
       flex: 0 0 auto;
       font-family: var(--font-mono);
@@ -513,8 +595,8 @@
             <span class="lang-en">Frontier Challenge: Generalized Calculus for Hyper-Operations</span>
           </h1>
           <p class="m-0 mt-0.5 font-sans-ui text-xs text-[#4b4f56]">
-            <span class="lang-jp">Working Paper v1.1 — 生成子共役微分・素朴差分商の乖離・無限奇偶交替則・接続の階層理論</span>
-            <span class="lang-en">Working Paper v1.1 — Conjugate Derivatives, Naive Quotient Divergence, Parity Alternation &amp; Flat Connections</span>
+            <span class="lang-jp">Working Paper v1.3 — 共役微分・奇偶交替・二項保存則・平坦接続＆シュワルツ二次微分・複素モノドロミー連鎖</span>
+            <span class="lang-en">Working Paper v1.3 — Conjugate Derivatives, Parity Alternation, Binomial Conservation, Flat/Schwarzian Hierarchies &amp; Complex Monodromy</span>
           </p>
         </div>
 
@@ -835,9 +917,9 @@
               <span class="lang-en">How should Tier-3 (tetration) differentiation be defined?</span>
             </div>
             <div class="w-0.5 h-5 bg-[#7a2e2e] mx-auto"></div>
-            <div class="h-0.5 bg-[#7a2e2e] w-3/4 max-w-2xl mx-auto mb-3"></div>
+            <div class="hidden md:block h-0.5 bg-[#7a2e2e] w-3/4 max-w-2xl mx-auto mb-3"></div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2 md:mt-0">
               <!-- World I -->
               <div class="rounded-md p-4 bg-[#f4f6f9] border border-[#6b7d94]">
                 <span class="kicker text-[#1f3a5f]">World I</span>
@@ -897,7 +979,7 @@
                 <tr>
                   <th>#</th>
                   <th><span class="lang-jp">最初の7つの問い</span><span class="lang-en">Original Question</span></th>
-                  <th><span class="lang-jp">やさしい結論（v1.1 時点）</span><span class="lang-en">Plain-Language Answer (v1.1)</span></th>
+                  <th><span class="lang-jp">やさしい結論（v1.3 時点）</span><span class="lang-en">Plain-Language Answer (v1.3)</span></th>
                   <th><span class="lang-jp">本文</span><span class="lang-en">Chapter</span></th>
                 </tr>
               </thead>
@@ -948,8 +1030,8 @@
             </table>
           </div>
           <p class="text-xs text-[#76797f] mt-2">
-            <span class="lang-jp">※ 最初の7つの問いはいずれも v1.1 で土台となる解答に到達しました。現在進行中のさらに深い未解決論点（v1.2 に向けた4つのテーマ）は<a href="#problems" onclick="event.preventDefault(); switchTab('problems');">「課題」タブ</a>および論文第8章にまとめています。</span>
-            <span class="lang-en">Note: All seven foundational questions have reached structural answers in v1.1; ongoing open problems for v1.2 are tracked in the <a href="#problems" onclick="event.preventDefault(); switchTab('problems');">Tasks &amp; Roadmap</a> tab and Chapter 8.</span>
+            <span class="lang-jp">※ 最初の7つの問いはいずれも v1.3 で土台となる解答に到達しました。現在進行中のさらに深い未解決論点（v1.4 に向けた4つのテーマ）は<a href="#problems" onclick="event.preventDefault(); switchTab('problems');">「課題」タブ</a>および論文第8章にまとめています。</span>
+            <span class="lang-en">Note: All seven foundational questions have reached structural answers in v1.3; ongoing open problems for v1.4 are tracked in the <a href="#problems" onclick="event.preventDefault(); switchTab('problems');">Tasks &amp; Roadmap</a> tab and Chapter 8.</span>
           </p>
         </section>
 
@@ -969,9 +1051,9 @@
                 <li><a href="#ch-3"><span class="lang-jp">3. 素朴差分商と3世界の分裂</span><span class="lang-en">3. Naive Quotient &amp; 3 Worlds</span></a></li>
                 <li><a href="#ch-4"><span class="lang-jp">4. 奇偶交替と負の整数格子ロック</span><span class="lang-en">4. Parity &amp; Lattice Lock</span></a></li>
                 <li><a href="#ch-5"><span class="lang-jp">5. 一般化積分・高階微分・展開</span><span class="lang-en">5. Integrals &amp; Taylor Series</span></a></li>
-                <li><a href="#ch-6"><span class="lang-jp">6. 微分幾何化と接続1形式</span><span class="lang-en">6. Connection 1-Form Hierarchy</span></a></li>
+                <li><a href="#ch-6"><span class="lang-jp">6. 微分幾何化・接続・モノドロミー</span><span class="lang-en">6. Connections &amp; Monodromy</span></a></li>
                 <li><a href="#ch-7"><span class="lang-jp">7. 超対数の厳密化とRobbins近似</span><span class="lang-en">7. Kneser Axiom &amp; Robbins</span></a></li>
-                <li><a href="#ch-8"><span class="lang-jp">8. 未解決課題とv1.2検討メモ</span><span class="lang-en">8. Open Problems (v1.2)</span></a></li>
+                <li><a href="#ch-8"><span class="lang-jp">8. 未解決課題と次期検討メモ</span><span class="lang-en">8. Open Problems (v1.4)</span></a></li>
               </ul>
               <div class="mt-4 pt-3 border-t border-[#e2ded3]">
                 <button type="button" class="ui-btn ui-btn-sm w-full justify-center" onclick="printPaper()">
@@ -993,15 +1075,15 @@
                   <li><a href="#ch-3">3. 素朴なハイパー差分商の正体と「3つの世界の分裂」(Phase 4)</a></li>
                   <li><a href="#ch-4">4. 無限階層における奇偶交替構造と負の整数格子ロック (Phase 1 &amp; 6)</a></li>
                   <li><a href="#ch-5">5. 一般化積分・高階微分・固有関数・テイラー展開 (Phase 3 &amp; 5)</a></li>
-                  <li><a href="#ch-6">6. ハイパー微積分の微分幾何化と接続1形式の階層理論 (v1.1 新設章)</a></li>
+                  <li><a href="#ch-6">6. ハイパー微積分の微分幾何化・接続1形式・シュワルツ二次微分・モノドロミー (v1.1–v1.3)</a></li>
                   <li><a href="#ch-7">7. 超対数 $\mathrm{slog}_\alpha$ の厳密化と Robbins 型近似 (Phase 1 &amp; 4)</a></li>
-                  <li><a href="#ch-8">8. 未解決課題と次期フェーズ (v1.2) への検討メモ</a></li>
+                  <li><a href="#ch-8">8. 未解決課題と次期フェーズ (v1.4) への検討メモ</a></li>
                 </ul>
               </details>
 
               <!-- Paper Header Metadata -->
               <div class="flex flex-wrap justify-between items-center gap-2 border-t-2 border-b border-[#1a1d21] py-2.5 mb-6 font-mono-ui text-xs text-[#4b4f56]">
-                <span>RESEARCH WORKING PAPER (v1.1 — FULL INTEGRATED EDITION)</span>
+                <span>RESEARCH WORKING PAPER (v1.3 — DEEP FRONTIER EDITION)</span>
                 <span>
                   <span class="lang-jp">最終更新：2026年12月2日</span>
                   <span class="lang-en">LAST UPDATED: 2026-12-02</span>
@@ -1013,25 +1095,26 @@
                 <span class="lang-en">Construction of Generalized Calculus on Hyper-Operations</span>
               </h1>
               <p class="text-sm sm:text-base text-[#4b4f56] m-0 mb-6">
-                <span class="lang-jp">生成子共役微分・素朴差分商の乖離・無限奇偶交替則・接続の階層理論</span>
-                <span class="lang-en">Generator-Conjugate Derivatives, Naive Difference Quotient Divergence, Infinite Parity Alternation &amp; Connection Hierarchy Theory</span>
+                <span class="lang-jp">生成子共役微分・素朴差分商の乖離・無限奇偶交替と二項保存則・平坦接続＆シュワルツ二次微分階層・複素モノドロミー連鎖</span>
+                <span class="lang-en">Generator-Conjugate Derivatives, Naive Quotient Divergence, Parity Alternation &amp; Binomial Conservation, Flat/Schwarzian Hierarchies &amp; Monodromy Cascade</span>
               </p>
 
-              <!-- Abstract (5 Core Pillars) -->
+              <!-- Abstract (6 Core Pillars) -->
               <div class="bg-[#faf9f5] border border-[#e2ded3] border-l-4 border-l-[#1a1d21] rounded-r-md p-4 sm:p-5 mb-6 text-sm leading-relaxed">
                 <strong class="block text-base mb-2">
                   <span class="lang-jp">概要 (Abstract)</span><span class="lang-en">Abstract</span>
                 </strong>
                 <p class="mb-3">
-                  <span class="lang-jp">本稿は、通常の加法的微積分（第1階層）および乗法的・幾何微積分（第2階層）を、テトレーション（第3階層）、ペンテーション（第4階層）、さらに任意の自然数階層 $n$ のハイパー演算へ統一的に拡張する研究の完全統合記録（v1.1）である。本研究の中心課題は、「ハイパー演算そのものから、各階層に相応しい微分・積分の体系をいかに導出できるか」、および「素朴なハイパー差分商の極限は、生成子による共役微分と一致するか」という2点にある。v1.1時点の主要成果は以下の5本柱に集約される。</span>
-                  <span class="lang-en">This integrated working paper (v1.1) systematically extends additive calculus (tier 1) and multiplicative/geometric calculus (tier 2) to tetration (tier 3), pentation (tier 4), and arbitrary natural-number hyper-operation tiers $n$. Its five foundational results are summarized below.</span>
+                  <span class="lang-jp">本稿は、通常の加法的微積分（第1階層）および乗法的・幾何微積分（第2階層）を、テトレーション（第3階層）、ペンテーション（第4階層）、さらに任意の自然数階層 $n$ のハイパー演算へ統一的に拡張する研究の極限深化版（v1.3）である。v1.3時点の主要成果は以下の6本柱に集約される。</span>
+                  <span class="lang-en">This deep frontier working paper (v1.3) systematically extends additive calculus (tier 1) and multiplicative calculus (tier 2) to arbitrary natural-number hyper-operation tiers $n$. Its six foundational pillars are summarized below.</span>
                 </p>
                 <ol class="m-0 pl-5 space-y-1.5">
-                  <li><span class="lang-jp"><strong>統一生成子と一般化線形代数の定式化（第2章・第5章）</strong>：反復作用素 $\mathcal{F}_{n-1,\alpha}$ と初期単位元 $e_{n-1}$ に基づく統一生成子 $H_{n,\alpha}$ および逆写像 $L_{n,\alpha}$ を導入し、極限型一般化微分 $D_{n,\alpha}$、自然な加法 $\oplus_{n,\alpha}$、一般化積分、微積分学の基本定理、固有関数論、テイラー展開を単一の枠組みに統合した。</span><span class="lang-en"><strong>Unified Generators &amp; Generalized Linear Algebra (Ch. 2 &amp; 5):</strong> Unified $H_{n,\alpha}$, $L_{n,\alpha}$, $D_{n,\alpha}$, $\oplus_{n,\alpha}$, integrals, FTC, eigenfunctions, and Taylor expansions.</span></li>
-                  <li><span class="lang-jp"><strong>素朴差分商の正体とゲージ歪みの超指数崩壊（第3章）</strong>：第3階層の素朴な差分商 $\mathrm{ssrt}_h(\log_{f(x)} f(x+h))$ の極限が $\psi_3^{-1}((\ln\ln f)')$ に厳密帰着することを証明し、第3階層での3世界分裂機構を解明した。さらにゲージ歪み因子 $J_{3,\alpha}$ が $J_{3,\alpha}(\alpha^y) = J_{3,\alpha}(y)/\ln y$ を満足することを示し、定数正規化による帰着の不可能性を確立した。</span><span class="lang-en"><strong>Naive Difference Quotient &amp; Gauge Collapse (Ch. 3):</strong> Proved strict reduction to $\psi_3^{-1}((\ln\ln f)')$, three-world splitting, and $J_{3,\alpha}(\alpha^y)=J_{3,\alpha}(y)/\ln y$.</span></li>
-                  <li><span class="lang-jp"><strong>無限階層における奇偶交替則と負の整数格子ロックの完全証明（第4章・v1.1新設証明）</strong>：底 $\alpha \ge e$ において、連続性と狭義単調増加性のみから、負の整数格子での線形化 $H_{n,\alpha}(-k)=1-k\ (0\le k\le n-2)$、奇数階層の特異壁 $-2m \le a_{2m+1} \lt -2m+1$ と最大不動点 $y_{2m+1}^*$ の存在、偶数階層の大域ベクトル空間回復がすべての $n\ge 3$ に対して厳密に成立することを帰納法で証明した。</span><span class="lang-en"><strong>Infinite Parity Alternation &amp; Lattice Lock (Ch. 4):</strong> Proved $H_{n,\alpha}(-k)=1-k$, receding odd singular walls $a_{2m+1}$, maximal real fixed points $y_{2m+1}^*$, and even-tier global recovery for all $n\ge 3$.</span></li>
-                  <li><span class="lang-jp"><strong>ハイパー微積分の微分幾何化と接続1形式の階層理論（第6章・v1.1新設章）</strong>：第 $n$ 階層の測地線方程式から平坦接続1形式 $\omega_n = \Gamma_{n,\alpha}(u)\,du$ を抽出し、任意の $n\ge 3$ で成り立つコホモロジー漸化式 $\omega_n - L_{n-1,\alpha}^*\omega_n = \omega_{n-1}$ を導出した。さらに偶数階層 $n=2m+2\ge 4$ では、接続1形式が「下位階層接続のノイマン級数（正則な幾何歪み）」と「不変固有1形式 $-d\ln\Psi_{2m+1}$（事象の地平線 $y_{2m+1}^*$ における留数 $-1$ の単純極）」へ厳密分解されることを証明した。</span><span class="lang-en"><strong>Differential Geometry &amp; Connection 1-Forms (Ch. 6):</strong> Derived flat connection 1-forms $\omega_n$, cohomological recurrence $\omega_n - L_{n-1,\alpha}^*\omega_n = \omega_{n-1}$, and even-tier spectral decomposition.</span></li>
-                  <li><span class="lang-jp"><strong>超対数の厳密化と Robbins 型近似の収束解析（第7章）</strong>：Kneser の正則性公理と、Carleman 行列に基づく Robbins 型多項式近似の連立一次方程式・収束半径の幾何学的解釈を整理した。</span><span class="lang-en"><strong>Kneser Axiom &amp; Robbins Approximation (Ch. 7):</strong> Organized Kneser analyticity axioms and Carleman matrix linear systems with convergence radius $R_e = |L_+| \approx 1.37455$.</span></li>
+                  <li><span class="lang-jp"><strong>統一生成子・一般化線形代数・偶数階層の乗法微分帰着（第2章・第5章）</strong>：統一生成子 $H_{n,\alpha}$、極限型微分 $D_{n,\alpha}$、$(n,\alpha)$-積分、固有関数論、テイラー展開を統合。さらに v1.3 では、偶数階層 $n=2m+2$ の微分が事象の地平線 $y_{2m+1}^*$ への $k$ 回引き戻しを通じて古典的乗法微分 $D_2$ へ2段階極限帰着することを証明した（命題 5.1）。</span><span class="lang-en"><strong>Unified Generators &amp; Even-Tier Reduction to $D_2$ (Ch. 2 &amp; 5):</strong> Unified $H_{n,\alpha}, D_{n,\alpha}$, integrals, Taylor series, and (v1.3 Prop. 5.1) exact two-stage reduction of even-tier derivatives to classical multiplicative differentiation $D_2$.</span></li>
+                  <li><span class="lang-jp"><strong>素朴差分商の正体とゲージ歪みの超指数崩壊（第3章）</strong>：第3階層の素朴差分商の極限が $\psi_3^{-1}((\ln\ln f)')$ に厳密帰着することを証明し、ゲージ歪み因子 $J_{3,\alpha}(\alpha^y) = J_{3,\alpha}(y)/\ln y$ により定数正規化による帰着の不可能性を確立した。</span><span class="lang-en"><strong>Naive Difference Quotient &amp; Gauge Collapse (Ch. 3):</strong> Proved strict reduction to $\psi_3^{-1}((\ln\ln f)')$, three-world splitting, and $J_{3,\alpha}(\alpha^y)=J_{3,\alpha}(y)/\ln y$.</span></li>
+                  <li><span class="lang-jp"><strong>無限奇偶交替則・負の整数格子ロック・格子傾きの二項保存則（第4章・v1.1〜v1.3）</strong>：連続性と単調性のみから $H_{n,\alpha}(-k)=1-k$、特異壁 $a_{2m+1}$ の後退、偶数階層の大域回復を完全証明（定理 4.1）。さらに v1.3 では格子傾き $H'_{n,\alpha}(-k)$ が交代二項保存則 $\prod_{j=0}^{n-2}(H'_{n,\alpha}(-j))^{(-1)^j\binom{n-2}{j}}=\ln\alpha$ を満足することを示し、$n\to\infty$ 凍結回帰速度の厳密下界 $O(2^{-n})$ を導出した（定理 4.2）。</span><span class="lang-en"><strong>Parity Alternation &amp; Binomial Slope Conservation (Ch. 4, v1.1–v1.3):</strong> Proved $H_{n,\alpha}(-k)=1-k$ (Thm 4.1) and (v1.3 Thm 4.2) exact alternating binomial invariants for lattice slopes yielding an $O(2^{-n})$ lower bound on $n\to\infty$ freezing rates.</span></li>
+                  <li><span class="lang-jp"><strong>平坦接続1形式の階層理論と双曲性の連鎖定理（第6.1–6.4節・v1.1〜v1.2）</strong>：コホモロジー漸化式 $\omega_n - L_{n-1,\alpha}^*\omega_n = \omega_{n-1}$、偶数階層のスペクトル分解（ノイマン級数＋留数 $-1$ の極）、および接続優越条件による一意性・強い双曲性 $H'_{2m+1,\alpha}(y_{2m+1}^*) \gt 2$・漸近曲率の連鎖則（定理 6.3）を確立した。</span><span class="lang-en"><strong>Flat Connection 1-Forms &amp; Hyperbolicity Chain (Sec. 6.1–6.4):</strong> Established $\omega_n - L_{n-1,\alpha}^*\omega_n = \omega_{n-1}$, even-tier spectral decomposition, and Theorem 6.3 ($H'_{2m+1,\alpha}(y_{2m+1}^*)\gt 2$).</span></li>
+                  <li><span class="lang-jp"><strong>シュワルツ二次微分階層・普遍対数特異壁と複素モノドロミー連鎖・Kneser実軸対称性アノマリー（第6.5節・v1.3新設）</strong>：射影的二次微分 $\mathcal{S}_n = S(L_{n,\alpha})(du)^2$ の階層漸化式と $O(\lambda^{2k})$ 二次ノイマン級数分解（定理 6.4）、奇数階層の普遍対数特異壁と純虚数モノドロミー連鎖 $\Delta_{\gamma_{a_{2m+1}}} H_{2m+1,\alpha} = \frac{2\pi i}{\ln H'_{2m-1,\alpha}(y_{2m-1}^*)}$（定理 6.5）、および上半平面 $\mathbb{H}$ 上の $\omega_3$ の3項複素スペクトル分解（定理 6.6）を完全証明した。</span><span class="lang-en"><strong>Schwarzian Hierarchy, Complex Monodromy Cascade &amp; Kneser Reality Anomaly (Sec. 6.5, new in v1.3):</strong> Proved quadratic differential decomposition at rate $O(\lambda^{2k})$ (Thm 6.4), universal logarithmic wall &amp; monodromy shift $2\pi i/\ln H'_{2m-1,\alpha}(y_{2m-1}^*)$ (Thm 6.5), and the exact 3-term complex decomposition of $\omega_3$ on $\mathbb{H}$ (Thm 6.6).</span></li>
+                  <li><span class="lang-jp"><strong>超対数の厳密化と Robbins 型近似の収束解析（第7章）</strong>：Kneser の正則性公理と Carleman 行列に基づく Robbins 型多項式近似の連立一次方程式・収束半径 $R_e = |L_+|\approx 1.37455$ を整理した。</span><span class="lang-en"><strong>Kneser Axiom &amp; Robbins Approximation (Ch. 7):</strong> Organized Kneser analyticity axioms and Carleman matrix linear systems with convergence radius $R_e = |L_+| \approx 1.37455$.</span></li>
                 </ol>
               </div>
 
@@ -1042,7 +1125,7 @@
                     <tr>
                       <th><span class="lang-jp">版</span><span class="lang-en">Ver.</span></th>
                       <th><span class="lang-jp">日付</span><span class="lang-en">Date</span></th>
-                      <th><span class="lang-jp">表 1：ワーキングペーパー改訂概要 (v1.0 → v1.1)</span><span class="lang-en">Table 1: Working Paper Revision Summary</span></th>
+                      <th><span class="lang-jp">表 1：ワーキングペーパー改訂概要 (v1.0 → v1.3)</span><span class="lang-en">Table 1: Working Paper Revision Summary (v1.0 → v1.3)</span></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1055,6 +1138,16 @@
                       <td class="font-mono-ui">v1.1</td>
                       <td class="font-mono-ui">2026-12-01</td>
                       <td><span class="lang-jp">奇偶交替と負の整数格子ロックを全自然数階層 $n\ge 3$ に対し完全証明（定理 4.1）。$n\to\infty$ の極限像を追加。第6章を新設し、接続1形式の階層漸化式（定理 6.1）および偶数階層接続のスペクトル分解（定理 6.2）を証明・統合。</span><span class="lang-en">Complete inductive proof of parity alternation and lattice lock for all $n\ge 3$ (Thm 4.1), $n\to\infty$ limit picture, and new Chapter 6 proving Theorems 6.1 &amp; 6.2.</span></td>
+                    </tr>
+                    <tr>
+                      <td class="font-mono-ui">v1.2</td>
+                      <td class="font-mono-ui">2026-12-02</td>
+                      <td><span class="lang-jp">第6.4節を新設し、接続優越条件による実不動点の一意性・強い双曲性（$H'_{2m+1,\alpha}(y_{2m+1}^*)\gt 2$）・漸近曲率の連鎖定理（定理 6.3）を証明。</span><span class="lang-en">Added Section 6.4 proving Theorem 6.3 (Connection Dominance Criterion, $H'_{2m+1,\alpha}(y_{2m+1}^*)\gt 2$, and the asymptotic curvature chain law).</span></td>
+                    </tr>
+                    <tr class="bg-[#eef2f7]/60">
+                      <td class="font-mono-ui font-semibold text-[#1f3a5f]">v1.3</td>
+                      <td class="font-mono-ui">2026-12-02</td>
+                      <td><span class="lang-jp"><strong>極限深化改訂</strong>：格子傾きの二項保存則と凍結速度下界（定理 4.2）、偶数階層微分の古典乗法微分 $D_2$ への2段階極限帰着（命題 5.1）、シュワルツ二次微分階層と $O(\lambda^{2k})$ 射影スペクトル分解（定理 6.4）、奇数階層の普遍対数特異壁と複素モノドロミー連鎖（定理 6.5）、および上半平面上の $\omega_3$ の3項複素分解と Kneser 実軸対称性アノマリー（定理 6.6）を完全証明・統合。</span><span class="lang-en"><strong>Deep Frontier Edition:</strong> Proved Theorem 4.2 (Binomial Slope Conservation &amp; $O(2^{-n})$ freezing bound), Proposition 5.1 (Even-tier reduction to $D_2$), Theorem 6.4 (Schwarzian quadratic differential hierarchy), Theorem 6.5 (Universal Logarithmic Wall &amp; Complex Monodromy Cascade), and Theorem 6.6 (3-term complex decomposition of $\omega_3$ with Kneser reality anomaly).</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -1316,6 +1409,31 @@
                   <li><strong>減少速度の臨界障壁の消滅</strong>：奇数階層の特異壁 $a_{2m+1}$ は $a_{2m+1}\lt -2m+1\to -\infty$ の速度で左方へ後退し続ける。高階層へ進むほど実数値微分 $D_{n,\alpha}f$ の破綻領域は遠ざかり、極限では全実軸上の任意の減少速度を許容する方向へ近づく。</li>
                   <li><strong>負の半直線と正の半直線の相転移</strong>：$n\to\infty$ においてすべての非正整数点 $z=0,-1,-2,\dots$ で $H_{n,\alpha}(z)=z+1$ にロックされる一方、$z\gt 1$ では超急激に爆発する。極限関数 $H_{\infty,\alpha}(z)$ が滑らかに収束するならば、$f(x)\lt 1$ で並進シフト $+1$ つきの通常微積分へ凍結回帰し、$f(x)=1$ を境に正側で巨大な特異壁を形成する二相構造が出現する可能性が高い。</li>
                 </ol>
+
+                <h3 class="sub-head"><span class="lang-jp">4.4 負の整数格子における傾きの二項保存則と凍結速度の厳密下界 (v1.3 新設節)</span><span class="lang-en">4.4 Binomial Conservation Law of Lattice Slopes &amp; Freezing Rate Lower Bound (v1.3)</span></h3>
+                <p class="mb-3">
+                  <span class="lang-jp">定理 4.1(1) の負の整数格子ロックは関数値のみならず、1階導関数（格子点における傾き）をも全階層を貫く厳密な代数法則に拘束する。これにより、第4.3節で論じた $n\to\infty$ の凍結回帰仮説に対し、$C^1$ 収束速度の非自明な下界が初めて確立される。</span>
+                  <span class="lang-en">The negative integer lattice lock constrains not only function values but also first derivatives across all tiers via an exact discrete conservation law, establishing the first rigorous lower bound on the $n\to\infty$ freezing rate.</span>
+                </p>
+                <div class="math-box thm">
+                  <span class="env-title">定理 4.2（格子傾きの二項保存則と凍結回帰速度の厳密下界）</span>
+                  <p class="mb-2">底 $\alpha\ge e$ に対し、各階層 $n\ge 2$ の生成子 $H_{n,\alpha}$ が負の整数格子点において $C^1$ 級かつ $H'_{n,\alpha}(-k)\gt 0$ であるとする。対数格子傾きを $\sigma_{n,k}:=\ln H'_{n,\alpha}(-k)$（$0\le k\le n-2$）と記すとき、以下が厳密に成立する。</p>
+                  <ol class="m-0 pl-5 space-y-2">
+                    <li><strong>2次元離散波動漸化式</strong>：任意の $n\ge 3$ および $0\le k\le n-3$ に対し、
+                      <div class="eq-row"><div class="eq-body">$$H'_{n,\alpha}(-k) = H'_{n,\alpha}(-(k+1)) \cdot H'_{n-1,\alpha}(-k) \iff \sigma_{n,k} - \sigma_{n,k+1} = \sigma_{n-1,k}$$</div><span class="eq-num">(17a)</span></div>
+                    </li>
+                    <li><strong>交代二項不変量（パスカル保存則）</strong>：任意の $n\ge 2$ で第2階層傾き $\ln\alpha$ が、任意の $n\ge 3$ で特性傾き $\psi_3(\alpha)=H'_{3,\alpha}(0)$ が、交代二項積として厳密に保存される：
+                      <div class="eq-row"><div class="eq-body">$$\prod_{j=0}^{n-2}\Bigl(H'_{n,\alpha}(-j)\Bigr)^{(-1)^j\binom{n-2}{j}} = \ln\alpha, \qquad \prod_{j=0}^{n-3}\Bigl(H'_{n,\alpha}(-j)\Bigr)^{(-1)^j\binom{n-3}{j}} = \psi_3(\alpha)$$</div><span class="eq-num">(17b)</span></div>
+                    </li>
+                    <li><strong>凍結回帰速度の厳密下界</strong>：$n\to\infty$ で $H_{n,\alpha}(z)\to z+1$ へ収束するとしても、負の整数格子上での $C^1$ 偏差（$\ln H'_{n,\alpha}(-j)$ と $0$ の距離）は指数速度 $O(2^{-n})$ より速く消滅することはできない：
+                      <div class="eq-row"><div class="eq-body">$$\max_{0\le j\le n-3}\bigl|\ln H'_{n,\alpha}(-j)\bigr| \ge \frac{\bigl|\ln\psi_3(\alpha)\bigr|}{2^{n-3}} \;\gt\; 0, \qquad \max_{0\le j\le n-2}\bigl|\ln H'_{n,\alpha}(-j)\bigr| \ge \frac{\bigl|\ln\ln\alpha\bigr|}{2^{n-2}}$$</div><span class="eq-num">(17c)</span></div>
+                    </li>
+                  </ol>
+                </div>
+                <div class="math-box prf">
+                  <span class="env-title">証明</span>
+                  <p class="m-0">反復方程式 $H_{n,\alpha}(z+1)=H_{n-1,\alpha}(H_{n,\alpha}(z))$ を $z=-(k+1)$（$0\le k\le n-3$）で微分する。定理 4.1(1) の格子ロックより $H_{n,\alpha}(-(k+1))=-k$ であるから、$H'_{n,\alpha}(-k)=H'_{n-1,\alpha}(-k)H'_{n,\alpha}(-(k+1))$ を得て両辺の対数より (17a) が従う。前方差分作用素 $(\Delta_k\sigma)_{n,k}:=\sigma_{n,k}-\sigma_{n,k+1}$ を導入すると (17a) は $\sigma_{n-1,k}=(\Delta_k\sigma)_{n,k}$ を意味する。これを $r$ 回反復すれば $\sigma_{n-r,0}=(\Delta_k^r\sigma)_{n,0}=\sum_{j=0}^{r}(-1)^j\binom{r}{j}\sigma_{n,j}$。$r=n-2$（$\sigma_{2,0}=\ln H'_{2,\alpha}(0)=\ln\ln\alpha$）および $r=n-3$（$\sigma_{3,0}=\ln H'_{3,\alpha}(0)=\ln\psi_3(\alpha)$）を代入して指数をとれば (17b) を得る。最後に三角不等式と $\sum_{j=0}^{r}\binom{r}{j}=2^r$ を適用すれば (17c) が直ちに従う（$\alpha=e$ では $\ln\ln e=0$ だが $\psi_3(e)\approx 1.0918\ne 1$ ゆえ第1不等式が非自明な正の下界を与える）。<span class="qed">□</span></p>
+                </div>
               </section>
 
               <!-- ==================== CHAPTER 5 ==================== -->
@@ -1361,13 +1479,23 @@
                   <p class="mb-2">任意の階層 $n\ge 1$ の接バンドル元 $(f(x), D_{n,\alpha}f(x))$ から、通常微分は $f'(x) = \frac{L_{n,\alpha}(D_{n,\alpha}f(x))}{L'_{n,\alpha}(f(x))}$ として一意に復元される。ゆえに任意の下位階層 $k\ (1\le k\lt n)$ の微分も次式により完全に復元できる：</p>
                   <div class="eq-row"><div class="eq-body">$$D_{k,\beta}f(x) = H_{k,\beta}\!\left(\frac{L'_{k,\beta}(f(x))}{L'_{n,\alpha}(f(x))}\cdot L_{n,\alpha}(D_{n,\alpha}f(x))\right)$$</div><span class="eq-num">(21)</span></div>
                 </div>
+
+                <div class="math-box thm">
+                  <span class="env-title">命題 5.1（偶数階層微分の古典乗法微分 $D_2$ への2段階極限帰着・v1.3 新設）</span>
+                  <p class="mb-2">偶数階層 $n=2m+2\ge 4$ において定理 6.2 の仮定（$0\lt \lambda_{2m+1}:=L'_{2m+1,\alpha}(y_{2m+1}^*)\lt 1$、$L_{2m+1,\alpha}\in C^2$）が成り立つとする。実効底を $\mu:=\lambda_{2m+1}^{-1}=H'_{2m+1,\alpha}(y_{2m+1}^*)\gt 1$ とおき、$f(x)\gt y_{2m+1}^*$ が点 $x$ で微分可能とする。このとき、関数値を事象の地平線 $y_{2m+1}^*$ へ $k$ 回引き戻した偏差 $g_k(x):=L_{2m+1,\alpha}^{\circ k}(f(x)) - y_{2m+1}^*\gt 0$ に対し、第 $2m+2$ 階層微分は<strong>古典的な第2階層乗法微分 $D_2$</strong> の2段階極限へ厳密帰着する：</p>
+                  <div class="eq-row"><div class="eq-body">$$D_{2m+2,\alpha}f(x) = \lim_{k\to\infty} H_{2m+2,\alpha}\!\left(\log_\mu\!\Bigl(D_2\bigl(L_{2m+1,\alpha}^{\circ k}(f(x)) - y_{2m+1}^*\bigr)\Bigr)\right)$$</div><span class="eq-num">(21a)</span></div>
+                </div>
+                <div class="math-box prf">
+                  <span class="env-title">証明</span>
+                  <p class="m-0">ケーニヒス線形化定理より、$\Psi_k(u):=(L_{2m+1,\alpha}^{\circ k}(u)-y_{2m+1}^*)/\lambda_{2m+1}^k$ は $(y_{2m+1}^*,\infty)$ 上の任意のコンパクト区間で $\Psi_{2m+1}(u)$ へ $C^1$ 級一様収束する。したがって $g_k(x)=\lambda_{2m+1}^k\Psi_k(f(x))$ に対して定数因子 $\lambda_{2m+1}^k$ が対数微分で完全に約分され、$\log_\mu(D_2 g_k(x)) = \frac{1}{\ln\mu}\frac{g'_k(x)}{g_k(x)} = \frac{1}{-\ln\lambda_{2m+1}}\frac{\Psi'_k(f(x))f'(x)}{\Psi_k(f(x))} \to \frac{d}{dx}\!\left(-\frac{\ln\Psi_{2m+1}(f(x))}{\ln\lambda_{2m+1}}+c_0\right) = \frac{d}{dx}L_{2m+2,\alpha}(f(x))$（$k\to\infty$）。外側から連続写像 $H_{2m+2,\alpha}$ を施せば (21a) を得る。第3階層では実不動点の欠如によりゲージ歪みが超指数崩壊した（系 3.1）のに対し、偶数階層では事象の地平線への反復引き戻しがゲージ歪みを完全に平坦化し、定数底 $\mu$ の乗法微分へ還元される。<span class="qed">□</span></p>
+                </div>
               </section>
 
               <!-- ==================== CHAPTER 6 ==================== -->
               <section id="ch-6" class="chapter">
                 <h2 class="sec-head">
-                  <span class="lang-jp">第6章　ハイパー微積分の微分幾何化と接続1形式の階層理論 (v1.1 新設章)</span>
-                  <span class="lang-en">Chapter 6. Differential Geometrization &amp; Hierarchy of Connection 1-Forms</span>
+                  <span class="lang-jp">第6章　ハイパー微積分の微分幾何化・接続1形式・複素モノドロミー連鎖 (v1.1–v1.3)</span>
+                  <span class="lang-en">Chapter 6. Differential Geometrization, Connection Hierarchies &amp; Monodromy Cascade</span>
                 </h2>
 
                 <h3 class="sub-head"><span class="lang-jp">6.1 測地線方程式と平坦接続のクリストッフェル記号</span><span class="lang-en">6.1 Geodesic Equation &amp; Christoffel Symbols</span></h3>
@@ -1401,6 +1529,92 @@
                   <span class="env-title">証明</span>
                   <p class="m-0">シュレーダー方程式 $\Psi(T(u))=\lambda\Psi(u)$ を満足するケーニヒス関数 $\Psi:=\Psi_{2m+1}$ は $\Psi(y^*)=0, \Psi'(y^*)=1$ を持ち、$L_{2m+2,\alpha}(u)=-\frac{\ln\Psi(u)}{\ln\lambda}+c_0$ の導関数 $L'_{2m+2,\alpha}(u)=\frac{1}{(-\ln\lambda)}\frac{\Psi'(u)}{\Psi(u)}$ の対数外微分をとると $\omega_{2m+2}=d\ln\Psi' - d\ln\Psi$ となる。第2項 $\eta_0:=-d\ln\Psi$ は $T^*\eta_0=\eta_0$ を満足する斉次解（不変固有1形式）であり、$u\to(y^*)^+$ で $-\frac{\Psi'(u)}{\Psi(u)}\sim -\frac{1}{u-y^*}$ という留数 $-1$ の1位の極を持つ。一方、$\Psi'(T(u))T'(u)=\lambda\Psi'(u)$ の対数外微分より $\eta_{\mathrm{reg}}:=d\ln\Psi'$ は非斉次方程式 $\eta_{\mathrm{reg}} - T^*\eta_{\mathrm{reg}}=\omega_{2m+1}$ を満足する。これを $k=0,\dots,N-1$ で引き戻して足し合わせると $\eta_{\mathrm{reg}} - (T^{\circ N})^*\eta_{\mathrm{reg}} = \sum_{k=0}^{N-1}(T^{\circ k})^*\omega_{2m+1}$。任意のコンパクト区間 $[a,b]\subset(y^*,\infty)$ 上で $T^{\circ N}(u)\to y^*$ が一様収束し $(T^{\circ N})'(u)=O(\lambda^N)$ であるから、$N\to\infty$ で $(T^{\circ N})^*\eta_{\mathrm{reg}}\to 0$ となり、右辺のノイマン級数は幾何級数 $O(\lambda^k)$ で一様絶対収束して $\eta_{\mathrm{reg}}=d\ln\Psi'$ に一致する。<span class="qed">□</span></p>
                 </div>
+
+                <h3 class="sub-head"><span class="lang-jp">6.4 接続優越条件による実不動点の一意性・双曲性・漸近曲率の連鎖 (v1.2 新設節)</span><span class="lang-en">6.4 Connection Dominance, Uniqueness, Quantitative Hyperbolicity &amp; Curvature Chain (v1.2)</span></h3>
+                <p class="mb-3">
+                  <span class="lang-jp">第4章の無限奇偶交替則と第6.3節のスペクトル分解（定理 6.2）を完全に噛み合わせる鍵は、奇数階層の最大実不動点 $y_{2m+1}^*$ の<strong>一意性</strong>と<strong>双曲性</strong> $H'_{2m+1,\alpha}(y_{2m+1}^*)\gt 1$ にある。v1.2 では、接続1形式の漸化式（定理 6.1）と生成子の2階導関数を結ぶ恒等式から、これら2つの問題を一挙に幾何学的不等式へ還元する連鎖定理を確立する。</span>
+                  <span class="lang-en">Connecting infinite parity alternation (Ch. 4) with even-tier spectral decomposition (Theorem 6.2) hinges on uniqueness and hyperbolicity $H'_{2m+1,\alpha}(y_{2m+1}^*)\gt 1$. In v1.2 we reduce both to a single connection dominance inequality and uncover a self-sustaining asymptotic curvature chain.</span>
+                </p>
+
+                <div class="math-box thm">
+                  <span class="env-title">定理 6.3（接続優越条件による実不動点の一意性・強い双曲性・漸近曲率の連鎖）</span>
+                  <p class="mb-2">底 $\alpha\ge e$ とし、規約として $y_1^*:=0$、$\lambda_1:=\alpha^{-1}$ とおく。任意の整数 $m\ge 1$ に対し、奇数階層 $n=2m+1$ と直前の偶数階層 $2m$ について次が成立する。</p>
+                  <ol class="m-0 pl-5 space-y-2">
+                    <li><strong>接続差と曲率の厳密恒等式</strong>：すべての $y\in\mathbb{R}$ に対し $u:=H_{2m,\alpha}(y)\in(y_{2m-1}^*,\infty)$ とおくと、
+                      <div class="eq-row"><div class="eq-body">$$\Gamma_{2m+1,\alpha}(y) = H'_{2m,\alpha}(y)\Bigl(\Gamma_{2m+1,\alpha}(u) - \Gamma_{2m,\alpha}(u)\Bigr), \qquad H''_{2m+1,\alpha}(z) = -\Gamma_{2m+1,\alpha}\!\bigl(H_{2m+1,\alpha}(z)\bigr)\bigl(H'_{2m+1,\alpha}(z)\bigr)^2$$</div><span class="eq-num">(27a)</span></div>
+                    </li>
+                    <li><strong>接続優越条件による一意性と強い双曲性（定量的下界 $2$）</strong>：基本区間 $I_m^{\mathrm{fund}}:=(y_{2m-1}^*,\, 3-2m)$（$m=1$ で $(0,1)$、$m=2$ で $(y_3^*,-1)$）全域で<span class="term-link" onclick="jumpToGlossary('term-conn-dom')">接続優越条件</span>
+                      <div class="eq-row"><div class="eq-body">$$\Gamma_{2m+1,\alpha}(u) \gt \Gamma_{2m,\alpha}(u) \qquad (\forall u\in I_m^{\mathrm{fund}})$$</div><span class="eq-num">(27b)</span></div>
+                      が成り立つならば（$m=1$ では $u\mapsto u\,\mathrm{slog}'_\alpha(u)$ の $(0,1)$ 上での狭義単調増加性と同値）、$H_{2m+1,\alpha}$ は開区間 $(a_{2m+1}, -(2m-1))$ 上で<strong>狭義凹</strong>となる。その結果、実不動点 $y_{2m+1}^*\in(a_{2m+1}, -(2m-1))$ は<strong>一意</strong>であり、さらに強い双曲型反発評価
+                      <div class="eq-row"><div class="eq-body">$$H'_{2m+1,\alpha}(y_{2m+1}^*) \gt 1 + \frac{1}{-(2m-1) - y_{2m+1}^*} \gt 2, \qquad 0 \lt \lambda_{2m+1} := L'_{2m+1,\alpha}(y_{2m+1}^*) \lt \frac{1}{2}$$</div><span class="eq-num">(27c)</span></div>
+                      が成立する。ゆえに次段の偶数階層接続 $\omega_{2m+2}$（定理 6.2）のノイマン級数は少なくとも $O(2^{-k})$ 以上の幾何速度で一様絶対収束する。
+                    </li>
+                    <li><strong><span class="term-link" onclick="jumpToGlossary('term-asymp-curv')">漸近曲率の連鎖則</span>（事象の地平線による厳密凹性の自己生成）</strong>：$m=1$、または $m\ge 2$ で直前段が定理 6.2 の仮定（$0\lt \lambda_{2m-1}\lt 1$）を満たすとき、偶数階層 $2m$ の地平線極（留数 $-1$）が次段奇数階層の左漸近曲率を厳密に決定する：
+                      <div class="eq-row"><div class="eq-body">$$\lim_{y\to -\infty}\Gamma_{2m+1,\alpha}(y) = -\ln\lambda_{2m-1} = \begin{cases}\ln\alpha & (m=1),\\[4pt] \ln H'_{2m-1,\alpha}(y_{2m-1}^*) & (m\ge 2)\end{cases} \;\gt\; 0$$</div><span class="eq-num">(27d)</span></div>
+                    </li>
+                  </ol>
+                </div>
+
+                <div class="math-box prf">
+                  <span class="env-title">証明</span>
+                  <p class="mb-2"><strong>1 の証明：</strong>$L_{n,\alpha}(H_{n,\alpha}(z))=z$ を2回微分して整理すると $L''_{n,\alpha}(H_{n,\alpha}(z))(H'_{n,\alpha}(z))^2 + L'_{n,\alpha}(H_{n,\alpha}(z))H''_{n,\alpha}(z)=0$ ゆえ、$H''_{n,\alpha}(z)=-\Gamma_{n,\alpha}(H_{n,\alpha}(z))(H'_{n,\alpha}(z))^2$ を得る。一方、定理 6.1 の成分表示（式 25）に $u=H_{2m,\alpha}(y)$ を代入すると $L_{2m,\alpha}(u)=y$ かつ $L'_{2m,\alpha}(u)=1/H'_{2m,\alpha}(y)\gt 0$ より $\Gamma_{2m+1,\alpha}(y)=H'_{2m,\alpha}(y)(\Gamma_{2m+1,\alpha}(u)-\Gamma_{2m,\alpha}(u))$ が直ちに従う。</p>
+                  <p class="mb-2"><strong>2 の証明：</strong>定理 4.1(1) の格子ロックより $H_{2m+1,\alpha}(-(2m-1))=-(2m-2)$ かつ $H_{2m,\alpha}(-(2m-2))=3-2m$ である。単調全単射性から $z\in(a_{2m+1},-(2m-1))$ は $y=H_{2m+1,\alpha}(z)\in(-\infty,-(2m-2))$ に対応し、さらに $u=H_{2m,\alpha}(y)$ は基本区間 $I_m^{\mathrm{fund}}=(y_{2m-1}^*, 3-2m)$ を動く。仮定 (27b) と式 (27a) より $y\in(-\infty,-(2m-2))$ 上で $\Gamma_{2m+1,\alpha}(y)\gt 0$、したがって $H''_{2m+1,\alpha}(z)\lt 0$ となり $H_{2m+1,\alpha}$ は $(a_{2m+1},-(2m-1))$ 上で狭義凹である。$g(z):=H_{2m+1,\alpha}(z)-z$ とおくと $g''\lt 0$、$\lim_{z\to a_{2m+1}^+}g(z)=-\infty$、および格子ロックより $g(-(2m-1))=(-(2m-2))-(-(2m-1))=1\gt 0$。もし異なる2根 $z_1\lt z_2\lt -(2m-1)$ が存在すれば、$z_2=(1-\theta)z_1+\theta(-(2m-1))$（$\theta\in(0,1)$）に対し狭義凹性から $g(z_2)\gt (1-\theta)g(z_1)+\theta g(-(2m-1))=\theta\gt 0$ となり矛盾する。よって $y_{2m+1}^*$ は一意である。さらに平均値の定理により $c\in(y_{2m+1}^*,-(2m-1))$ が存在して $g'(c)=\frac{1}{-(2m-1)-y_{2m+1}^*}$。$g'$ の狭義単調減少性と定理 4.1(2) の幅評価 $0\lt -(2m-1)-y_{2m+1}^*\lt 1$ から、$H'_{2m+1,\alpha}(y_{2m+1}^*)-1=g'(y_{2m+1}^*)\gt g'(c)=\frac{1}{-(2m-1)-y_{2m+1}^*}\gt 1$ を得る。逆関数微分定理より $\lambda_{2m+1}=1/H'_{2m+1,\alpha}(y_{2m+1}^*)\lt 1/2$。</p>
+                  <p class="m-0"><strong>3 の証明：</strong>$m=1$ では $u=\alpha^y\to 0^+$ のとき $H'_{2,\alpha}(y)=u\ln\alpha$、$\Gamma_{2,\alpha}(u)=-1/u$、$\Gamma_{3,\alpha}(u)\to\Gamma_{3,\alpha}(0)$（有限）より $\lim_{y\to-\infty}\Gamma_{3,\alpha}(y)=\ln\alpha$。$m\ge 2$ では定理 6.2 より $u\to(y_{2m-1}^*)^+$ で $L'_{2m,\alpha}(u)\sim\frac{1}{(-\ln\lambda_{2m-1})(u-y_{2m-1}^*)}$ すなわち $H'_{2m,\alpha}(y)\sim(-\ln\lambda_{2m-1})(u-y_{2m-1}^*)$、かつ $\Gamma_{2m,\alpha}(u)=-\frac{1}{u-y_{2m-1}^*}+O(1)$ である一方、$y_{2m-1}^*\in\mathbb{R}=I_{2m+1,\alpha}$ で $\Gamma_{2m+1,\alpha}(u)$ は有限である。これらを式 (27a) に代入して極限をとれば、$(u-y_{2m-1}^*)$ が厳密に約分されて $-\ln\lambda_{2m-1}=\ln H'_{2m-1,\alpha}(y_{2m-1}^*)\gt 0$ を得る。<span class="qed">□</span></p>
+                </div>
+
+                <h3 class="sub-head"><span class="lang-jp">6.5 シュワルツ二次微分階層・複素モノドロミー連鎖・Kneser 実軸対称性アノマリー (v1.3 新設節)</span><span class="lang-en">6.5 Schwarzian Quadratic Differentials, Complex Monodromy Cascade &amp; Kneser Reality Anomaly (v1.3)</span></h3>
+                <p class="mb-3">
+                  <span class="lang-jp">接続1形式 $\omega_n = \Gamma_{n,\alpha}(u)\,du$ をさらに1階深い射影幾何学（シュワルツ微分）および複素解析接続の領域へ押し進めると、（1）2倍の指数速度 $O(\lambda^{2k})$ で収束する二次微分スペクトル分解、（2）全奇数階層の特異壁を貫く普遍対数特異性と純虚数モノドロミー連鎖、（3）実不動点を持たない第3階層の複素接続 $\omega_3$ における3項分解と「Kneser 実軸対称性アノマリー」の正体が、すべて閉じた厳密定理として解明される。</span>
+                  <span class="lang-en">Pushing the connection geometry one order deeper into projective (Schwarzian) geometry and complex continuation unlocks three closed-form theorems: a quadratic differential hierarchy converging at rate $O(\lambda^{2k})$, a universal logarithmic wall and complex monodromy cascade across all odd tiers, and the exact 3-term complex decomposition of $\omega_3$ on the upper half-plane.</span>
+                </p>
+
+                <div class="math-box thm">
+                  <span class="env-title">定理 6.4（シュワルツ二次微分の階層漸化式と偶数階層の射影スペクトル分解）</span>
+                  <p class="mb-2">各階層 $n\ge 2$ に対し、逆写像 $L_{n,\alpha}$ のシュワルツ微分 $S(L_{n,\alpha})(u):=\Gamma'_{n,\alpha}(u)-\frac{1}{2}\Gamma_{n,\alpha}(u)^2$ が定める<strong>シュワルツ二次微分</strong> $\mathcal{S}_n := S(L_{n,\alpha})(u)\,(du)^2$ を導入する（$n=2$ では $\mathcal{S}_2 = \frac{1}{2u^2}(du)^2$）。このとき：</p>
+                  <ol class="m-0 pl-5 space-y-2">
+                    <li><strong>二次微分コホモロジー漸化式</strong>：任意の $n\ge 3$ に対し、
+                      <div class="eq-row"><div class="eq-body">$$\mathcal{S}_n - L_{n-1,\alpha}^*\mathcal{S}_n = \mathcal{S}_{n-1} \iff S(L_{n,\alpha})(u) - \bigl(L'_{n-1,\alpha}(u)\bigr)^2 S(L_{n,\alpha})\!\bigl(L_{n-1,\alpha}(u)\bigr) = S(L_{n-1,\alpha})(u)$$</div><span class="eq-num">(27e)</span></div>
+                    </li>
+                    <li><strong>偶数階層の射影スペクトル分解</strong>：$n=2m+2\ge 4$ で $T:=L_{2m+1,\alpha}$ が双曲型吸引不動点 $y^*:=y_{2m+1}^*$（$0\lt \lambda:=T'(y^*)\lt 1$）の近傍で $C^3$ 級であるとき、任意のコンパクト区間 $[a,b]\subset(y^*,+\infty)$ 上で幾何速度 $O(\lambda^{2k})$（定理 6.3 下では $O(4^{-k})$ 以上）で一様絶対収束する次式が成立する：
+                      <div class="eq-row"><div class="eq-body">$$\mathcal{S}_{2m+2} = \underbrace{\sum_{k=0}^{\infty}\left(L_{2m+1,\alpha}^{\circ k}\right)^*\mathcal{S}_{2m+1}}_{\text{正則な射影歪み（二次ノイマン級数, }O(\lambda^{2k})\text{）}} \;+\; \underbrace{\frac{1}{2}\bigl(d\ln\Psi_{2m+1}\bigr)^2}_{\text{地平線 }y_{2m+1}^*\text{ の2位の極 }\frac{1}{2(u-y^*)^2}(du)^2}$$</div><span class="eq-num">(27f)</span></div>
+                    </li>
+                  </ol>
+                </div>
+                <div class="math-box prf">
+                  <span class="env-title">証明</span>
+                  <p class="m-0">シュワルツ微分の Cayley 連鎖律 $S(f\circ g)=(S(f)\circ g)(g')^2 + S(g)$ をアーベル方程式 $L_{n,\alpha}=L_{n,\alpha}\circ L_{n-1,\alpha}+1$ に適用すれば (27e) を得る。偶数階層では $L_{2m+2,\alpha}(u)=-\frac{\ln\Psi(u)}{\ln\lambda}+c_0$ がアフィン写像と $\ln\circ\Psi$ の合成ゆえ、$S(\ln)(w)=\frac{1}{2w^2}$ より $S(L_{2m+2,\alpha})=S(\Psi)+\frac{1}{2}(\Psi'/\Psi)^2$、すなわち $\mathcal{S}_{2m+2}=\mathcal{S}(\Psi)+\frac{1}{2}(d\ln\Psi)^2$。第2項は $T^*(\frac{1}{2}(d\ln\Psi)^2)=\frac{1}{2}(d\ln(\lambda\Psi))^2=\frac{1}{2}(d\ln\Psi)^2$ を満たす $T$-不変二次微分であり、$\Psi(u)\sim u-y^*$ より地平線 $y^*$ に主部 $\frac{1}{2(u-y^*)^2}(du)^2$ の2位の極を持つ。一方シュレーダー方程式 $\Psi\circ T=\lambda\Psi$ のシュワルツ微分から $\mathcal{S}(\Psi)-T^*\mathcal{S}(\Psi)=\mathcal{S}_{2m+1}$ を得て、$N$ 段望遠鏡和の剰余 $(T^{\circ N})^*\mathcal{S}(\Psi)$ は $((T^{\circ N})')^2=O(\lambda^{2N})\to 0$ で一様消滅するため (27f) が従う。<span class="qed">□</span></p>
+                </div>
+
+                <div class="math-box thm">
+                  <span class="env-title">定理 6.5（奇数階層の普遍対数特異壁と複素モノドロミー連鎖）</span>
+                  <p class="mb-2">底 $\alpha\ge e$、整数 $m\ge 1$ とし、$m=1$（規約 $\lambda_1:=\alpha^{-1}, y_1^*:=0, \Psi_1(u):=u$）または $m\ge 2$ で直前の偶数階層 $2m$ が定理 6.2・6.4 の仮定を満たすとする。実効底を $\alpha_{\mathrm{eff}}^{(2m+1)}:=\lambda_{2m-1}^{-1}=H'_{2m-1,\alpha}(y_{2m-1}^*)$（$m=1$ で $\alpha$）とおくとき、次が成立する。</p>
+                  <ol class="m-0 pl-5 space-y-2">
+                    <li><strong>漸近シュワルツ微分と曲率平坦化</strong>：
+                      <div class="eq-row"><div class="eq-body">$$\lim_{y\to -\infty} S(L_{2m+1,\alpha})(y) = -\frac{1}{2}\bigl(\ln\lambda_{2m-1}\bigr)^2 \lt 0, \qquad \lim_{y\to -\infty}\Gamma'_{2m+1,\alpha}(y) = 0$$</div><span class="eq-num">(27g)</span></div>
+                    </li>
+                    <li><strong>普遍対数特異壁の法則（Universal Logarithmic Wall Law）</strong>：定数 $C_{2m+1}:=L'_{2m+1,\alpha}(y_{2m-1}^*)\,\Psi_{2m-1}(1)\gt 0$ に対し、特異壁 $z\to a_{2m+1}^+$ で $H_{2m+1,\alpha}$ は厳密に対数発散する：
+                      <div class="eq-row"><div class="eq-body">$$H_{2m+1,\alpha}(z) = \log_{\alpha_{\mathrm{eff}}^{(2m+1)}}\!\left(\frac{z - a_{2m+1}}{C_{2m+1}}\right) + O(z - a_{2m+1}) \qquad (z\to a_{2m+1}^+)$$</div><span class="eq-num">(27h)</span></div>
+                    </li>
+                    <li><strong>複素モノドロミー連鎖</strong>：$H_{2m+1,\alpha}$ が $a_{2m+1}+1$ の近傍で、$L_{2m-1,\alpha}$ が $y_{2m-1}^*$ の近傍でそれぞれ実解析的であるとき、特異点 $z=a_{2m+1}$ は対数分岐点であり、反時計回り1周の閉路 $\gamma_{a_{2m+1}}$ に沿った解析接続は次の純虚数並進モノドロミーを引き起こす：
+                      <div class="eq-row"><div class="eq-body">$$\Delta_{\gamma_{a_{2m+1}}} H_{2m+1,\alpha}(z) = \frac{2\pi i}{-\ln\lambda_{2m-1}} = \begin{cases}\dfrac{2\pi i}{\ln\alpha} & (m=1),\\[8pt] \dfrac{2\pi i}{\ln H'_{2m-1,\alpha}(y_{2m-1}^*)} & (m\ge 2)\end{cases}$$</div><span class="eq-num">(27i)</span></div>
+                    </li>
+                  </ol>
+                </div>
+                <div class="math-box prf">
+                  <span class="env-title">証明</span>
+                  <p class="m-0">(27e) に $u=H_{2m,\alpha}(y)$ を代入すると $S(L_{2m+1,\alpha})(y)=(H'_{2m,\alpha}(y))^2(S(L_{2m+1,\alpha})(u)-S(L_{2m,\alpha})(u))$。$y\to-\infty$ で $u\to(y_{2m-1}^*)^+$ のとき $H'_{2m,\alpha}(y)\sim(-\ln\lambda_{2m-1})(u-y_{2m-1}^*)$ かつ定理 6.4 より $S(L_{2m,\alpha})(u)=\frac{1}{2(u-y_{2m-1}^*)^2}+O((u-y_{2m-1}^*)^{-1})$、一方 $S(L_{2m+1,\alpha})(u)$ は $y_{2m-1}^*$ で有限ゆえ $(u-y_{2m-1}^*)^2$ が約分されて $-\frac{1}{2}(\ln\lambda_{2m-1})^2$ を得る。定理 6.3(3) の $\Gamma_{2m+1,\alpha}(y)\to -\ln\lambda_{2m-1}$ と併せて $\Gamma'_{2m+1,\alpha}(y)=S(L_{2m+1,\alpha})(y)+\frac{1}{2}\Gamma_{2m+1,\alpha}(y)^2\to 0$。次に $z_0:=a_{2m+1}+1$ の近傍で $w=H_{2m+1,\alpha}(z)=y_{2m-1}^*+H'_{2m+1,\alpha}(z_0)(z-z_0)+O((z-z_0)^2)$ を反復式 $H_{2m+1,\alpha}(z-1)=L_{2m,\alpha}(w)=\frac{\ln(\Psi_{2m-1}(w)/\Psi_{2m-1}(1))}{-\ln\lambda_{2m-1}}$ に代入すれば、$\Psi_{2m-1}(w)=w-y_{2m-1}^*+O((w-y_{2m-1}^*)^2)$ および $1/H'_{2m+1,\alpha}(z_0)=L'_{2m+1,\alpha}(y_{2m-1}^*)$ より $\zeta:=z-1$ について (27h) が従う。実解析的仮定の下では、$z$ が $z_0$ を反時計回りに1周すると $w=H_{2m+1,\alpha}(z)$ および等角写像 $\Psi_{2m-1}(w)$ がそれぞれ $y_{2m-1}^*$ と $0$ を反時計回りに1周するため $\ln\Psi_{2m-1}(w)$ に $+2\pi i$ が加算され、$\zeta=z-1$ に関するモノドロミー (27i) が厳密に従う。<span class="qed">□</span></p>
+                </div>
+
+                <div class="math-box thm">
+                  <span class="env-title">定理 6.6（第3階層接続 $\omega_3$ の3項複素スペクトル分解と Kneser 実軸対称性アノマリー）</span>
+                  <p class="mb-2">底 $\alpha\gt e^{1/e}$ とし、$T_2(u):=\log_\alpha u$ を上半平面 $\mathbb{H}:=\{u\in\mathbb{C}:\mathrm{Im}(u)\gt 0\}$ 上の主対数枝、$L_+=-W_0(-\ln\alpha)/\ln\alpha\in\mathbb{H}$ をその Denjoy–Wolff 吸引不動点（乗数 $\Lambda_+:=L_+\ln\alpha$、$\lambda_+:=\Lambda_+^{-1}$、$|\lambda_+|\lt 1$）とする。このとき上半平面上のケーニヒス線形化関数 $\Psi_+(u):=\lim_{k\to\infty}(T_2^{\circ k}(u)-L_+)/\lambda_+^k$ は $\mathbb{H}$ 上の単葉正則関数となり、$\chi_+(u):=-\frac{\ln\Psi_+(u)}{\ln\lambda_+}$ を通じて Kneser 超対数を $L_{3,\alpha}(u)=\vartheta(\chi_+(u))$（$\vartheta(w+1)=\vartheta(w)+1$ は上半平面の1周期リーマン写像）と表すとき、第3階層の複素接続1形式 $\omega_3 = d\ln L'_{3,\alpha}(u)$ は $\mathbb{H}\setminus\{L_+\}$ 上で次の厳密な3項分解を持つ：</p>
+                  <div class="eq-row"><div class="eq-body">$$\omega_3 = \underbrace{\sum_{k=0}^{\infty}\bigl(\log_\alpha^{\circ k}\bigr)^*\omega_2}_{\text{正則な幾何歪み（複素ノイマン級数）}} \;-\; \underbrace{d\ln\Psi_+}_{L_+\text{ の留数 }-1\text{ の単純極}} \;+\; \underbrace{d\ln\vartheta'\bigl(\chi_+(u)\bigr)}_{\text{Kneser 実軸対称性アノマリー }\eta_{\mathrm{Kneser}}}$$</div><span class="eq-num">(27j)</span></div>
+                  <p class="m-0">ここで $-d\ln\Psi_+$ および $\eta_{\mathrm{Kneser}}$ はともに引き戻し固有空間 $\ker(\mathrm{id}-\log_\alpha^*)$ に属する。さらに $u\to L_+$ で $\eta_{\mathrm{Kneser}} = O\bigl(|u-L_+|^{\kappa-1}\bigr)\,du$（減衰指数 $\kappa:=\frac{2\pi\arg\Lambda_+}{|\ln\Lambda_+|^2}\gt 0$、$\alpha=e$ では $\kappa\approx 4.447$）と急速に消滅するため、$L_+$ における極の留数は厳密に $-1$ に保たれる。</p>
+                </div>
+                <div class="math-box prf">
+                  <span class="env-title">証明</span>
+                  <p class="m-0">任意の $u=re^{i\phi}\in\mathbb{H}$（$\phi\in(0,\pi)$）に対し $\mathrm{Im}(T_2(u))=\phi/\ln\alpha\gt 0$ ゆえ $T_2:\mathbb{H}\to\mathbb{H}$ は単射正則自己写像であり、内点不動点 $L_+\in\mathbb{H}$ を持つため Denjoy–Wolff の定理より $T_2^{\circ k}\to L_+$ が $\mathbb{H}$ 上広義一様収束する。$T_2$ の単射性と $\Psi'_+(L_+)=1$ より $\Psi_+$ は $\mathbb{H}$ 上単葉で唯一の零点は $L_+$ である。$L'_{3,\alpha}(u)=\vartheta'(\chi_+(u))\frac{1}{(-\ln\lambda_+)}\frac{\Psi'_+(u)}{\Psi_+(u)}$ の対数外微分をとれば (27j) の3項分離が得られ、第1項 $d\ln\Psi'_+$ は $|\lambda_+|\lt 1$ により複素ノイマン級数 $\sum_{k=0}^\infty(T_2^{\circ k})^*\omega_2$ へ広義一様絶対収束する。第3項 $\eta_{\mathrm{Kneser}}=d\ln\vartheta'(\chi_+(u))$ は $\chi_+(T_2(u))=\chi_+(u)-1$ と $\vartheta'(w-1)=\vartheta'(w)$ より $T_2^*\eta_{\mathrm{Kneser}}=\eta_{\mathrm{Kneser}}$ を満たす。最後に $u\to L_+$ で $\mathrm{Re}(\ln\Psi_+(u))\to-\infty$ かつ $\arg\Lambda_+\in(0,\pi)$ より $\mathrm{Im}(\chi_+(u))\to+\infty$ であり、フーリエ展開 $\vartheta'(w)=1+2\pi i\sum_{j=1}^\infty j p_j e^{2\pi i j w}$ の主項は $|e^{2\pi i\chi_+(u)}|\asymp |u-L_+|^{\kappa}$ で減衰するため、微分して $\eta_{\mathrm{Kneser}}=O(|u-L_+|^{\kappa-1})\,du$ を得る。偶数階層（定理 6.2）では不動点が実軸上にあるため $\eta_{\mathrm{Kneser}}\equiv 0$ の2項分解となるのに対し、奇数階層 $n=3$ では複素不動点から実軸対称性を回復する代償として第3項 $\eta_{\mathrm{Kneser}}\in\ker(\mathrm{id}-\log_\alpha^*)$ が必然的に現れる。<span class="qed">□</span></p>
+                </div>
               </section>
 
               <!-- ==================== CHAPTER 7 ==================== -->
@@ -1428,14 +1642,14 @@
               <!-- ==================== CHAPTER 8 ==================== -->
               <section id="ch-8" class="chapter">
                 <h2 class="sec-head">
-                  <span class="lang-jp">第8章　未解決課題と次期フェーズ (v1.2) への検討メモ</span>
-                  <span class="lang-en">Chapter 8. Open Problems &amp; v1.2 Discussion Memos</span>
+                  <span class="lang-jp">第8章　未解決課題と次期フェーズ (v1.4) への検討メモ</span>
+                  <span class="lang-en">Chapter 8. Open Problems &amp; v1.4 Discussion Memos</span>
                 </h2>
                 <ol class="list-decimal pl-6 space-y-2.5 m-0">
-                  <li><strong>論点 1（定義域の美学：奇偶交替 vs. 複素リーマン面）</strong>：定理 4.1 により全階層の奇偶交替構造が証明された今、（1）「実軸上の奇偶交替と特異壁の後退を理論の主軸に据える」方針と、（2）「最初から複素平面上の多価関数（分岐点を通過するリーマン面の幾何）として障壁を解消する」方針のどちらを主軸とするか。</li>
-                  <li><strong>論点 2（素朴差分商の救済案）</strong>：第3章の系 3.1 により定数正規化は不可能と確定した。ゲージ歪み因子 $J_{3,\alpha}(f(x))$ を直接掛ける以外に、「固定底を経由する2段階極限」や「反復指数タワーの極限」など、ハイパー演算の記号だけで $D_{3,\alpha}$ に収束する自然な極限表示は設計できるか。</li>
-                  <li><strong>論点 3（双曲性の厳密証明と具体関数の数値・解析実験）</strong>：定理 6.2 を完全に無条件化するため、奇数階層の最大不動点 $y_{2m+1}^*$ の一意性と双曲性 $H'_{2m+1,\alpha}(y_{2m+1}^*)\gt 1$（特に $m=1$ の $y_3^*\in(-2,-1)$ での凸性・傾き評価）を厳密証明する。あわせて $f(x)=x, e^x, e^{e^x}$ に対する $D_{3,e}f$ および $(3,e)$-積分の挙動を Robbins 近似で観察する。</li>
-                  <li><strong>論点 4（$n\to\infty$ 極限の厳密化と奇数階層接続のコホモロジー：v1.1 追加論点）</strong>：偶数階層では定理 6.2 で接続 $\omega_{2m+2}$ がノイマン級数＋極に分解された。一方、実不動点を持たない奇数階層（$n=3,5,\dots$）では、複素共役不動点 $L_\pm$ に対する複素接続の分解がどう記述されるか、また $n\to\infty$ で $H_{n,\alpha}$ が実際に $z\lt 0$ で $z+1$ へ各点収束するか（凍結回帰定理）を検証する。</li>
+                  <li><strong>論点 1（複素モノドロミー連鎖の大域リーマン面統合：v1.3 で局所理論解決）</strong>：v1.3 の定理 6.5 により、全奇数階層の特異壁 $a_{2m+1}$ が実効底 $\alpha_{\mathrm{eff}}^{(2m+1)}=H'_{2m-1,\alpha}(y_{2m-1}^*)$ を持つ普遍的対数分岐点であり、純虚数並進モノドロミー $\frac{2\pi i}{\ln H'_{2m-1,\alpha}(y_{2m-1}^*)}$ を生むことが証明された。残る課題は、分岐点 $a_{2m+1}$ を越えた第2シート上での大域的リーマン面の貼り合わせ構造（特に分岐点の無限カスケードの位相構造）を決定することである。</li>
+                  <li><strong>論点 2（奇数階層における素朴差分商の救済案：偶数階層は v1.3 命題 5.1 で解決）</strong>：偶数階層 $n=2m+2$ では命題 5.1 により「事象の地平線への $k$ 回引き戻し＋古典乗法微分 $D_2$」への2段階極限帰着が確立した。残る課題は、実不動点を持たない第3階層 $D_{3,\alpha}$ について、複素不動点 $L_\pm$ 経由の2段階極限または実軸上のハイパー演算記号のみで $D_{3,\alpha}$ を再現する自然表示を構成できるかである。</li>
+                  <li><strong>論点 3（接続優越条件の無条件証明と高階 Kneser 存在論）</strong>：定理 6.3 により実不動点の一意性と $H'_{2m+1,\alpha}(y_{2m+1}^*)\gt 2$ は基本区間上の1次元不等式 $\Gamma_{2m+1,\alpha}\gt\Gamma_{2m,\alpha}$（$m=1$ では $u\,\mathrm{slog}'_\alpha(u)$ の $(0,1)$ 上の狭義単調増加性）へ還元され、さらに定理 6.5 により左漸近極限では無条件に $\Gamma_{2m+1,\alpha}\to -\ln\lambda_{2m-1}\gt 0$ かつ $\Gamma'\to 0$ が確定した。残る核心は、Kneser 解に対する $(0,1)$ 全域での接続優越条件の純解析証明、および $n=5$ 以降における Kneser 型実解析解の存在・一意性定理の確立である。</li>
+                  <li><strong>論点 4（$n\to\infty$ 凍結回帰定理の厳密収束と Robbins 行列極限）</strong>：v1.3 の定理 4.2 により格子傾きの交代二項保存則と $O(2^{-n})$ の凍結速度下界が確立し、定理 6.6 により第3階層の複素3項分解と Kneser 実軸対称性アノマリー $\eta_{\mathrm{Kneser}}$ が解明された。残る最終目標は、（a）$n\to\infty$ で実際に $H_{n,\alpha}(z)\to z+1$（$z\le 0$）へ各点収束するか否かの決着、（b）Robbins 有限次元 Carleman 打ち切り解 $g_N$ が $N\to\infty$ で Kneser 解へ収束することの関数解析的証明である。</li>
                 </ol>
               </section>
             </article>
@@ -1447,8 +1661,8 @@
         <!-- ================================================================= -->
         <section id="tab-glossary" class="tab-panel">
           <h2 class="sec-head">
-            <span class="lang-jp">用語・記号辞典（27記号・30用語）</span>
-            <span class="lang-en">Glossary &amp; Notation (27 Symbols &amp; 30 Terms)</span>
+            <span class="lang-jp">用語・記号辞典（30記号・36用語）</span>
+            <span class="lang-en">Glossary &amp; Notation (30 Symbols &amp; 36 Terms)</span>
           </h2>
 
           <div class="flex flex-wrap gap-2.5 items-center bg-white border border-[#e2ded3] p-3.5 rounded-md mb-5">
@@ -1463,8 +1677,8 @@
           </div>
 
           <h3 class="sub-head" id="notation-heading">
-            <span class="lang-jp">Section A：数式記号・演算子一覧（27種）</span>
-            <span class="lang-en">Section A: Mathematical Symbols &amp; Operators (27 Entries)</span>
+            <span class="lang-jp">Section A：数式記号・演算子一覧（30種）</span>
+            <span class="lang-en">Section A: Mathematical Symbols &amp; Operators (30 Entries)</span>
           </h3>
           <div class="table-wrap" id="notation-table-wrap">
             <table>
@@ -1476,66 +1690,102 @@
           </div>
 
           <h3 class="sub-head" id="terms-heading">
-            <span class="lang-jp">Section B：専門・基礎用語辞典（30語）</span>
-            <span class="lang-en">Section B: Technical &amp; Foundational Glossary (30 Terms)</span>
+            <span class="lang-jp">Section B：専門・基礎用語辞典（36語）</span>
+            <span class="lang-en">Section B: Technical &amp; Foundational Glossary (36 Terms)</span>
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="glossary-grid"></div>
         </section>
 
         <!-- ================================================================= -->
-        <!-- TAB 4: シミュレーション / SIMULATIONS (3 HIDPI CANVAS LABS)       -->
+        <!-- TAB 4: シミュレーション / SIMULATIONS (3 INTERACTIVE LABS)        -->
         <!-- ================================================================= -->
         <section id="tab-sim" class="tab-panel">
           <h2 class="sec-head">
-            <span class="lang-jp">インタラクティブ数値シミュレーション（3ラボ）</span>
-            <span class="lang-en">Interactive Numerical Simulations (3 HiDPI Labs)</span>
+            <span class="lang-jp">インタラクティブ数値シミュレーション（3ラボ構成）</span>
+            <span class="lang-en">Interactive Numerical Simulations (Three Canvas Laboratories)</span>
           </h2>
+          <p class="text-sm text-[#4b4f56] mb-5">
+            <span class="lang-jp">第7.2節の Carleman 行列連立一次方程式（式 28）をブラウザ上でリアルタイムに解き、超対数 $\mathrm{slog}_\alpha$、第3階層の3世界分裂、ゲージ歪み崩壊（定理 3.2）、負の整数格子ロック・二項保存則（定理 4.1・4.2）、平坦接続1形式・シュワルツ二次微分階層・双曲性・複素モノドロミー（定理 6.1–6.6）を数値検証できます。</span>
+            <span class="lang-en">Real-time browser solver for the Carleman linear system (Eq. 28), verifying $\mathrm{slog}_\alpha$, Tier-3 three-world splitting, gauge collapse (Thm 3.2), lattice lock &amp; binomial conservation (Thm 4.1–4.2), and flat/Schwarzian connection hierarchies &amp; monodromy (Thm 6.1–6.6).</span>
+          </p>
 
           <!-- LAB 1 -->
           <div class="paper-card mb-6">
-            <h3 class="sub-head mt-0">
-              <span class="lang-jp">Lab 1：Robbins Carleman ソルバー（Eq. 28）＆ 第3階層「3つの世界」比較ラボ</span>
-              <span class="lang-en">Lab 1: Robbins Carleman Solver (Eq. 28) &amp; Tier-3 Three-World Comparator</span>
+            <span class="kicker text-[#1f3a5f]">Lab 1 — Robbins Carleman Solver &amp; Tier-3 Three Worlds</span>
+            <h3 class="text-lg font-bold m-0 mb-3">
+              <span class="lang-jp">ラボ 1：Robbins Carleman ソルバー ＆ 第3階層「3つの世界」比較</span>
+              <span class="lang-en">Lab 1: Robbins Carleman Solver &amp; Tier-3 Three-World Comparator</span>
             </h3>
-            <p class="text-sm text-[#4b4f56] mb-3">
-              <span class="lang-jp">Carleman 行列方程式（式 28）をブラウザ上でリアルタイムに解き、$\mathrm{slog}_\alpha(y)$ と $H_{3,\alpha}(z)$（特異壁 $z=-2$）を描画しつつ、代表関数に対する世界I・世界II・世界IIIの微分値と臨界障壁（$\mathrm{slog}'_\alpha(f)f'\gt -2$）を比較します。</span>
-              <span class="lang-en">Solves the $N\times N$ Carleman linear system (Eq. 28) in real time, plots $\mathrm{slog}_\alpha(y)$ and $H_{3,\alpha}(z)$ with the $z=-2$ singular wall, and compares Worlds I, II, and III along with the Decay-Rate Barrier.</span>
-            </p>
-            <div class="flex flex-wrap gap-4 items-center bg-[#f3f1ea] px-4 py-3 rounded-md mb-3 font-mono-ui text-xs">
-              <label class="flex items-center gap-2">Base $\alpha$: <input type="range" id="l1-a" min="1.50" max="4.00" step="0.01" value="2.72" oninput="drawLab1()"><span id="l1-a-v">2.72</span></label>
-              <label class="flex items-center gap-2">Degree $N$: <input type="range" id="l1-n" min="4" max="18" step="1" value="12" oninput="drawLab1()"><span id="l1-n-v">12</span></label>
-              <label class="flex items-center gap-2">Sample $f(x)$:
-                <select id="l1-fn" class="px-2 py-1 border border-[#c4bfb2] rounded bg-white text-xs" onchange="drawLab1()">
-                  <option value="quad">f(x) = x² + 2</option>
-                  <option value="exp">f(x) = e^x + 1</option>
-                  <option value="pow">f(x) = α^x</option>
-                  <option value="tet" selected>f(x) = ^x α (Tetration)</option>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-[#f3f1ea] border border-[#e2ded3] rounded-md p-3.5 mb-3 font-sans-ui text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span>底 $\alpha$</span><strong id="l1-a-v">2.72</strong></div>
+                <input type="range" id="l1-a" min="1.50" max="4.00" step="0.01" value="2.72" class="w-full" oninput="drawLab1()">
+                <div class="flex gap-1 mt-1">
+                  <button type="button" class="ui-btn ui-btn-sm" onclick="setL1Alpha(Math.E)">$e$</button>
+                  <button type="button" class="ui-btn ui-btn-sm" onclick="setL1Alpha(2.0)">$2$</button>
+                  <button type="button" class="ui-btn ui-btn-sm" onclick="setL1Alpha(3.0)">$3$</button>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Carleman 次数 $N$</span><strong id="l1-n-v">12</strong></div>
+                <input type="range" id="l1-n" min="4" max="18" step="1" value="12" class="w-full" oninput="drawLab1()">
+                <span class="text-[11px] text-[#76797f]">Eq. (28) $N\times N$ 連立解</span>
+              </div>
+              <div>
+                <label class="block mb-1" for="l1-fn">テスト関数 $f(x)$</label>
+                <select id="l1-fn" class="w-full px-2 py-1.5 border border-[#c4bfb2] rounded bg-white text-xs no-katex" onchange="drawLab1()">
+                  <option value="tet">ˣα = H₃,ₐ(x)</option>
+                  <option value="pow">αˣ</option>
+                  <option value="exp">eˣ + 1</option>
+                  <option value="quad">x² + 2</option>
                 </select>
-              </label>
-              <label class="flex items-center gap-2">$x_0$: <input type="range" id="l1-x0" min="0.20" max="1.60" step="0.05" value="0.80" oninput="drawLab1()"><span id="l1-x0-v">0.80</span></label>
-              <button type="button" class="ui-btn ui-btn-sm" onclick="setL1Alpha(Math.E)">α = e</button>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>評価点 $x_0$</span><strong id="l1-x0-v">0.80</strong></div>
+                <input type="range" id="l1-x0" min="0.20" max="1.60" step="0.05" value="0.80" class="w-full" oninput="drawLab1()">
+              </div>
             </div>
-            <div class="canvas-box"><canvas id="c-lab1"></canvas></div>
-            <div id="l1-compare" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3 font-mono-ui text-xs"></div>
+            <div class="canvas-box mb-3"><canvas id="c-lab1"></canvas></div>
+            <div class="flex flex-wrap gap-4 font-mono-ui text-xs text-[#4b4f56] mb-3">
+              <span><strong class="text-[#1f3a5f]">━</strong> $\mathrm{slog}_\alpha(y)$</span>
+              <span><strong class="text-[#24523b]">━</strong> $H_{3,\alpha}(z) = {}^z\alpha$</span>
+              <span><strong class="text-[#7a2e2e]">┄</strong> $z = -2$ 特異壁</span>
+            </div>
+            <div id="l1-compare" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono-ui text-xs no-katex"></div>
           </div>
 
           <!-- LAB 2 -->
           <div class="paper-card mb-6">
-            <h3 class="sub-head mt-0">
-              <span class="lang-jp">Lab 2：ゲージ歪み因子 $J_{3,\alpha}(y)$ の超指数崩壊検証ラボ（定理 3.2）</span>
-              <span class="lang-en">Lab 2: Gauge Distortion Super-Exponential Collapse Lab (Theorem 3.2)</span>
+            <span class="kicker text-[#7a2e2e]">Lab 2 — Theorem 3.2 Verification</span>
+            <h3 class="text-lg font-bold m-0 mb-3">
+              <span class="lang-jp">ラボ 2：ゲージ歪み因子 $J_{3,\alpha}(y)$ の超指数崩壊</span>
+              <span class="lang-en">Lab 2: Super-Exponential Collapse of Gauge Distortion $J_{3,\alpha}(y)$</span>
             </h3>
-            <div class="flex flex-wrap gap-4 items-center bg-[#f3f1ea] px-4 py-3 rounded-md mb-3 font-mono-ui text-xs">
-              <label class="flex items-center gap-2">Base $\alpha$: <input type="range" id="l2-a" min="1.50" max="4.00" step="0.02" value="2.72" oninput="drawLab2()"><span id="l2-a-v">2.72</span></label>
-              <label class="flex items-center gap-2">Start $y_0$: <input type="range" id="l2-y0" min="1.20" max="2.60" step="0.05" value="1.80" oninput="drawLab2()"><span id="l2-y0-v">1.80</span></label>
-              <button type="button" class="ui-btn ui-btn-sm" onclick="setL2Alpha(Math.E)">α = e</button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#f3f1ea] border border-[#e2ded3] rounded-md p-3.5 mb-3 font-sans-ui text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span>底 $\alpha$</span><strong id="l2-a-v">2.72</strong></div>
+                <input type="range" id="l2-a" min="1.50" max="4.00" step="0.01" value="2.72" class="w-full" oninput="drawLab2()">
+                <div class="flex gap-1 mt-1">
+                  <button type="button" class="ui-btn ui-btn-sm" onclick="setL2Alpha(Math.E)">$e$</button>
+                  <button type="button" class="ui-btn ui-btn-sm" onclick="setL2Alpha(2.0)">$2$</button>
+                  <button type="button" class="ui-btn ui-btn-sm" onclick="setL2Alpha(3.0)">$3$</button>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>初期値 $y_0$</span><strong id="l2-y0-v">1.80</strong></div>
+                <input type="range" id="l2-y0" min="1.20" max="2.60" step="0.05" value="1.80" class="w-full" oninput="drawLab2()">
+              </div>
             </div>
-            <div class="canvas-box"><canvas id="c-lab2"></canvas></div>
-            <div class="table-wrap mt-3 mb-0">
+            <div class="canvas-box mb-3"><canvas id="c-lab2"></canvas></div>
+            <div class="table-wrap no-katex">
               <table>
                 <thead>
                   <tr>
-                    <th>Step $k$</th><th>Tower Value $y_k$</th><th>$\ln y_k$</th><th>$J_{3,\alpha}(y_k)$</th><th>Ratio $\dfrac{J_{3,\alpha}(y_k)}{J_{3,\alpha}(y_{k-1})/\ln y_{k-1}}$</th>
+                    <th>段数 $k$</th>
+                    <th>タワー値 $y_k = \alpha^{y_{k-1}}$</th>
+                    <th>$\ln y_k$</th>
+                    <th>$J_{3,\alpha}(y_k)$</th>
+                    <th>理論比 $J(\alpha^y) / (J(y)/\ln y)$</th>
                   </tr>
                 </thead>
                 <tbody id="l2-table" class="font-mono-ui text-xs"></tbody>
@@ -1545,76 +1795,88 @@
 
           <!-- LAB 3 -->
           <div class="paper-card">
-            <h3 class="sub-head mt-0">
-              <span class="lang-jp">Lab 3：奇偶交替・負の整数格子ロック ＆ クリストッフェル記号 $\Gamma_{n,\alpha}(u)$ ビジュアライザ</span>
-              <span class="lang-en">Lab 3: Parity Alternation, Negative Lattice Lock &amp; Christoffel Symbol $\Gamma_{n,\alpha}(u)$</span>
+            <span class="kicker text-[#24523b]">Lab 3 — Theorems 4.1, 4.2 &amp; 6.1–6.6</span>
+            <h3 class="text-lg font-bold m-0 mb-3">
+              <span class="lang-jp">ラボ 3：奇偶交替・二項保存則 ＆ 平坦接続・シュワルツ二次微分・モノドロミー検証</span>
+              <span class="lang-en">Lab 3: Parity Alternation, Binomial Conservation, Flat/Schwarzian Connections &amp; Monodromy</span>
             </h3>
-            <div class="flex flex-wrap gap-4 items-center bg-[#f3f1ea] px-4 py-3 rounded-md mb-3 font-mono-ui text-xs">
-              <label class="flex items-center gap-2">Mode:
-                <select id="l3-mode" class="px-2 py-1 border border-[#c4bfb2] rounded bg-white text-xs" onchange="drawLab3()">
-                  <option value="parity">Parity &amp; Lattice Lock H_{n,α}(z)</option>
-                  <option value="conn">Connection Γ_{n,α}(u) &amp; Recurrence</option>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#f3f1ea] border border-[#e2ded3] rounded-md p-3.5 mb-3 font-sans-ui text-xs">
+              <div>
+                <label class="block mb-1" for="l3-mode">表示モード</label>
+                <select id="l3-mode" class="w-full px-2 py-1.5 border border-[#c4bfb2] rounded bg-white text-xs no-katex" onchange="drawLab3()">
+                  <option value="parity">生成子・格子ロック・二項保存則 (Thm 4.1 &amp; 4.2)</option>
+                  <option value="connection">接続 Γₙ,ₐ・シュワルツ Sₙ・モノドロミー検証 (Thm 6.1–6.6)</option>
                 </select>
-              </label>
-              <label class="flex items-center gap-2">Tier $n$:
-                <select id="l3-n" class="px-2 py-1 border border-[#c4bfb2] rounded bg-white text-xs" onchange="drawLab3()">
-                  <option value="2">n = 2 (Even)</option>
-                  <option value="3" selected>n = 3 (Odd)</option>
-                  <option value="4">n = 4 (Even)</option>
-                  <option value="5">n = 5 (Odd)</option>
+              </div>
+              <div>
+                <label class="block mb-1" for="l3-n">階層 $n$</label>
+                <select id="l3-n" class="w-full px-2 py-1.5 border border-[#c4bfb2] rounded bg-white text-xs" onchange="drawLab3()">
+                  <option value="2">n = 2（乗法・偶）</option>
+                  <option value="3" selected>n = 3（テトレーション・奇）</option>
+                  <option value="4">n = 4（ペンテーション・偶）</option>
+                  <option value="5">n = 5（ヘキセーション・奇）</option>
                 </select>
-              </label>
-              <label class="flex items-center gap-2">Base $\alpha \ge e$: <input type="range" id="l3-a" min="2.72" max="4.00" step="0.02" value="2.72" oninput="drawLab3()"><span id="l3-a-v">2.72</span></label>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>底 $\alpha \ge e$</span><strong id="l3-a-v">2.72</strong></div>
+                <input type="range" id="l3-a" min="2.72" max="4.00" step="0.01" value="2.72" class="w-full" oninput="drawLab3()">
+              </div>
             </div>
-            <div class="canvas-box"><canvas id="c-lab3"></canvas></div>
-            <div id="l3-out" class="flex flex-wrap gap-4 mt-2.5 font-mono-ui text-xs text-[#4b4f56]"></div>
+            <div class="canvas-box mb-3"><canvas id="c-lab3"></canvas></div>
+            <div id="l3-out" class="flex flex-wrap gap-x-5 gap-y-1.5 bg-[#f3f1ea] border border-[#e2ded3] rounded px-3.5 py-2.5 font-mono-ui text-xs text-[#1f3a5f] no-katex"></div>
           </div>
         </section>
 
         <!-- ================================================================= -->
-        <!-- TAB 5: 課題 / TASKS & ROADMAP                                     -->
+        <!-- TAB 5: 課題 / TASKS & PROGRESS TRACKER                            -->
         <!-- ================================================================= -->
         <section id="tab-problems" class="tab-panel">
-          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
-            <h2 class="sec-head m-0 border-none p-0">
-              <span class="lang-jp">課題・進捗トラッカー（7つの基本問題 ＋ v1.2 論点4件）</span>
-              <span class="lang-en">Tasks &amp; Progress Tracker (7 Fundamental Questions + 4 v1.2 Issues)</span>
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4 border-b border-[#e2ded3] pb-3">
+            <h2 class="text-xl font-bold m-0">
+              <span class="lang-jp">研究課題・未解決論点トラッカー</span>
+              <span class="lang-en">Research Tasks &amp; Open Problems Tracker</span>
             </h2>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" class="ui-btn ui-btn-sm" onclick="exportTasksJson()">JSON書き出し</button>
-              <button type="button" class="ui-btn ui-btn-sm" id="btn-reset-tasks" onclick="requestResetTasks()">リセット</button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="ui-btn ui-btn-navy" onclick="exportTasksJson()">
+                <span class="lang-jp">JSON書き出し</span><span class="lang-en">Export JSON</span>
+              </button>
+              <button type="button" id="btn-reset-tasks" class="ui-btn" onclick="requestResetTasks()">
+                <span class="lang-jp">リセット</span><span class="lang-en">Reset</span>
+              </button>
             </div>
           </div>
-          <p class="text-sm text-[#4b4f56] mb-4">
-            <span class="lang-jp">7つの基本問題（Q1〜Q5 解決済／Q6〜Q7 検証中）と第8章の v1.2 未解決論点4件のステータスおよび研究メモをブラウザ内（<code>localStorage</code>）に保存・管理できます。</span>
-            <span class="lang-en">Track the 7 Fundamental Questions (Q1–Q5 Solved, Q6–Q7 In Progress) and the 4 Chapter-8 v1.2 open issues with local notes saved in <code>localStorage</code>.</span>
-          </p>
 
-          <h3 class="sub-head"><span class="lang-jp">A. 7つの基本問題 (Q1–Q5 解決済 / Q6–Q7 検証中)</span><span class="lang-en">A. Seven Fundamental Questions (Q1–Q5 Solved / Q6–Q7 In Progress)</span></h3>
-          <div id="tasks-q-list" class="space-y-3 mb-7"></div>
+          <h3 class="sub-head">
+            <span class="lang-jp">7つの根本的問い（Q1–Q5 解決済 ／ Q6–Q7 継続検証中）</span>
+            <span class="lang-en">Seven Fundamental Questions (Q1–Q5 Solved / Q6–Q7 In Progress)</span>
+          </h3>
+          <div id="tasks-q-list" class="space-y-3.5 mb-7"></div>
 
-          <h3 class="sub-head"><span class="lang-jp">B. 次期フェーズ (v1.2) 未解決研究論点（第8章）</span><span class="lang-en">B. Chapter 8 v1.2 Open Research Issues</span></h3>
-          <div id="tasks-v12-list" class="space-y-3"></div>
+          <h3 class="sub-head">
+            <span class="lang-jp">第8章：次期改訂 (v1.4) に向けた4つの主要論点</span>
+            <span class="lang-en">Chapter 8: Four Core Open Issues Toward v1.4</span>
+          </h3>
+          <div id="tasks-v12-list" class="space-y-3.5"></div>
         </section>
 
         <!-- ================================================================= -->
-        <!-- TAB 6: 出典 / REFERENCES (PURE ACADEMIC REFERENCES ONLY)          -->
+        <!-- TAB 6: 出典 / ACADEMIC REFERENCES                                 -->
         <!-- ================================================================= -->
         <section id="tab-refs" class="tab-panel">
-          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
-            <h2 class="sec-head m-0 border-none p-0">
-              <span class="lang-jp">出典・学術参考文献</span>
-              <span class="lang-en">References &amp; Academic Bibliography</span>
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4 border-b border-[#e2ded3] pb-3">
+            <h2 class="text-xl font-bold m-0">
+              <span class="lang-jp">出典・学術参考文献 (References)</span>
+              <span class="lang-en">Academic References</span>
             </h2>
-            <button type="button" class="ui-btn ui-btn-navy ui-btn-sm" onclick="copyAllBibtex()">
-              <span class="lang-jp">全 BibTeX をコピー</span><span class="lang-en">Copy All BibTeX</span>
+            <button type="button" class="ui-btn ui-btn-navy" onclick="copyAllBibtex()">
+              <span class="lang-jp">全件 BibTeX コピー</span><span class="lang-en">Copy All BibTeX</span>
             </button>
           </div>
           <div id="refs-list" class="space-y-3"></div>
         </section>
 
         <!-- ================================================================= -->
-        <!-- TAB 7: 更新履歴 / REVISION HISTORY (FROZEN AT v1.4.1)             -->
+        <!-- TAB 7: 更新履歴 / REVISION HISTORY                                -->
         <!-- ================================================================= -->
         <section id="tab-changelog" class="tab-panel">
           <h2 class="sec-head">
@@ -1622,6 +1884,16 @@
             <span class="lang-en">Revision History</span>
           </h2>
           <div class="space-y-3">
+            <div class="paper-card border-l-4 border-l-[#7a2e2e]">
+              <span class="kicker text-[#7a2e2e]">v1.6.0 — 2026-12-02</span>
+              <h4 class="font-bold text-base m-0 mb-1">Working Paper v1.3 極限深化版：二項保存則・乗法微分帰着・シュワルツ二次微分・複素モノドロミー連鎖・Kneser実軸対称性アノマリー</h4>
+              <p class="text-sm text-[#4b4f56] m-0">本文に第4.4節（定理 4.2：格子傾きの交代二項保存則と凍結速度下界 $O(2^{-n})$）、命題 5.1（偶数階層微分の古典乗法微分 $D_2$ への2段階極限帰着）、および第6.5節（定理 6.4：シュワルツ二次微分階層と $O(\lambda^{2k})$ 射影スペクトル分解、定理 6.5：奇数階層の普遍対数特異壁と複素モノドロミー連鎖 $\frac{2\pi i}{\ln H'_{2m-1,\alpha}(y_{2m-1}^*)}$、定理 6.6：上半平面上の $\omega_3$ の3項複素分解と Kneser 実軸対称性アノマリー $\eta_{\mathrm{Kneser}}$）を新設・完全証明。あわせて第8章・用語辞典（30記号・36用語）・Lab 3 リアルタイム検証を同期更新。</p>
+            </div>
+            <div class="paper-card border-l-4 border-l-[#1f3a5f]">
+              <span class="kicker text-[#1f3a5f]">v1.5.0 — 2026-12-02</span>
+              <h4 class="font-bold text-base m-0 mb-1">Working Paper v1.2 統合：接続優越条件・双曲性定量評価・漸近曲率の連鎖定理（第6.4節）</h4>
+              <p class="text-sm text-[#4b4f56] m-0">本文に第6.4節（定理 6.3）を新設し、接続優越条件 $\Gamma_{2m+1,\alpha} \gt \Gamma_{2m,\alpha}$ による実不動点 $y_{2m+1}^*$ の一意性・強い双曲性 $H'_{2m+1,\alpha}(y_{2m+1}^*) \gt 2$（$\lambda_{2m+1}\lt 1/2$）および漸近曲率の連鎖則 $\lim_{y\to-\infty}\Gamma_{2m+1,\alpha}(y)=\ln H'_{2m-1,\alpha}(y_{2m-1}^*)$ を追加。あわせて第8章・用語辞典（32語）・Lab 3 数値検証表示を更新。</p>
+            </div>
             <div class="paper-card">
               <span class="kicker">v1.4.1</span>
               <h4 class="font-bold text-base m-0 mb-1">数式記号一覧表の追加と「用語・記号」タブの拡充</h4>
@@ -1649,63 +1921,108 @@
             </div>
             <div class="paper-card">
               <span class="kicker">v1.0.0</span>
-              <h4 class="font-bold text-base m-0 mb-1">初版公開</h4>
-              <p class="text-sm text-[#4b4f56] m-0">ハイパー演算における一般化微積分学の研究ポータル初版を公開。</p>
+              <h4 class="font-bold text-base m-0 mb-1">研究ポータル初版公開</h4>
+              <p class="text-sm text-[#4b4f56] m-0">ハイパー演算における一般化微積分学の構築（Working Paper）および日英切替対応ポータルを公開。</p>
             </div>
           </div>
         </section>
 
-      </div><!-- /#public-content -->
+      </div> <!-- END #public-content -->
 
       <!-- =================================================================== -->
-      <!-- TAB 8 (HIDDEN PRIVATE): Mathlog [秘匿] (OUTSIDE #public-content)    -->
+      <!-- TAB 8 (HIDDEN): PRIVATE MATHLOG WORKSPACE (EXCLUDED FROM KATEX)     -->
       <!-- =================================================================== -->
-      <section id="tab-mathlog" class="tab-panel no-katex locked-hidden">
-        <h2 class="sec-head">
-          <span class="lang-jp">Mathlog 投稿ワークスペース（秘匿・ローカル専用）</span>
-          <span class="lang-en">Mathlog Workspace (Private / Local-Only)</span>
-        </h2>
+      <section id="tab-mathlog" class="tab-panel locked-hidden no-katex" style="display:none;">
+        <h2 class="sec-head text-[#7a2e2e]">Mathlog 投稿ワークスペース [秘匿]</h2>
+        <p class="text-sm text-[#4b4f56] mb-5">
+          認証済みリポジトリオーナー専用の下書き・投稿管理パネルです。KaTeX 自動変換の対象外に隔離されており、生 UTF-8 の Markdown 原稿（Mathlog 独自記法 <code>&amp;&amp;&amp;</code> 含む）を文字化けなくコピー・編集できます。
+        </p>
 
-        <div class="paper-card mb-5">
-          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-            <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #1 タイトル</strong>
-            <button type="button" class="ui-btn ui-btn-navy ui-btn-sm" onclick="copyFromEl('ml-ep1-title')">タイトルをコピー</button>
-          </div>
-          <textarea id="ml-ep1-title" class="raw-editor no-katex mb-4" rows="1" readonly></textarea>
-
-          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-            <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #1 推奨タグ（7個）</strong>
-            <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep1-tags')">タグをコピー</button>
-          </div>
-          <textarea id="ml-ep1-tags" class="raw-editor no-katex mb-4" rows="2" readonly></textarea>
-
-          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-            <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #1 推奨参考文献（末尾追加用）</strong>
-            <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep1-refs')">参考文献をコピー</button>
-          </div>
-          <textarea id="ml-ep1-refs" class="raw-editor no-katex mb-4" rows="5" readonly></textarea>
-
-          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-            <strong class="font-sans-ui text-sm text-[#7a2e2e]">記事 #1 本文 Markdown（Mathlog 独自記法 &&& 対応・そのまま貼付可）</strong>
-            <button type="button" class="ui-btn ui-btn-burgundy ui-btn-sm" onclick="copyFromEl('ml-ep1-body')">Markdownをコピー</button>
-          </div>
-          <textarea id="ml-ep1-body" class="raw-editor no-katex" rows="18" readonly></textarea>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-5">
+          <!-- Episode #1 -->
           <div class="paper-card">
-            <div class="flex justify-between items-center gap-2 mb-2">
-              <strong class="font-sans-ui text-sm">記事 #2 下書き（無限奇偶交替則と負の整数格子ロック）</strong>
-              <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep2-draft')">コピー</button>
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #1 タイトル</strong>
+              <button type="button" class="ui-btn ui-btn-navy ui-btn-sm" onclick="copyFromEl('ml-ep1-title')">タイトルをコピー</button>
             </div>
-            <textarea id="ml-ep2-draft" class="raw-editor no-katex" rows="9" placeholder="Episode #2 ローカル下書き（localStorage自動保存）..." oninput="saveMlDrafts()"></textarea>
+            <textarea id="ml-ep1-title" class="raw-editor no-katex mb-3" rows="1" readonly></textarea>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #1 推奨タグ</strong>
+              <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep1-tags')">タグをコピー</button>
+            </div>
+            <textarea id="ml-ep1-tags" class="raw-editor no-katex mb-3" rows="1" readonly></textarea>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #1 推奨参考文献</strong>
+              <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep1-refs')">参考文献をコピー</button>
+            </div>
+            <textarea id="ml-ep1-refs" class="raw-editor no-katex mb-3" rows="5" readonly></textarea>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#7a2e2e]">記事 #1 本文 Markdown（投稿用・生 UTF-8）</strong>
+              <button type="button" class="ui-btn ui-btn-burgundy ui-btn-sm" onclick="copyFromEl('ml-ep1-body')">Markdownをコピー</button>
+            </div>
+            <textarea id="ml-ep1-body" class="raw-editor no-katex" rows="16" readonly></textarea>
           </div>
+
+          <!-- Episode #2 -->
           <div class="paper-card">
-            <div class="flex justify-between items-center gap-2 mb-2">
-              <strong class="font-sans-ui text-sm">記事 #3 下書き（微分幾何化と平坦接続1形式の階層理論）</strong>
-              <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep3-draft')">コピー</button>
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #2 タイトル</strong>
+              <button type="button" class="ui-btn ui-btn-navy ui-btn-sm" onclick="copyFromEl('ml-ep2-title')">タイトルをコピー</button>
             </div>
-            <textarea id="ml-ep3-draft" class="raw-editor no-katex" rows="9" placeholder="Episode #3 ローカル下書き（localStorage自動保存）..." oninput="saveMlDrafts()"></textarea>
+            <textarea id="ml-ep2-title" class="raw-editor no-katex mb-3" rows="1" readonly></textarea>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #2 推奨タグ（Mathlog 3枠最適化）</strong>
+              <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep2-tags')">タグをコピー</button>
+            </div>
+            <textarea id="ml-ep2-tags" class="raw-editor no-katex mb-3" rows="1" readonly></textarea>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #2 推奨参考文献</strong>
+              <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep2-refs')">参考文献をコピー</button>
+            </div>
+            <textarea id="ml-ep2-refs" class="raw-editor no-katex mb-3" rows="5" readonly></textarea>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#7a2e2e]">記事 #2 本文 Markdown（編集自動保存・Mathlog 独自記法 &&& 対応）</strong>
+              <div class="flex gap-2">
+                <button type="button" class="ui-btn ui-btn-sm" onclick="resetMlDraft(2)">初期原稿へ復元</button>
+                <button type="button" class="ui-btn ui-btn-burgundy ui-btn-sm" onclick="copyFromEl('ml-ep2-draft')">Markdownをコピー</button>
+              </div>
+            </div>
+            <textarea id="ml-ep2-draft" class="raw-editor no-katex" rows="18" oninput="saveMlDrafts()"></textarea>
+          </div>
+
+          <div class="paper-card">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #3 タイトル</strong>
+              <button type="button" class="ui-btn ui-btn-navy ui-btn-sm" onclick="copyFromEl('ml-ep3-title')">タイトルをコピー</button>
+            </div>
+            <textarea id="ml-ep3-title" class="raw-editor no-katex mb-3" rows="1" readonly></textarea>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #3 推奨タグ（Mathlog 3枠最適化）</strong>
+              <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep3-tags')">タグをコピー</button>
+            </div>
+            <textarea id="ml-ep3-tags" class="raw-editor no-katex mb-3" rows="1" readonly></textarea>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#1f3a5f]">記事 #3 推奨参考文献</strong>
+              <button type="button" class="ui-btn ui-btn-sm" onclick="copyFromEl('ml-ep3-refs')">参考文献をコピー</button>
+            </div>
+            <textarea id="ml-ep3-refs" class="raw-editor no-katex mb-3" rows="6" readonly></textarea>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <strong class="font-sans-ui text-sm text-[#7a2e2e]">記事 #3 本文 Markdown（編集自動保存・v1.2 定理6.3統合・Mathlog 独自記法 &&& 対応）</strong>
+              <div class="flex gap-2">
+                <button type="button" class="ui-btn ui-btn-sm" onclick="resetMlDraft(3)">初期原稿へ復元</button>
+                <button type="button" class="ui-btn ui-btn-burgundy ui-btn-sm" onclick="copyFromEl('ml-ep3-draft')">Markdownをコピー</button>
+              </div>
+            </div>
+            <textarea id="ml-ep3-draft" class="raw-editor no-katex" rows="18" oninput="saveMlDrafts()"></textarea>
           </div>
         </div>
       </section>
@@ -1834,7 +2151,9 @@ $$
 u \oplus_{n,\alpha} v := H_{n,\alpha}\left(L_{n,\alpha}(u) + L_{n,\alpha}(v)\right),\qquad c \odot_{n,\alpha} u := H_{n,\alpha}\left(c \cdot L_{n,\alpha}(u)\right)
 $$
 
-さらに、第$n$階層一般化微分を次の極限で定める。関数$f$に対し、第$n$階層一般化微分$D_{n,\alpha} f(x)$を次で定義する。
+さらに、第$n$階層一般化微分を次の極限で定める。
+
+関数$f$に対し、第$n$階層一般化微分$D_{n,\alpha} f(x)$を次で定義する。
 
 &&&def 第n階層一般化微分
 $$
@@ -1842,7 +2161,9 @@ D_{n,\alpha} f(x) := \lim_{h \to 0} H_{n,\alpha}\left(\frac{L_{n,\alpha}(f(x+h))
 $$
 &&&
 
-この定義は既存理論を自然に包含しつつ、第3階層以上でも基本法則を保つ。定義域が保たれる範囲で、以下が成立する。
+この定義は既存理論を自然に包含しつつ、第3階層以上でも基本法則を保つ。
+
+定義域が保たれる範囲で、以下が成立する。
 
 &&&prop 基本性質
 1. **既存微分の包含**：$n=1$で通常微分$f'(x)$、$n=2$で乗法微分$\exp(f'(x)/f(x))$に一致する（$n=2$では底$\alpha$が約分されて消える）。
@@ -1972,6 +2293,346 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
 - [フロンティアへの挑戦：研究ポータル ＆ シミュレータ](https://vrnz496.github.io/-/)
 </script>
 
+  <!-- ======================================================================= -->
+  <!-- RAW UTF-8 MATHLOG EPISODE #2 TEMPLATE (NO BASE64 / IMMUNE TO KATEX)     -->
+  <!-- ======================================================================= -->
+  <script type="text/plain" id="mathlog-ep2-title-raw">フロンティアへの挑戦#2：負の整数格子ロックと奇偶交替現象 —— なぜ第4階層ペンテーションで世界が回復するのか</script>
+  <script type="text/plain" id="mathlog-ep2-tags-raw">微分積分学, ハイパー演算, 関数方程式</script>
+  <script type="text/plain" id="mathlog-ep2-refs-raw">## 参考文献
+- H. Kneser, "Reelle analytische Lösungen der Gleichung $\varphi(\varphi(x)) = e^x$ und verwandter Funktionalgleichungen," *J. Reine Angew. Math.*, 187, 56–67, 1950.
+- M. Kuczma, B. Choczewski, and R. Ger, *Iterative Functional Equations*, Cambridge University Press, 1990.
+- P. L. Walker, "Infinitely Differentiable Generalized Logarithmic and Exponential Functions," *Mathematics of Computation*, 57(196), 723–733, 1991.
+- J. Milnor, *Dynamics in One Complex Variable* (3rd ed.), Princeton University Press, 2006.</script>
+  <script type="text/plain" id="mathlog-ep2-raw">## 1. はじめに：第3階層に潜んでいた巨大な落とし穴
+
+前回の第1回では、通常微分（第1階層）と乗法微分（第2階層）を任意のハイパー演算階層$n$へ統一する共役微分
+$$
+D_{n,\alpha} f(x) := H_{n,\alpha}\!\left(\frac{d}{dx} L_{n,\alpha}(f(x))\right)
+$$
+を定式化し、第3階層（テトレーション）で素朴な差分商が共役微分から分裂してしまう理由（ゲージ歪みの超指数崩壊）を突き止めた。
+
+しかし実は、この共役微分$D_{3,\alpha}$には**もう1つの深刻な問題**が潜んでいる。第1階層・第2階層ではどんな滑らかな関数でも自由に微分できたのに対し、第3階層では**急激に減少する関数を微分しようとすると、実数の世界から突き抜けて破綻してしまう**のだ。
+
+「階層が上がるほど、微分できる関数の世界はどんどん狭く壊れていくのか？」
+
+直感的にはそう思える。ところが実際に第4階層（ペンテーション）、第5階層（ヘキセーション）、さらに無限の階層$n \to \infty$まで追跡してみると、予想を根底から覆す**「負の整数格子ロック」**と**「無限奇偶交替現象」**が姿を現した。今回は複素解析も凸性も一切使わず、**連続性と狭義単調増加性のみ**からこの普遍法則を完全証明する。
+
+---
+
+## 2. 第3階層の定義域切断と「減少速度の臨界障壁」
+
+以下、代表底として$\alpha \ge e$を仮定する。第3階層生成子$H_{3,\alpha}(z) = {}^z\alpha$は、初期条件$H_{3,\alpha}(0)=1$と反復方程式$H_{3,\alpha}(z+1) = \alpha^{H_{3,\alpha}(z)}$を満足する。これを逆向きに書き換えると
+$$
+H_{3,\alpha}(z-1) = \log_\alpha H_{3,\alpha}(z)
+$$
+となる。$z=0$から左へ1歩ずつ戻ってみよう。
+
+- $z = 0$：$H_{3,\alpha}(0) = 1$
+- $z = -1$：$H_{3,\alpha}(-1) = \log_\alpha 1 = 0$
+- $z \to -2^+$：$H_{3,\alpha}(z) = \log_\alpha H_{3,\alpha}(z+1) \to \log_\alpha(0^+) = -\infty$
+
+なんと、$z=-2$に到達した瞬間に$-\infty$へ墜落してしまう。すなわち連続テトレーションは実軸全体ではなく、左端が$-2$で切断された半直線からの全単射
+$$
+H_{3,\alpha} : (-2, +\infty) \xrightarrow{\sim} \mathbb{R}
+$$
+になっている。この切断が、第3階層の微積分に2つの制約をもたらす。
+
+1. **加法群の局所化**：自然な加法$u \oplus_{3,\alpha} v = H_{3,\alpha}(\mathrm{slog}_\alpha u + \mathrm{slog}_\alpha v)$は、$\mathrm{slog}_\alpha u + \mathrm{slog}_\alpha v \le -2$の領域（たとえば$u=v=0$のとき$-1+(-1)=-2$）で実数値として定義できなくなる。
+2. **減少速度の臨界障壁（Decay-Rate Barrier）**：$D_{3,\alpha} f(x) = H_{3,\alpha}(\mathrm{slog}'_\alpha(f(x))f'(x))$が実数値として存在するための必要十分条件は、
+$$
+\mathrm{slog}'_\alpha(f(x))\cdot f'(x) > -2
+$$
+となる。つまり第3階層では、関数が急激に減少しすぎると導関数が$-2$の壁に衝突して消滅してしまう。
+
+---
+
+## 3. 驚異の展開：なぜ第4階層ペンテーションで世界が回復するのか
+
+ここで発想を切り替え、第3階層のグラフ$y = H_{3,\alpha}(z)$と直線$y = z$の交点（**実不動点**）を探してみよう。
+
+- $z = -1$のとき：$H_{3,\alpha}(-1) - (-1) = 0 - (-1) = +1 > 0$
+- $z \to -2^+$のとき：$H_{3,\alpha}(z) - z \to -\infty$
+
+連続関数が$-2^+$で$-\infty$、$-1$で$+1$をとるのだから、中間値の定理により開区間$(-2, -1)$の内部に**必ず実不動点$y_3^*$（$H_{3,\alpha}(y_3^*) = y_3^*$）が存在する**（$\alpha=e$では$y_3^* \approx -1.850$付近）。
+
+この$y_3^*$こそが、第4階層ペンテーション$H_{4,\alpha}$の運命を一変させる。
+
+第4階層は$H_{4,\alpha}(0)=1$から左へ進むたびに逆写像$\mathrm{slog}_\alpha$を反復適用する（$H_{4,\alpha}(-k) = \mathrm{slog}_\alpha^{\circ k}(1)$）。ところが、$y_3^*$の右側$(y_3^*, +\infty)$では常に$H_{3,\alpha}(y) > y$であるため、逆写像をとれば
+$$
+y_3^* < \mathrm{slog}_\alpha(y) < y \qquad (y > y_3^*)
+$$
+が成り立つ。したがって$1 > y_3^*$から$\mathrm{slog}_\alpha$を何度繰り返しても、値は下に有界な単調減少列として**事象の地平線$y_3^*$に漸近収束し、有限の点で$-\infty$へ落ちることは二度と起きない！**
+
+結果として第4階層生成子は実軸全体からの全単射
+$$
+H_{4,\alpha} : \mathbb{R} \xrightarrow{\sim} (y_3^*, +\infty)
+$$
+となり、$\left((y_3^*, +\infty), \oplus_{4,\alpha}, \odot_{4,\alpha}\right)$は再び**大域的な1次元ベクトル空間**へと劇的に回復する。減少速度の臨界障壁も完全に消滅するのだ。
+
+---
+
+## 4. 主定理：負の整数格子ロックと無限奇偶交替則（完全証明）
+
+では第5階層（ヘキセーション）、第6階層……とさらに上へ登ったらどうなるのか？調べてみると、ある驚くべき規則性がすべての自然数階層$n \ge 2$を支配していることが判明した。
+
+&&&thm 負の整数格子ロックと奇偶交替の普遍則
+底$\alpha \ge e$に対し、各階層$n \ge 2$の生成子$H_{n,\alpha} : J_{n,\alpha} \xrightarrow{\sim} I_{n,\alpha}$が最大定義区間$J_{n,\alpha} = (a_n, +\infty)$（$a_n \in [-\infty, 0)$）上で連続かつ狭義単調増加であり、反復方程式$H_{n,\alpha}(z+1) = H_{n-1,\alpha}(H_{n,\alpha}(z))$（$n \ge 3$）および$H_{n,\alpha}(0)=1, H_{n,\alpha}(1)=\alpha$を満足するとする。このとき、すべての整数$m \ge 1$に対して次が成立する。
+
+1. **負の整数格子ロック（負側での線形化）**：任意の$n \ge 2$と$0 \le k \le n-2$に対し、
+$$
+H_{n,\alpha}(-k) = 1 - k
+$$
+また、すべての非負整数$k \ge 0$に対し$H_{n,\alpha}(k) \ge k + 1$が成り立つ。
+2. **奇数階層$n=2m+1$の特異壁と最大実不動点**：$H_{2m+1,\alpha}$は$(a_{2m+1}, +\infty) \xrightarrow{\sim} \mathbb{R}$をなす全単射であり、特異壁$a_{2m+1}$は
+$$
+-2m \le a_{2m+1} < -2m + 1
+$$
+を満たす（$m=1$で$a_3=-2$、$m\ge 2$で厳密に$-2m < a_{2m+1} < -2m+1$）。また$[-(2m-1), +\infty)$上で$H_{2m+1,\alpha}(y) > y$が成立し、開区間$(a_{2m+1}, -2m+1)$内に最大の実不動点$y_{2m+1}^*$が必ず存在する。
+3. **偶数階層$n=2m+2$の大域性回復**：$H_{2m+2,\alpha}$は実軸全体からの全単射
+$$
+H_{2m+2,\alpha} : \mathbb{R} \xrightarrow{\sim} (y_{2m+1}^*, +\infty)
+$$
+をなし、すべての実数$y \in \mathbb{R}$で$H_{2m+2,\alpha}(y) > y$が成立する。ゆえに値域は再び大域的な1次元ベクトル空間となる。
+&&&
+
+この定理の美しさは、**複素解析も微分可能性すら一切使わず、連続性と狭義単調増加性のみから帰納法で完結する**点にある。
+
+&&&prf
+$m$に関する数学的帰納法で示す（底の添字$\alpha$は省略して$H_n, L_n$と記す）。
+
+**【基底段階 $m=1$（$n=3$）】**
+$H_2(z)=\alpha^z$は$H_2(0)=1$、$H_2(k)=\alpha^k \ge e^k \ge k+1$（$k \ge 0$）を満たす。$H_3(0)=1, H_3(1)=\alpha \ge e > 2$から帰納的に$H_3(k+1)=\alpha^{H_3(k)} \ge e^{k+1} > k+2$より全非負整数で$H_3(k) \ge k+1$。負側は$H_3(-1)=\log_\alpha 1 = 0$（$k=0,1$で$H_3(-k)=1-k$）および$z\to -2^+$で$H_3(z)\to -\infty$より$a_3=-2$かつ$H_3:(-2,\infty)\xrightarrow{\sim}\mathbb{R}$。
+$[-1,\infty)$では単調性より$y\in(-1,0]$で$H_3(y)>H_3(-1)=0\ge y$、$y\in(k,k+1]$で$H_3(y)>H_3(k)\ge k+1\ge y$ゆえ常に$H_3(y)>y$。一方$\lim_{y\to -2^+}(H_3(y)-y)=-\infty$かつ$H_3(-1)-(-1)=1>0$より、中間値の定理から不動点集合$\{y\in(-2,-1):H_3(y)=y\}$は非空な閉集合となり最大元$y_3^*\in(-2,-1)$を持つ。
+
+**【偶数階層 $n=2m+2$ への移行】**
+$n=2m+1$の成立を仮定する。最大不動点$y_{2m+1}^*\in(a_{2m+1},-2m+1)$の右側$(y_{2m+1}^*,\infty)$では$H_{2m+1}(y)>y$より$y_{2m+1}^* < L_{2m+1}(y) < y$。ゆえに$H_{2m+2}(-k) = L_{2m+1}^{\circ k}(1)$は下に有界な狭義単調減少列として$y_{2m+1}^*$へ収束し、$H_{2m+2}:\mathbb{R}\xrightarrow{\sim}(y_{2m+1}^*,\infty)$を得る。
+格子ロックは$0\le j\le 2m-1$で$L_{2m+1}(1-j)=-j$ゆえ帰納的に$H_{2m+2}(-k)=1-k$（$0\le k\le 2m$）が従う。正側も$H_{2m+2}(k)\ge k+1$。さらに全実軸での$H_{2m+2}(y)>y$は4区間の単調性評価で即座に示される：
+- $y\le y_{2m+1}^*$：$H_{2m+2}(y)>y_{2m+1}^*\ge y$
+- $y\in(y_{2m+1}^*,-2m+1]$：$-2m\le a_{2m+1}<y_{2m+1}^*<y$より$H_{2m+2}(y)>H_{2m+2}(-2m)=-2m+1\ge y$
+- $y\in(-k,-k+1]$（$1\le k\le 2m-1$）：$H_{2m+2}(y)>H_{2m+2}(-k)=-k+1\ge y$
+- $y\in(k,k+1]$（$k\ge 0$）：$H_{2m+2}(y)>H_{2m+2}(k)\ge k+1\ge y$
+
+**【次の奇数階層 $n=2m+3$ への移行】**
+$L_{2m+2}(1-k)=-k$（$0\le k\le 2m$）より$0\le j\le 2m+1$で$H_{2m+3}(-j)=1-j$。特に$H_{2m+3}(-2m)=1-2m$、$H_{2m+3}(-(2m+1))=-2m$である。
+ここで$-2m < y_{2m+1}^* < 1-2m$が成り立つため、連続性と狭義単調増加性より開区間$(-(2m+1),-2m)$内に$H_{2m+3}(u)=y_{2m+1}^*$となる唯一の点$u$が存在する。$H_{2m+3}(z-1)=L_{2m+2}(H_{2m+3}(z))$より$z\to u^+$で$H_{2m+3}(z-1)\to -\infty$となるため、新たな特異壁は
+$$
+a_{2m+3} := u - 1 \in \left(-(2m+2), -(2m+1)\right)
+$$
+に厳密に閉じ込められ$H_{2m+3}:(a_{2m+3},\infty)\xrightarrow{\sim}\mathbb{R}$となる。上述と同じ区間評価で$[-(2m+1),\infty)$全域で$H_{2m+3}(y)>y$が従うため、中間値の定理より開区間$(a_{2m+3},-(2m+1))$に最大実不動点$y_{2m+3}^*$が存在し、帰納ステップが完成する■
+&&&
+
+各階層のトポロジーと拡張手法を一覧にすると、美しい2周期の交替構造が浮かび上がる。
+
+| 階層$n$ | 定義域$J_{n,\alpha}$ | 値域$I_{n,\alpha}$ | 実軸上の代数構造 | 主な連続拡張手法 |
+| --- | --- | --- | --- | --- |
+| $1$ | $\mathbb{R}$ | $\mathbb{R}$ | 大域ベクトル空間 | 自明 |
+| $2$（偶） | $\mathbb{R}$ | $(0,\infty)$ | 大域ベクトル空間 | 初等関数 |
+| $3$（奇） | $(-2,\infty)$ | $\mathbb{R}$ | 局所空間（特異壁$-2$） | 複素Kneser解析接続 |
+| $4$（偶） | $\mathbb{R}$ | $(y_3^*,\infty)$ | 大域ベクトル空間 | 実軸Koenigs線形化 |
+| $5$（奇） | $(a_5,\infty)$ | $\mathbb{R}$ | 局所空間（$a_5\in(-4,-3)$） | 複素Kneser型解析接続 |
+| $2m+2$（偶） | $\mathbb{R}$ | $(y_{2m+1}^*,\infty)$ | 大域ベクトル空間 | 実軸Koenigs線形化 |
+
+---
+
+## 5. $n \to \infty$の極限像：臨界障壁の消滅・二相構造・格子傾きの二項保存則
+
+上の定理は、階層$n$を無限大へ押し上げたときの極限世界について、3つの劇的な帰結を示唆している。
+
+1. **臨界障壁の消滅**：奇数階層の特異壁$a_{2m+1}$は$a_{2m+1} < -2m+1 \to -\infty$の速度で左方へ後退し続ける。つまり高階層になるほど減少速度の壁は遠ざかり、極限では全実軸の減少速度を許容する方向へ近づく。
+2. **負側での凍結回帰と二相構造**：すべての非正整数点$z = 0, -1, -2, \dots$で$H_{n,\alpha}(z) = z + 1$にロックされる一方、$z > 1$では超急激に爆発する。もし極限関数$H_{\infty,\alpha}(z)$が収束するならば、値域$f(x) < 1$では並進シフト$+1$つきの**通常の微積分へ凍結回帰**し、$f(x) = 1$を境に正側で巨大な特異壁がそびえ立つ「二相構造」が出現する可能性が高い。
+3. **【v1.3 新発見】格子傾きの二項保存則**：実は負の整数格子ロックは関数値だけでなく1階導関数にも厳密な拘束を課す。反復方程式$H_{n,\alpha}(z+1)=H_{n-1,\alpha}(H_{n,\alpha}(z))$を$z=-(k+1)$で微分すれば$H'_{n,\alpha}(-k)=H'_{n,\alpha}(-(k+1))H'_{n-1,\alpha}(-k)$が得られ、帰納的に交代二項保存則
+$$
+\prod_{j=0}^{n-2}\Bigl(H'_{n,\alpha}(-j)\Bigr)^{(-1)^j\binom{n-2}{j}} = \ln\alpha,\qquad \prod_{j=0}^{n-3}\Bigl(H'_{n,\alpha}(-j)\Bigr)^{(-1)^j\binom{n-3}{j}} = \psi_3(\alpha)
+$$
+がすべての階層で成立する。ゆえに$n\to\infty$で凍結回帰が起きるとしても、格子上での$C^1$収束速度は必ず$\max_j|\ln H'_{n,\alpha}(-j)|\ge |\ln\psi_3(\alpha)|/2^{n-3}$という厳密な下界に縛られる。
+
+---
+
+## 6. 次回予告
+
+今回は、ハイパー微積分の定義域トポロジーが「局所切断（奇）$\leftrightarrow$大域回復（偶）」を無限に繰り返すこと、そして偶数階層の回復の鍵が実不動点$y_{2m+1}^*$にあることを証明した。
+
+最終回となる次回（#3）では、この体系に**一般化積分・微積分学の基本定理・$(n,\alpha)$-テイラー展開**を完備させた上で、ハイパー微積分を**1次元多様体上の微分幾何学（平坦接続1形式の理論）**へと昇華させる。
+
+そして実は、今回残った「実不動点$y_{2m+1}^*$は本当に一意で、ケーニヒス線形化が収束する双曲性$H'_{2m+1,\alpha}(y_{2m+1}^*) > 1$を持つのか？」という最大の難問が、**接続1形式のスペクトル分解を通じて一気に解ける（しかも傾きが必ず$2$を超える！）**という驚きの連鎖定理へと繋がっていく。
+
+本シリーズの全論文ドラフトや、負の整数格子ロック・奇偶交替を動かして観察できるシミュレータは以下の研究ポータルで公開している。
+
+- [フロンティアへの挑戦：研究ポータル ＆ シミュレータ](https://vrnz496.github.io/-/)
+</script>
+
+  <!-- ======================================================================= -->
+  <!-- RAW UTF-8 MATHLOG EPISODE #3 TEMPLATE (NO BASE64 / IMMUNE TO KATEX)     -->
+  <!-- ======================================================================= -->
+  <script type="text/plain" id="mathlog-ep3-title-raw">フロンティアへの挑戦#3：一般化積分・テイラー展開・接続1形式のスペクトル分解</script>
+  <script type="text/plain" id="mathlog-ep3-tags-raw">微分積分学, 微分幾何学, ハイパー演算</script>
+  <script type="text/plain" id="mathlog-ep3-refs-raw">## 参考文献
+- M. Grossman and R. Katz, *Non-Newtonian Calculus*, Lee Press, 1972.
+- M. Kuczma, B. Choczewski, and R. Ger, *Iterative Functional Equations*, Cambridge University Press, 1990.
+- A. Robbins, "Solving for the Analytic Piecewise Extension of Tetration and the Super-logarithm," Preprint, 2005.
+- J. Milnor, *Dynamics in One Complex Variable* (3rd ed.), Princeton University Press, 2006.
+- D. Kouznetsov, "Solution of $F(z+1) = \exp(F(z))$ in Complex $z$-Plane," *Mathematics of Computation*, 78(267), 1647–1670, 2009.</script>
+  <script type="text/plain" id="mathlog-ep3-raw">## 1. はじめに
+
+第1回では統一生成子$H_{n,\alpha}$による一般化微分$D_{n,\alpha}$と第3階層の分裂構造を、第2回では負の整数格子ロック$H_{n,\alpha}(-k)=1-k$と全自然数階層にわたる無限奇偶交替則を証明した。
+
+第3回となる今回は、ハイパー微積分学を**解析学として完成**させ（一般化積分・微積分学の基本定理・固有関数・テイラー展開）、さらに**微分幾何学の言葉（平坦接続1形式の階層理論）**へと翻訳する。そして最後に、接続の幾何学が第2回の実不動点$y_{2m+1}^*$の**一意性と強い双曲性（$H'_{2m+1,\alpha}(y_{2m+1}^*) > 2$）**をどのように支配しているかを明らかにする。
+
+---
+
+## 2. $(n,\alpha)$-積分・微積分学の基本定理・テイラー展開
+
+区間$[a,b]$の分割$P:a=x_0<x_1<\dots<x_m=b$に対し$\Delta x_k:=x_k-x_{k-1}, |P|:=\max_k\Delta x_k$とし、$\oplus_{n,\alpha}$による有限和を$\bigoplus_{k=1}^m u_k$と記す。
+
+&&&def (n,α)-定積分
+連続関数$f:[a,b]\to I_{n,\alpha}$に対し$\int_a^b L_{n,\alpha}(f(x))\,dx\in J_{n,\alpha}$が成り立つとき、一般化リーマン和の極限として$(n,\alpha)$-定積分を次で定義する。
+$$
+\int_a^b f(x)\,d_{n,\alpha}x := \lim_{|P|\to 0}\bigoplus_{k=1}^m\left(\Delta x_k\odot_{n,\alpha} f(\xi_k)\right) = H_{n,\alpha}\!\left(\int_a^b L_{n,\alpha}(f(x))\,dx\right)
+$$
+&&&
+
+この定義により、すべての階層で**微積分学の基本定理**と**高階解析の体系**が同時に立ち上がる。さらに輸送乗法$u\otimes_{n,\alpha} v := H_{n,\alpha}(L_{n,\alpha}(u)\cdot L_{n,\alpha}(v))$を導入すれば、ライプニッツ則も完全に保存される。
+
+&&&thm 一般化微積分学の基本定理と高階解析パッケージ
+各引数が$J_{n,\alpha}$に留まる範囲で、次が成立する。
+1. **微積分学の基本定理**：$F(x):=\int_a^x f(t)\,d_{n,\alpha}t$は$D_{n,\alpha}F(x)=f(x)$を満たし、また$F\in C^1([a,b],I_{n,\alpha})$に対し
+$$
+\int_a^b D_{n,\alpha}F(x)\,d_{n,\alpha}x = F(b)\ominus_{n,\alpha} F(a)
+$$
+2. **固有関数（第$n$階層の指数関数）**：微分方程式$D_{n,\alpha}f(x) = \lambda\odot_{n,\alpha} f(x)$の一般解は$f(x)=H_{n,\alpha}(Ce^{\lambda x})$。特に$n=3,\lambda=1,C>0$では$f(x)={}^{Ce^x}\alpha$が$Ce^x>0>-2$を常に満たすため、$\mathbb{R}$全域の大域的固有関数（$D_{3,\alpha}f=f$）となる。
+3. **ライプニッツ則**：$D_{n,\alpha}(f\otimes_{n,\alpha} g) = (D_{n,\alpha}f\otimes_{n,\alpha} g)\oplus_{n,\alpha}(f\otimes_{n,\alpha} D_{n,\alpha}g)$。
+4. **$(n,\alpha)$-テイラー展開**：$L_{n,\alpha}\circ f$が$x_0$の近傍で実解析的ならば、
+$$
+f(x) = \bigoplus_{k=0}^\infty\left(\frac{(x-x_0)^k}{k!}\odot_{n,\alpha} D_{n,\alpha}^{(k)}f(x_0)\right)
+$$
+5. **下位階層復元公式**：接バンドル元$(f(x), D_{n,\alpha}f(x))$から任意の下位階層$k<n$の微分が次式で一意に復元される。
+$$
+D_{k,\beta}f(x) = H_{k,\beta}\!\left(\frac{L'_{k,\beta}(f(x))}{L'_{n,\alpha}(f(x))}\cdot L_{n,\alpha}(D_{n,\alpha}f(x))\right)
+$$
+&&&
+
+---
+
+## 3. ハイパー微積分の微分幾何化：平坦接続1形式の階層方程式
+
+ここから視点を一気に引き上げよう。第$n$階層の「直線（測地線）」とは2階微分が零元になる関数$D_{n,\alpha}^{(2)}f(x)=e_{n-1}$、すなわち$f(x)=H_{n,\alpha}(cx+d)$である。$\frac{d^2}{dx^2}L_{n,\alpha}(f(x))=0$を通常の微分で展開し$L'_{n,\alpha}(f(x))>0$で割ると、1次元多様体$I_{n,\alpha}$上の**測地線方程式**が現れる。
+$$
+f''(x) + \Gamma_{n,\alpha}(f(x))(f'(x))^2 = 0,\qquad \Gamma_{n,\alpha}(u) := \frac{L''_{n,\alpha}(u)}{L'_{n,\alpha}(u)} = \frac{d}{du}\ln L'_{n,\alpha}(u)
+$$
+この$\Gamma_{n,\alpha}(u)$が第$n$階層ハイパー演算の誘導する**平坦接続のクリストッフェル記号**であり、対応する**接続1形式**を
+$$
+\omega_n := \Gamma_{n,\alpha}(u)\,du = d\ln L'_{n,\alpha}(u)
+$$
+と定める（$n=1$で$\Gamma_1(u)=0$、$n=2$で$\Gamma_2(u)=-1/u$）。すると、すべての階層$n\ge 3$を繋ぐ極めて簡潔なコホモロジー方程式が導かれる。
+
+&&&thm 接続1形式の階層漸化式
+任意の階層$n\ge 3$に対し、下位階層の逆写像$L_{n-1,\alpha}$による1形式の引き戻しを$L_{n-1,\alpha}^*$と記すとき、次が厳密に成立する。
+$$
+\omega_n - L_{n-1,\alpha}^*\omega_n = \omega_{n-1}
+$$
+成分表示で書けば、$\Gamma_{n,\alpha}(u) - L'_{n-1,\alpha}(u)\Gamma_{n,\alpha}(L_{n-1,\alpha}(u)) = \Gamma_{n-1,\alpha}(u)$である。
+&&&
+
+&&&prf
+アーベル方程式$L_{n,\alpha}(H_{n-1,\alpha}(y))=L_{n,\alpha}(y)+1$に$y=L_{n-1,\alpha}(u)$を代入すると$L_{n,\alpha}(u)=L_{n,\alpha}(L_{n-1,\alpha}(u))+1$。両辺を$u$で微分すれば$L'_{n,\alpha}(u)=L'_{n,\alpha}(L_{n-1,\alpha}(u))L'_{n-1,\alpha}(u)$となる。各因子は正ゆえ自然対数の外微分をとると$d\ln L'_{n,\alpha}(u)=L_{n-1,\alpha}^*\omega_n + \omega_{n-1}$となり、移項して結論を得る■
+&&&
+
+たとえば$n=3,\alpha=e$では$\Gamma_{2,e}(u)=-1/u$ゆえ、$u=e^y$を代入すれば$e^y\Gamma_{3,e}(e^y)+1=\Gamma_{3,e}(y)$という美しい関数方程式が得られる。
+
+---
+
+## 4. 偶数階層接続のスペクトル分解（ノイマン級数＋地平線の極）
+
+第2回で見た通り、偶数階層$n=2m+2\ge 4$では1段下の奇数階層が最大実不動点$y^*:=y_{2m+1}^*$を持つ。このおかげで、上のコホモロジー方程式を**完全に明示積分**できる。
+
+&&&thm 偶数階層接続のスペクトル分解
+$n=2m+2\ge 4$とし$T:=L_{2m+1,\alpha}$と記す。$y^*:=y_{2m+1}^*$が双曲型吸引不動点、すなわち$0<\lambda:=T'(y^*)<1$を満たし$T$が$y^*$の近傍で$C^2$級であるとする。このときケーニヒス線形化関数
+$$
+\Psi_{2m+1}(u) := \lim_{k\to\infty}\frac{T^{\circ k}(u)-y^*}{\lambda^k}\qquad (u > y^*)
+$$
+が収束して$L_{2m+2,\alpha}(u)=-\frac{\ln\Psi_{2m+1}(u)}{\ln\lambda}+c_0$を与え、第$2m+2$階層の接続1形式$\omega_{2m+2}$は任意のコンパクト区間$[a,b]\subset(y^*,+\infty)$上で一様絶対収束する次のスペクトル分解を持つ。
+$$
+\omega_{2m+2} = \underbrace{\sum_{k=0}^\infty\left(L_{2m+1,\alpha}^{\circ k}\right)^*\omega_{2m+1}}_{\text{正則な幾何歪み（ノイマン級数）}} \;-\; \underbrace{d\ln\Psi_{2m+1}}_{\text{不変固有1形式（}y^*\text{の留数}-1\text{の極）}}
+$$
+&&&
+
+&&&prf
+シュレーダー方程式$\Psi(T(u))=\lambda\Psi(u)$（$\Psi(y^*)=0,\Psi'(y^*)=1$）より$L'_{2m+2,\alpha}(u)=\frac{1}{(-\ln\lambda)}\frac{\Psi'(u)}{\Psi(u)}$。対数外微分をとると定数$-\ln\lambda$が消えて$\omega_{2m+2}=d\ln\Psi' - d\ln\Psi$となる。第2項$\eta_0:=-d\ln\Psi$は$T^*\eta_0=\eta_0$を満たす不変固有1形式で、$u\to(y^*)^+$で$-\frac{1}{u-y^*}$の1位の極（留数$-1$）を持つ。一方$\Psi'(T(u))T'(u)=\lambda\Psi'(u)$の対数外微分より$\eta_{\mathrm{reg}}:=d\ln\Psi'$は$\eta_{\mathrm{reg}}-T^*\eta_{\mathrm{reg}}=\omega_{2m+1}$を満たす。これを$k=0,\dots,N-1$で引き戻して足し合わせると$\eta_{\mathrm{reg}}-(T^{\circ N})^*\eta_{\mathrm{reg}}=\sum_{k=0}^{N-1}(T^{\circ k})^*\omega_{2m+1}$。コンパクト区間上で$(T^{\circ N})'(u)=O(\lambda^N)\to 0$ゆえ、ノイマン級数が幾何速度で一様絶対収束して$\eta_{\mathrm{reg}}=d\ln\Psi'$に一致する■
+&&&
+
+---
+
+## 5. 【v1.2 新展開】接続優越条件による双曲性と漸近曲率の連鎖定理
+
+ここで第2回から持ち越していた最大の謎が劇的に繋がる。
+
+「定理4（スペクトル分解）は$0<\lambda=L'_{2m+1,\alpha}(y_{2m+1}^*)<1$（すなわち$H'_{2m+1,\alpha}(y_{2m+1}^*)>1$）を仮定したが、なぜ実不動点は一意かつ双曲的になるのか？」
+
+接続1形式の漸化式に$u=H_{2m,\alpha}(y)$を代入し、逆関数の2階微分公式$H''_{n,\alpha}(z)=-\Gamma_{n,\alpha}(H_{n,\alpha}(z))(H'_{n,\alpha}(z))^2$と組み合わせると、**偶数階層の地平線の極が、次の奇数階層の厳密凹性と双曲性（しかも傾き$>2$！）を自己生成する**という驚異の連鎖機構が浮かび上がる。
+
+&&&thm 接続優越条件による実不動点の一意性・強い双曲性・漸近曲率の連鎖
+底$\alpha\ge e$とし$y_1^*:=0, \lambda_1:=\alpha^{-1}$とおく。任意の$m\ge 1$に対し、次が成立する。
+1. **接続差恒等式**：すべての$y\in\mathbb{R}$と$u:=H_{2m,\alpha}(y)$に対し、
+$$
+\Gamma_{2m+1,\alpha}(y) = H'_{2m,\alpha}(y)\left(\Gamma_{2m+1,\alpha}(u)-\Gamma_{2m,\alpha}(u)\right)
+$$
+2. **接続優越条件と定量的下界$2$**：基本区間$I_m^{\mathrm{fund}}:=(y_{2m-1}^*, 3-2m)$（$m=1$では$(0,1)$）全域で$\Gamma_{2m+1,\alpha}(u) > \Gamma_{2m,\alpha}(u)$（$m=1$では$u\mapsto u\,\mathrm{slog}'_\alpha(u)$の狭義単調増加性と同値）が成り立つならば、$H_{2m+1,\alpha}$は$(a_{2m+1},-(2m-1))$上で狭義凹となる。その結果、実不動点$y_{2m+1}^*$は**一意**であり、
+$$
+H'_{2m+1,\alpha}(y_{2m+1}^*) > 1 + \frac{1}{-(2m-1)-y_{2m+1}^*} > 2,\qquad 0 < \lambda_{2m+1} < \frac{1}{2}
+$$
+が成立する。ゆえに次段のノイマン級数は少なくとも$O(2^{-k})$以上で収束する。
+3. **漸近曲率の連鎖則**：直前段の偶数階層がスペクトル分解を持つとき（$m=1$は無条件）、地平線の極（留数$-1$）が次段奇数階層の左漸近曲率を厳密に決定する。
+$$
+\lim_{y\to -\infty}\Gamma_{2m+1,\alpha}(y) = -\ln\lambda_{2m-1} = \begin{cases}\ln\alpha & (m=1)\\ \ln H'_{2m-1,\alpha}(y_{2m-1}^*) & (m\ge 2)\end{cases} > 0
+$$
+&&&
+
+&&&prf
+1は定理3の成分表示に$u=H_{2m,\alpha}(y)$と$L'_{2m,\alpha}(u)=1/H'_{2m,\alpha}(y)$を代入すれば直ちに従う。
+2について、負の整数格子ロックより$z\in(a_{2m+1},-(2m-1))$の像$y=H_{2m+1,\alpha}(z)$は$(-\infty,-(2m-2))$を動き、その像$u=H_{2m,\alpha}(y)$は$I_m^{\mathrm{fund}}=(y_{2m-1}^*,3-2m)$を動く。接続優越条件と1より$\Gamma_{2m+1,\alpha}(y)>0$すなわち$H''_{2m+1,\alpha}(z)<0$。$g(z):=H_{2m+1,\alpha}(z)-z$は狭義凹で$g(a_{2m+1}^+)=-\infty$、格子ロックより$g(-(2m-1))=1>0$ゆえ零点$y_{2m+1}^*$は一意である。さらに$-2m\le a_{2m+1}<y_{2m+1}^*<-(2m-1)$より幅$\delta:=-(2m-1)-y_{2m+1}^*\in(0,1)$。狭義凹性と平均値の定理より$H'_{2m+1,\alpha}(y_{2m+1}^*)-1=g'(y_{2m+1}^*)>\frac{1}{\delta}>1$、すなわち$H'_{2m+1,\alpha}(y_{2m+1}^*)>1+\frac{1}{\delta}>2$を得る。
+3について、$m\ge 2$では$u\to(y_{2m-1}^*)^+$で定理4より$H'_{2m,\alpha}(y)\sim(-\ln\lambda_{2m-1})(u-y_{2m-1}^*)$かつ$\Gamma_{2m,\alpha}(u)=-\frac{1}{u-y_{2m-1}^*}+O(1)$、一方$\Gamma_{2m+1,\alpha}(u)$は有限ゆえ、1に代入すると$(u-y_{2m-1}^*)$が約分されて$-\ln\lambda_{2m-1}>0$が残る（$m=1$は$\Gamma_{2,\alpha}(u)=-1/u, H'_{2,\alpha}(y)=u\ln\alpha$より$\ln\alpha$）■
+&&&
+
+たとえば$\alpha=e$のRobbins近似で数値検証すると、$y_3^*\approx -1.850$に対し理論下界は$1+\frac{1}{0.850}\approx 2.176$、実際の傾きは$H'_{3,e}(y_3^*)\approx 6.4$を超え、基本区間$(0,1)$上でも接続優越条件$\Gamma_{3,e}(u)-\Gamma_{2,e}(u)>0$が余裕をもって成立していることが確認できる。
+
+---
+
+## 5.5 【v1.3 極限深化】シュワルツ二次微分・複素モノドロミー連鎖・Kneser実軸対称性アノマリー
+
+接続1形式$\omega_n$からさらに1階深い**シュワルツ二次微分**$\mathcal{S}_n := S(L_{n,\alpha})(u)\,(du)^2$（$S(f)=\Gamma'_f-\frac{1}{2}\Gamma_f^2$）へ進むと、ハイパー微積分学の幾何は完全な閉包に至る。
+
+1. **シュワルツ二次微分の$O(\lambda^{2k})$分解**：任意の$n\ge 3$で$\mathcal{S}_n - L_{n-1,\alpha}^*\mathcal{S}_n = \mathcal{S}_{n-1}$が成り立ち、偶数階層では
+$$
+\mathcal{S}_{2m+2} = \sum_{k=0}^\infty\bigl(L_{2m+1,\alpha}^{\circ k}\bigr)^*\mathcal{S}_{2m+1} + \frac{1}{2}\bigl(d\ln\Psi_{2m+1}\bigr)^2
+$$
+と2倍の指数速度$O(\lambda^{2k})$（定理5の下では$O(4^{-k})$以上）で分解される。
+2. **普遍対数特異壁と複素モノドロミー連鎖**：この2位の極が次段奇数階層の特異壁$a_{2m+1}$を完全に支配し、$z\to a_{2m+1}^+$で$H_{2m+1,\alpha}(z)=\log_{\alpha_{\mathrm{eff}}^{(2m+1)}}((z-a_{2m+1})/C_{2m+1})+O(z-a_{2m+1})$（実効底$\alpha_{\mathrm{eff}}^{(2m+1)}=H'_{2m-1,\alpha}(y_{2m-1}^*)$）と普遍対数発散する。複素平面上で$a_{2m+1}$を反時計回りに1周すると、純虚数並進モノドロミー
+$$
+\Delta_{\gamma_{a_{2m+1}}} H_{2m+1,\alpha}(z) = \frac{2\pi i}{\ln H'_{2m-1,\alpha}(y_{2m-1}^*)}
+$$
+が連鎖的に現れる（$m=1$ではお馴染みの$2\pi i/\ln\alpha$）。
+3. **第3階層$\omega_3$の3項複素分解とKneser実軸対称性アノマリー**：実不動点を持たない$n=3$では、上半平面$\mathbb{H}$のDenjoy–Wolff吸引不動点$L_+$におけるケーニヒス関数$\Psi_+$と1周期リーマン写像$\vartheta$により、
+$$
+\omega_3 = \sum_{k=0}^\infty(\log_\alpha^{\circ k})^*\omega_2 - d\ln\Psi_+ + d\ln\vartheta'(\chi_+(u))
+$$
+と3項に分解される。偶数階層で消えていた第3項$\eta_{\mathrm{Kneser}}:=d\ln\vartheta'(\chi_+)\in\ker(\mathrm{id}-\log_\alpha^*)$こそ、複素不動点から実軸上の対称性を回復するための「実軸対称性アノマリー」であり、$u\to L_+$で$|u-L_+|^{\kappa-1}$（$\alpha=e$で$\kappa\approx 4.447$）と急速に消滅する。
+
+---
+
+## 6. 結語：開かれたフロンティア
+
+3回にわたる連載を通じて、ハイパー演算の微積分学は「生成子の共役微分（#1）」$\to$「負の整数格子ロック・二項保存則・奇偶交替トポロジー（#2）」$\to$「平坦接続1形式・シュワルツ二次微分・双曲性＆複素モノドロミー連鎖（#3）」という一貫した建築物として姿を現した。
+
+もちろん、まだ未踏の深淵は広がっている。
+- 基本区間$(0,1)$上の接続優越条件$u\,\mathrm{slog}'_\alpha(u)$の単調増加性の純解析的証明（Kneser解の無条件化）
+- 分岐点$a_{2m+1}$を越えた大域リーマン面の貼り合わせ構造と$n\ge 5$でのKneser型実解析解の存在・一意性
+- $n\to\infty$での凍結回帰定理の収束決着とRobbins Carleman行列打ち切り解の収束証明
+
+本シリーズの最新版ワーキングペーパー（v1.3）および、Carleman行列ソルバー・ゲージ歪み崩壊・二項保存則・シュワルツ二次微分と複素モノドロミーをリアルタイムに検証できる3種の数値シミュレータは、以下の研究ポータルで公開している。議論やフィードバックも大歓迎だ。
+
+- [フロンティアへの挑戦：研究ポータル ＆ シミュレータ](https://vrnz496.github.io/-/)
+</script>
+
   <script>
     // =========================================================================
     // 1. CORE UTILITIES (TOAST, CLIPBOARD, BIBTEX, UTF-8 BASE64, SANITIZERS)
@@ -2080,7 +2741,7 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     }
 
     function copyPortalBibtex() {
-      const bib = `@misc{frontier_hyper_calculus_v1_1,\n  title = {Construction of Generalized Calculus on Hyper-Operations (Working Paper v1.1)},\n  year = {2026},\n  url = {https://vrnz496.github.io/-/},\n  note = {Unified Hyper-Generators, Naive Quotient Divergence, Infinite Parity Alternation, and Flat Connection 1-Forms}\n}`;
+      const bib = `@misc{frontier_hyper_calculus_v1_3,\n  title = {Construction of Generalized Calculus on Hyper-Operations (Working Paper v1.3)},\n  year = {2026},\n  url = {https://vrnz496.github.io/-/},\n  note = {Unified Hyper-Generators, Naive Quotient Divergence, Parity Alternation, Binomial Slope Conservation, Flat/Schwarzian Connection Hierarchies, and Complex Monodromy Cascade}\n}`;
       copyText(bib, 'Portal BibTeX copied');
     }
 
@@ -2099,7 +2760,7 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
               { left: '$$', right: '$$', display: true },
               { left: '$', right: '$', display: false }
             ],
-            ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+            ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'],
             ignoredClasses: ['no-katex', 'katex'],
             throwOnError: false
           });
@@ -2117,29 +2778,77 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     // =========================================================================
     let isGhOwnerVerified = false;
 
+    function isMathlogUnlocked() {
+      return Boolean(isGhOwnerVerified && localStorage.getItem('hc_ml_hidden_pref') !== 'true');
+    }
+
+    function syncMathlogVisibility() {
+      const unlockRow = document.getElementById('mathlog-unlock-row');
+      const chk = document.getElementById('chk-mathlog-unlock');
+      const btn = document.getElementById('tab-btn-mathlog');
+      const panel = document.getElementById('tab-mathlog');
+      const unlocked = isMathlogUnlocked();
+
+      if (unlockRow) unlockRow.style.display = isGhOwnerVerified ? 'flex' : 'none';
+      if (chk) chk.checked = unlocked;
+
+      if (btn) {
+        btn.classList.toggle('locked-hidden', !unlocked);
+        btn.style.display = unlocked ? '' : 'none';
+      }
+      if (panel) {
+        panel.classList.toggle('locked-hidden', !unlocked);
+        if (!unlocked) panel.style.display = 'none';
+        else panel.style.display = '';
+      }
+
+      if (unlocked) {
+        hydrateMathlog();
+      } else {
+        clearMathlogFields();
+        if (panel && panel.classList.contains('active')) {
+          switchTab('intro');
+        }
+      }
+    }
+
+    function getRawTemplate(id) {
+      const el = document.getElementById(id);
+      return el ? el.textContent.trim() : '';
+    }
+
     function hydrateMathlog() {
       if (!isGhOwnerVerified) return;
-      const map = [
+      const readonlyMap = [
         ['mathlog-ep1-title-raw', 'ml-ep1-title'],
         ['mathlog-ep1-tags-raw', 'ml-ep1-tags'],
         ['mathlog-ep1-refs-raw', 'ml-ep1-refs'],
-        ['mathlog-ep1-raw', 'ml-ep1-body']
+        ['mathlog-ep1-raw', 'ml-ep1-body'],
+        ['mathlog-ep2-title-raw', 'ml-ep2-title'],
+        ['mathlog-ep2-tags-raw', 'ml-ep2-tags'],
+        ['mathlog-ep2-refs-raw', 'ml-ep2-refs'],
+        ['mathlog-ep3-title-raw', 'ml-ep3-title'],
+        ['mathlog-ep3-tags-raw', 'ml-ep3-tags'],
+        ['mathlog-ep3-refs-raw', 'ml-ep3-refs']
       ];
-      map.forEach(([srcId, dstId]) => {
-        const src = document.getElementById(srcId);
+      readonlyMap.forEach(([srcId, dstId]) => {
         const dst = document.getElementById(dstId);
-        if (src && dst) dst.value = src.textContent.trim();
+        if (dst) dst.value = getRawTemplate(srcId);
       });
-      const ep2 = localStorage.getItem('hc_ml_ep2');
-      const ep3 = localStorage.getItem('hc_ml_ep3');
+      const ep2Saved = localStorage.getItem('hc_ml_ep2_v12');
+      const ep3Saved = localStorage.getItem('hc_ml_ep3_v12');
       const ep2El = document.getElementById('ml-ep2-draft');
       const ep3El = document.getElementById('ml-ep3-draft');
-      if (ep2El) ep2El.value = typeof ep2 === 'string' ? ep2 : '';
-      if (ep3El) ep3El.value = typeof ep3 === 'string' ? ep3 : '';
+      if (ep2El) ep2El.value = (typeof ep2Saved === 'string' && ep2Saved.length > 0) ? ep2Saved : getRawTemplate('mathlog-ep2-raw');
+      if (ep3El) ep3El.value = (typeof ep3Saved === 'string' && ep3Saved.length > 0) ? ep3Saved : getRawTemplate('mathlog-ep3-raw');
     }
 
     function clearMathlogFields() {
-      ['ml-ep1-title', 'ml-ep1-tags', 'ml-ep1-refs', 'ml-ep1-body', 'ml-ep2-draft', 'ml-ep3-draft'].forEach(id => {
+      [
+        'ml-ep1-title', 'ml-ep1-tags', 'ml-ep1-refs', 'ml-ep1-body',
+        'ml-ep2-title', 'ml-ep2-tags', 'ml-ep2-refs', 'ml-ep2-draft',
+        'ml-ep3-title', 'ml-ep3-tags', 'ml-ep3-refs', 'ml-ep3-draft'
+      ].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
@@ -2149,40 +2858,22 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
       if (!isGhOwnerVerified) return;
       const ep2El = document.getElementById('ml-ep2-draft');
       const ep3El = document.getElementById('ml-ep3-draft');
-      if (ep2El) localStorage.setItem('hc_ml_ep2', ep2El.value);
-      if (ep3El) localStorage.setItem('hc_ml_ep3', ep3El.value);
+      if (ep2El) localStorage.setItem('hc_ml_ep2_v12', ep2El.value);
+      if (ep3El) localStorage.setItem('hc_ml_ep3_v12', ep3El.value);
     }
 
-    function isMathlogUnlocked() {
-      if (!isGhOwnerVerified) return false;
-      return localStorage.getItem('hc_ml_hidden_pref') !== 'true';
-    }
-
-    function syncMathlogVisibility() {
-      const unlocked = isMathlogUnlocked();
-      const tabBtn = document.getElementById('tab-btn-mathlog');
-      const tabPanel = document.getElementById('tab-mathlog');
-      const unlockRow = document.getElementById('mathlog-unlock-row');
-      const chk = document.getElementById('chk-mathlog-unlock');
-
-      if (unlockRow) unlockRow.style.display = isGhOwnerVerified ? 'flex' : 'none';
-      if (chk) chk.checked = unlocked;
-
-      if (tabBtn) {
-        tabBtn.classList.toggle('locked-hidden', !unlocked);
-        tabBtn.style.display = unlocked ? 'inline-block' : 'none';
-      }
-      if (tabPanel) {
-        tabPanel.classList.toggle('locked-hidden', !unlocked);
-      }
-
-      if (unlocked) {
-        hydrateMathlog();
-      } else {
-        clearMathlogFields();
-        if (window.location.hash === '#mathlog' || (tabPanel && tabPanel.classList.contains('active'))) {
-          switchTab('intro');
-        }
+    function resetMlDraft(ep) {
+      if (!isGhOwnerVerified) return;
+      if (ep === 2) {
+        const el = document.getElementById('ml-ep2-draft');
+        if (el) el.value = getRawTemplate('mathlog-ep2-raw');
+        localStorage.removeItem('hc_ml_ep2_v12');
+        showToast('記事 #2 を初期原稿へ復元しました');
+      } else if (ep === 3) {
+        const el = document.getElementById('ml-ep3-draft');
+        if (el) el.value = getRawTemplate('mathlog-ep3-raw');
+        localStorage.removeItem('hc_ml_ep3_v12');
+        showToast('記事 #3 を初期原稿へ復元しました');
       }
     }
 
@@ -2206,6 +2897,9 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
       document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
       history.replaceState(null, '', '#' + tabId);
+      if (tabId !== 'mathlog') {
+        requestAnimationFrame(() => ensureKaTeX());
+      }
       if (tabId === 'sim') {
         requestAnimationFrame(() => { drawLab1(); drawLab2(); drawLab3(); });
       }
@@ -2281,7 +2975,10 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
       ['sym-omega', '$\\omega_n$', '平坦接続1形式', '$\\Gamma_{n,\\alpha}(u)\\,du = d\\ln L\'_{n,\\alpha}(u)$。コホモロジー漸化式を満足。'],
       ['sym-pull', '$L_{n-1,\\alpha}^*$', '引き戻し作用素', '微分1形式を写像 $L_{n-1,\\alpha}$ に沿って引き戻す線形作用素。'],
       ['sym-Psi', '$\\Psi_{2m+1}(u)$', 'ケーニヒス線形化関数', '$\\lim_{k\\to\\infty}(T^{\\circ k}(u)-y^*)/\\lambda^k$。偶数階層の接続分解の特異主部を与える。'],
-      ['sym-WL', '$W_0, L_\\pm$', 'ランベルトの $W$ 関数・主不動点', '$L_\\pm = -W_0(-1)\\approx 0.31813\\pm 1.33724i$。Robbins近似の収束半径 $|L_+|$ を決定。']
+      ['sym-WL', '$W_0, L_\\pm$', 'ランベルトの $W$ 関数・主不動点', '$L_\\pm = -W_0(-1)\\approx 0.31813\\pm 1.33724i$。Robbins近似の収束半径 $|L_+|$ を決定。'],
+      ['sym-Sn', '$\\mathcal{S}_n$', 'シュワルツ二次微分', '$S(L_{n,\\alpha})(u)(du)^2 = (\\Gamma\'_{n,\\alpha}-\\frac{1}{2}\\Gamma_{n,\\alpha}^2)(du)^2$。コホモロジー漸化式と $O(\\lambda^{2k})$ 射影分解を満足（定理 6.4）。'],
+      ['sym-aeff', '$\\alpha_{\\mathrm{eff}}^{(2m+1)}$', '奇数階層の実効対数底', '$\\lambda_{2m-1}^{-1}=H\'_{2m-1,\\alpha}(y_{2m-1}^*)$。特異壁 $a_{2m+1}$ の普遍対数発散と複素モノドロミー周期を決定（定理 6.5）。'],
+      ['sym-etaK', '$\\eta_{\\mathrm{Kneser}}$', 'Kneser 実軸対称性アノマリー', '$d\\ln\\vartheta\'(\\chi_+(u))\\in\\ker(\\mathrm{id}-\\log_\\alpha^*)$。$\\omega_3$ の複素3項分解に現れる実軸対称化1形式（定理 6.6）。']
     ];
 
     const GLOSSARY_TERMS = [
@@ -2314,7 +3011,13 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
       { id: 'term-shell', cat: 'geom', name: 'シェル＝スロン境界', one: '$\\alpha^y=y$ の実不動点が消え複素共役不動点へ分岐する臨界底。', formula: '$\\eta = e^{1/e} \\approx 1.44467$', role: 'Kneser 解による複素正則拡張が必要となる境界条件。' },
       { id: 'term-lambert', cat: 'geom', name: 'ランベルトの $W$ 関数', one: '$w e^w = z$ の逆関数。', formula: '$L_\\pm = -W_0(-1) \\approx 0.31813 \\pm 1.33724i$', role: '$\\alpha=e$ の主複素不動点と収束半径 $R_e=|L_+|$ を与える（式 29）。' },
       { id: 'term-kneser', cat: 'geom', name: 'Kneser 正則性公理', one: '複素半平面 $\\mathrm{Re}(z)\\gt -2$ での正則性と $\\mathrm{Im}(z)\\to\\pm\\infty$ の極限条件による一意化。', formula: '$\\lim_{\\mathrm{Im}(z)\\to\\pm\\infty} H_{3,\\alpha}(z) = L_\\pm$', role: '第3階層生成子の一意性を保証する複素解析公理（第7.1節）。' },
-      { id: 'term-riemann', cat: 'geom', name: '分岐点・リーマン面・モノドロミー', one: '複素多価関数の枝が交わる特異点と、特異点の周りを一周したときの枝の変換。', formula: 'Multi-sheeted analytic continuation', role: '第8章論点1における特異壁解消の複素幾何的アプローチ。' }
+      { id: 'term-riemann', cat: 'geom', name: '分岐点・リーマン面・モノドロミー', one: '複素多価関数の枝が交わる特異点と、特異点の周りを一周したときの枝の変換。', formula: 'Multi-sheeted analytic continuation', role: '第8章論点1における特異壁解消の複素幾何的アプローチ。' },
+      { id: 'term-conn-dom', cat: 'geom', name: '接続優越条件 (Connection Dominance)', one: '基本区間上で奇数階層の接続係数が偶数階層の接続係数を上回る幾何学的不等式。', formula: '$\\Gamma_{2m+1,\\alpha}(u) \\gt \\Gamma_{2m,\\alpha}(u)\\ (u\\in I_m^{\\mathrm{fund}})$', role: '定理 6.3（v1.2）により実不動点 $y_{2m+1}^*$ の一意性と強い双曲性 $H\'_{2m+1,\\alpha}(y_{2m+1}^*)\\gt 2$ を保証。' },
+      { id: 'term-asymp-curv', cat: 'geom', name: '漸近曲率の連鎖則', one: '偶数階層の地平線極（留数 $-1$）が次段奇数階層の左漸近曲率を厳密に決定する法則。', formula: '$\\lim_{y\\to -\\infty}\\Gamma_{2m+1,\\alpha}(y) = \\ln H\'_{2m-1,\\alpha}(y_{2m-1}^*) \\gt 0$', role: '定理 6.3（v1.2）による高階ハイパー幾何の自己生成エンジン。' },
+      { id: 'term-binom-law', cat: 'hyper', name: '格子傾きの交代二項保存則', one: '負の整数格子点における生成子の1階導関数がパスカル型の交代二項積で不変量を保つ法則。', formula: '$\\prod_{j=0}^{n-2}(H\'_{n,\\alpha}(-j))^{(-1)^j\\binom{n-2}{j}} = \\ln\\alpha$', role: '定理 4.2（v1.3）により $n\\to\\infty$ の凍結回帰速度に厳密下界 $O(2^{-n})$ を課す。' },
+      { id: 'term-schwarzian', cat: 'geom', name: 'シュワルツ二次微分階層', one: 'メビウス変換不変な3階微分量 $S(L_{n,\\alpha})(du)^2$ が全階層で満たす射影的漸化構造。', formula: '$\\mathcal{S}_{2m+2} = \\sum_{k=0}^\\infty(L_{2m+1,\\alpha}^{\\circ k})^*\\mathcal{S}_{2m+1} + \\frac{1}{2}(d\\ln\\Psi_{2m+1})^2$', role: '定理 6.4（v1.3）により $O(\\lambda^{2k})$ 収束の射影分解と地平線の2位の極を与える。' },
+      { id: 'term-monodromy-cascade', cat: 'geom', name: '普遍対数特異壁と複素モノドロミー連鎖', one: '奇数階層の特異壁 $a_{2m+1}$ が常に実効底 $\\alpha_{\\mathrm{eff}}^{(2m+1)}$ の対数分岐点となり純虚数並進を生む法則。', formula: '$\\Delta_{\\gamma_{a_{2m+1}}}H_{2m+1,\\alpha} = 2\\pi i / \\ln H\'_{2m-1,\\alpha}(y_{2m-1}^*)$', role: '定理 6.5（v1.3）により実軸の奇偶交替と複素リーマン面のモノドロミーを完全接続。' },
+      { id: 'term-kneser-anomaly', cat: 'geom', name: 'Kneser 実軸対称性アノマリー', one: '実不動点を持たない第3階層の複素接続 $\\omega_3$ を実軸対称化するために生じる固有1形式。', formula: '$\\eta_{\\mathrm{Kneser}} = d\\ln\\vartheta\'(\\chi_+(u)) = O(|u-L_+|^{\\kappa-1})\\,du$', role: '定理 6.6（v1.3）により偶数階層の2項分解と奇数階層の3項分解の幾何学的差異を解明。' }
     ];
 
     function renderGlossary() {
@@ -2727,7 +3430,10 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
             ctx.beginPath(); ctx.arc(toX(zx), toY(zy), 4.5, 0, Math.PI * 2); ctx.fill();
           }
         }
-        out.innerHTML = `<span>Tier n = ${n} (${n % 2 === 1 ? 'Odd: Local Space' : 'Even: Global Vector Space'})</span><span>Locked Lattice Points: k = 0..${n - 2} (H(-k) = 1 - k)</span><span>y₃*(α) ≈ ${y3Star.toFixed(4)}</span>`;
+        const h3p0 = 1.0 / evalSlogExt(1.0, a, c).d1;
+        const h3pm1 = 1.0 / evalSlogExt(0.0, a, c).d1;
+        const binomRatio = (isFinite(h3p0) && isFinite(h3pm1) && h3pm1 > 0) ? (h3p0 / h3pm1) : NaN;
+        out.innerHTML = `<span>Tier n = ${n} (${n % 2 === 1 ? 'Odd: Local Space' : 'Even: Global Vector Space'})</span><span>Lattice Lock: k = 0..${n - 2} (H(-k)=1-k)</span><span>Thm 4.2 (n=3): H'₃(0)/H'₃(-1) = ${isFinite(binomRatio) ? binomRatio.toFixed(5) : 'N/A'} vs ln(α) = ${Math.log(a).toFixed(5)}</span><span>y₃*(α) ≈ ${y3Star.toFixed(4)}</span>`;
       } else {
         const xMin = 0.2, xMax = 4.5, yMin = -3.0, yMax = 1.5;
         const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax);
@@ -2783,7 +3489,26 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
         const lhs = evalGamma3(u0) - l2du * evalGamma3(l2u);
         const rhs = -1.0 / u0;
         const gAt2 = gammaFn(u0);
-        out.innerHTML = `<span>Γ_${n},α(2.0) ≈ ${isFinite(gAt2) ? gAt2.toFixed(4) : 'N/A'}</span><span>Thm 6.1 Check (n=3, u=2): ω₃ - L₂*ω₃ = ${isFinite(lhs) ? lhs.toFixed(4) : 'N/A'} vs ω₂ = ${rhs.toFixed(4)}</span>`;
+
+        // Theorem 6.3 live verification (m=1: Connection Dominance on (0,1) & H'_{3,a}(y_3*) > 2)
+        let minDom = Infinity;
+        for (let k = 1; k <= 40; k++) {
+          const uu = 0.02 + (k / 41) * 0.96;
+          const diff = evalGamma3(uu) - (-1.0 / uu);
+          if (isFinite(diff) && diff < minDom) minDom = diff;
+        }
+        const h3pStar = 1.0 / evalSlogExt(y3Star, a, c).d1;
+        const thm63Bound = 1.0 + 1.0 / (-1.0 - y3Star);
+        // Theorem 6.4 (Schwarzian recurrence at u=2) & Theorem 6.5 (Monodromy shift at n=5)
+        const evalS3 = u => {
+          const gm = evalGamma3(u - eps), gp = evalGamma3(u + eps), g0 = evalGamma3(u);
+          if (!isFinite(gm) || !isFinite(gp) || !isFinite(g0)) return NaN;
+          return (gp - gm) / (2 * eps) - 0.5 * g0 * g0;
+        };
+        const s3Lhs = evalS3(u0) - (l2du * l2du) * evalS3(l2u);
+        const s2Rhs = 0.5 / (u0 * u0);
+        const mono5 = (isFinite(h3pStar) && h3pStar > 1) ? (2 * Math.PI) / Math.log(h3pStar) : NaN;
+        out.innerHTML = `<span>Γ_${n},α(2.0) ≈ ${isFinite(gAt2) ? gAt2.toFixed(4) : 'N/A'}</span><span>Thm 6.1: ω₃−L₂*ω₃ = ${isFinite(lhs) ? lhs.toFixed(4) : 'N/A'} vs ${rhs.toFixed(4)}</span><span>Thm 6.3: min(Γ₃−Γ₂) = ${isFinite(minDom) ? minDom.toFixed(3) : 'N/A'} | H'₃(y₃*) ≈ ${isFinite(h3pStar) ? h3pStar.toFixed(3) : 'N/A'} &gt; ${thm63Bound.toFixed(3)} &gt; 2</span><span>Thm 6.4 (u=2): S₃−L₂*S₃ = ${isFinite(s3Lhs) ? s3Lhs.toFixed(4) : 'N/A'} vs S₂ = ${s2Rhs.toFixed(4)}</span><span>Thm 6.5 (n=5): α_eff ≈ ${isFinite(h3pStar) ? h3pStar.toFixed(3) : 'N/A'} | Δ_γ H₅ ≈ ${isFinite(mono5) ? mono5.toFixed(4) : 'N/A'}i</span>`;
       }
     }
 
@@ -2791,420 +3516,399 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     // 7. TASKS & PROGRESS TRACKER (SANITIZED & PROTOTYPE-POLLUTION SAFE)
     // =========================================================================
     const TASKS_Q_DEFAULT = [
-      { id: 'q1', code: 'Q1', status: 'solved', title: '各階層の微分は一意に定義できるか？', desc: 'Kneser正則性公理（奇数階層）および双曲型不動点のケーニヒス線形化（偶数階層）により底 α ごとに一意化完了（第2章・第7章）。', note: '' },
-      { id: 'q2', code: 'Q2', status: 'solved', title: '定数関数に対し必ず演算の単位元が出るか？', desc: 'すべての階層で D_{n,α} C = H_{n,α}(0) = e_{n-1}（n=1 で 0、n≥2 で 1）となることを証明（定理 2.1）。', note: '' },
-      { id: 'q3', code: 'Q3', status: 'solved', title: '第 n 階層の微分を第 n-1 階層から構築できるか？', desc: '接続1形式のコホモロジー漸化式 ω_n - L_{n-1,α}* ω_n = ω_{n-1} および偶数階層のスペクトル分解を確立（定理 6.1・6.2）。', note: '' },
-      { id: 'q4', code: 'Q4', status: 'solved', title: '微分可能な関数クラスは階層ごとにどう変化するか？', desc: '負の整数格子ロック H_{n,α}(-k)=1-k と無限奇偶交替則を連続性と単調性のみから全階層に対して完全証明（定理 4.1）。', note: '' },
-      { id: 'q5', code: 'Q5', status: 'solved', title: '連鎖律と通常微分・乗法微分の統一は成立するか？', desc: '混合連鎖律・双対型純粋連鎖律、および n=1（通常微分）・n=2（底非依存の乗法微分）の厳密再現を確認（第2章）。', note: '' },
-      { id: 'q6', code: 'Q6', status: 'progress', title: '階層間復元・双曲性の無条件化と n→∞ 凍結極限', desc: '接バンドル復元公式（系 5.1）は確立。奇数階層最大不動点の双曲性 H\'_{2m+1,α}(y*_{2m+1}) > 1 の無条件証明および n→∞ 凍結回帰定理を継続検証中。', note: '' },
-      { id: 'q7', code: 'Q7', status: 'progress', title: '素朴差分商の救済表示と複素リーマン面・奇数階層コホモロジー', desc: '定数スケーリングでの帰着不可能性は確定（系 3.1）。ハイパー記号のみの2段階極限設計、複素分岐点モノドロミー、Robbins近似のKneser解収束証明を検討中。', note: '' }
+      { id: 'q1', code: 'Q1', status: 'solved', title: '各階層の一般化微分は一意に定義できるか？', desc: '素朴差分商は n≥3 で分裂するが、生成子 H_{n,α} による共役微分 D_{n,α} は Kneser 正則性（奇数階層）・ケーニヒス線形化（偶数階層）により底 α ごとに一意に定まる（第2章・第7章）。', note: '' },
+      { id: 'q2', code: 'Q2', status: 'solved', title: '定数関数の微分は常に単位元（零元）を与えるか？', desc: '定理 2.1(3) により全階層で D_{n,α}C = H_{n,α}(0) = e_{n-1}（n=1 で 0、n≥2 で 1）が無例外に成立する。', note: '' },
+      { id: 'q3', code: 'Q3', status: 'solved', title: '第3階層の素朴差分商は共役微分 D_{3,α} に一致するか？', desc: '定理 3.1・3.2 および系 3.1 により不一致と確定。ゲージ歪み因子 J_{3,α}(α^y)=J_{3,α}(y)/ln y の超指数崩壊により、いかなる定数正規化でも帰着不可能である。', note: '' },
+      { id: 'q4', code: 'Q4', status: 'solved', title: '微分可能な関数クラスは階層ごとにどう変化するか？', desc: '定理 4.1 により全自然数階層 n≥3 での負の整数格子ロック H_{n,α}(-k)=1-k と無限奇偶交替則（奇数階層の特異壁後退・偶数階層の大域回復）を完全証明。', note: '' },
+      { id: 'q5', code: 'Q5', status: 'solved', title: '第 n 階層の構造を第 n-1 階層から幾何学的に構築できるか？', desc: '定理 6.1（ω_n − L*_{n-1,α}ω_n = ω_{n-1}）、定理 6.2（偶数階層のノイマン級数＋地平線の極分解）、および v1.3 定理 6.4（シュワルツ二次微分階層）により完全解決。', note: '' },
+      { id: 'q6', code: 'Q6', status: 'progress', title: '階層間復元・接続優越条件の無条件証明と n→∞ 凍結極限', desc: '接バンドル復元（系 5.1）、双曲性連鎖（定理 6.3）、格子傾きの二項保存則と O(2⁻ⁿ) 凍結下界（v1.3 定理 4.2）、偶数階層の乗法微分 D₂ 帰着（命題 5.1）を確立。接続優越条件の純解析証明と凍結収束の決着を継続検証中。', note: '' },
+      { id: 'q7', code: 'Q7', status: 'progress', title: '奇数階層の複素モノドロミー大域化・Kneserアノマリー・Robbins収束', desc: '普遍対数特異壁と複素モノドロミー連鎖（v1.3 定理 6.5）、および ω₃ の3項複素分解と Kneser 実軸対称性アノマリー（定理 6.6）を確立。分岐点越えの大域リーマン面構造と Robbins Carleman 行列解の Kneser 収束証明を検討中。', note: '' }
     ];
 
     const TASKS_V12_DEFAULT = [
-      { id: 'v12-1', code: '論点 1', status: 'progress', title: '定義域の美学：実軸の奇偶交替 vs. 複素リーマン面', desc: '実軸上の特異壁後退を主軸に据えるか、最初から分岐点を通過する複素多価リーマン面の幾何として統合するかの方針比較。', note: '' },
-      { id: 'v12-2', code: '論点 2', status: 'progress', title: '素朴差分商の救済案（非定数重み以外の極限表示）', desc: 'ゲージ歪み因子 J_{3,α}(f(x)) を直接掛ける以外に、固定底を経由する2段階極限などハイパー演算記号のみで D_{3,α} を再現する表示の探索。', note: '' },
-      { id: 'v12-3', code: '論点 3', status: 'progress', title: '双曲性の厳密証明と具体関数の数値・解析実験', desc: 'y*_3 ∈ (-2,-1) における凸性・傾き評価による H\'_{3,α}(y*_3) > 1 の証明と、f(x)=x, e^x, e^{e^x} の (3,e)-微分・積分の数値観察。', note: '' },
-      { id: 'v12-4', code: '論点 4', status: 'progress', title: 'n→∞ 凍結回帰定理と奇数階層接続の複素コホモロジー', desc: '実不動点を持たない奇数階層（n=3,5,...）での複素共役不動点 L_± に対する接続分解と、z < 0 での H_{n,α}(z) → z+1 各点収束の厳密検証。', note: '' }
+      { id: 'v12-1', code: '論点 1', status: 'progress', title: '大域リーマン面と分岐点カスケード（局所モノドロミーは v1.3 定理 6.5 で解決）', desc: '定理 6.5 により全奇数階層の特異壁 a_{2m+1} の純虚数並進モノドロミー 2πi / ln H\'_{2m-1,α}(y*_{2m-1}) を確立。第2シート以降の大域的リーマン面貼り合わせ構造の解明へ進む。', note: '' },
+      { id: 'v12-2', code: '論点 2', status: 'progress', title: '奇数階層での素朴差分商救済（偶数階層は v1.3 命題 5.1 で解決）', desc: '偶数階層では地平線への k 回引き戻し＋古典乗法微分 D₂ への2段階極限帰着を証明完了。実不動点のない第3階層での自然極限表示の設計を継続検討。', note: '' },
+      { id: 'v12-3', code: '論点 3', status: 'progress', title: '接続優越条件の無条件化と高階 Kneser 存在論', desc: '定理 6.3・6.5 により一意性・強い双曲性・左漸近平坦化まで確立。残る (0,1) 全域での接続優越条件の純解析証明と n≥5 での Kneser 型実解析解の存在証明を推進。', note: '' },
+      { id: 'v12-4', code: '論点 4', status: 'progress', title: 'n→∞ 凍結回帰収束決着と Robbins 行列解の極限証明（二項下界・ω₃複素分解は v1.3 で解決）', desc: '定理 4.2 で O(2⁻ⁿ) 下界を、定理 6.6 で ω₃ の3項複素分解を確立。残る各点収束決着と Robbins 有限打ち切り解の関数解析的収束証明へ挑む。', note: '' }
     ];
 
     const TASKS_STORAGE_KEY = 'hc_tasks_v11';
-    const VALID_TASK_IDS = new Set([
-      ...TASKS_Q_DEFAULT.map(item => item.id),
-      ...TASKS_V12_DEFAULT.map(item => item.id)
+    const ALLOWED_TASK_IDS = new Set([
+      ...TASKS_Q_DEFAULT.map(t => t.id),
+      ...TASKS_V12_DEFAULT.map(t => t.id)
     ]);
 
-    function loadTaskStore() {
-      const clean = Object.create(null);
+    function loadTaskNotes() {
+      const safe = Object.create(null);
       try {
-        const parsed = JSON.parse(localStorage.getItem(TASKS_STORAGE_KEY) || '{}');
-        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return clean;
-        for (const id of VALID_TASK_IDS) {
-          if (!Object.prototype.hasOwnProperty.call(parsed, id)) continue;
-          const entry = parsed[id];
-          if (!entry || typeof entry !== 'object') continue;
-          const safeEntry = {};
-          if (entry.status === 'solved' || entry.status === 'progress') safeEntry.status = entry.status;
-          if (typeof entry.note === 'string') safeEntry.note = entry.note.slice(0, 10000);
-          clean[id] = safeEntry;
+        const raw = localStorage.getItem(TASKS_STORAGE_KEY);
+        if (!raw) return safe;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          Object.keys(parsed).forEach(key => {
+            if (ALLOWED_TASK_IDS.has(key) && typeof parsed[key] === 'string') {
+              safe[key] = parsed[key];
+            }
+          });
         }
-      } catch (e) {
-        return clean;
+      } catch (err) {
+        console.error('Failed to parse task notes:', err);
       }
-      return clean;
+      return safe;
     }
 
-    function saveTaskStore(store) {
-      const serializable = {};
-      for (const id of VALID_TASK_IDS) {
-        if (store[id]) serializable[id] = store[id];
-      }
-      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(serializable));
-    }
-
-    function updateTaskField(id, field, value) {
-      if (!VALID_TASK_IDS.has(id)) return;
-      const store = loadTaskStore();
-      const prev = store[id] || {};
-      if (field === 'status') {
-        if (value !== 'solved' && value !== 'progress') return;
-        store[id] = { ...prev, status: value };
-        saveTaskStore(store);
-        renderTasks();
-      } else if (field === 'note') {
-        store[id] = { ...prev, note: String(value || '').slice(0, 10000) };
-        saveTaskStore(store);
+    function saveTaskNote(id, value) {
+      if (!ALLOWED_TASK_IDS.has(id)) return;
+      const notes = loadTaskNotes();
+      notes[id] = String(value == null ? '' : value);
+      try {
+        const plain = {};
+        ALLOWED_TASK_IDS.forEach(k => {
+          if (typeof notes[k] === 'string' && notes[k].length > 0) plain[k] = notes[k];
+        });
+        localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(plain));
+      } catch (err) {
+        console.error('Failed to save task note:', err);
       }
     }
 
-    function buildTaskCardHtml(item, saved) {
-      const status = (saved && (saved.status === 'solved' || saved.status === 'progress')) ? saved.status : item.status;
-      const badgeClass = status === 'solved' ? 'badge-solved' : 'badge-progress';
-      const badgeLabel = status === 'solved' ? '解決済 / Solved' : '検証中 / In Progress';
-      const safeId = escapeHtml(item.id);
-      return `
-        <div class="paper-card">
-          <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
-            <div class="flex items-center gap-2">
-              <span class="font-mono-ui text-xs font-semibold text-[#1f3a5f]">${escapeHtml(item.code)}</span>
-              <span class="badge ${badgeClass}">${badgeLabel}</span>
-            </div>
-            <select class="px-2 py-1 border border-[#c4bfb2] rounded bg-[#faf9f5] font-sans-ui text-xs" onchange="updateTaskField('${safeId}', 'status', this.value)">
-              <option value="solved" ${status === 'solved' ? 'selected' : ''}>解決済 (Solved)</option>
-              <option value="progress" ${status === 'progress' ? 'selected' : ''}>検証中 (In Progress)</option>
-            </select>
-          </div>
-          <h4 class="font-bold text-base m-0 mb-1">${escapeHtml(item.title)}</h4>
-          <p class="text-sm text-[#4b4f56] m-0 mb-2">${escapeHtml(item.desc)}</p>
-          <textarea id="task-note-${safeId}" class="raw-editor no-katex" rows="2" placeholder="研究メモ（localStorage自動保存）..." oninput="updateTaskField('${safeId}', 'note', this.value)"></textarea>
-        </div>
-      `;
-    }
+    function buildTaskCards(containerId, items, notes) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'paper-card';
 
-    function renderTasks() {
-      const store = loadTaskStore();
-      const qEl = document.getElementById('tasks-q-list');
-      const v12El = document.getElementById('tasks-v12-list');
-      if (qEl) qEl.innerHTML = TASKS_Q_DEFAULT.map(item => buildTaskCardHtml(item, store[item.id])).join('');
-      if (v12El) v12El.innerHTML = TASKS_V12_DEFAULT.map(item => buildTaskCardHtml(item, store[item.id])).join('');
-      [...TASKS_Q_DEFAULT, ...TASKS_V12_DEFAULT].forEach(item => {
-        const ta = document.getElementById('task-note-' + item.id);
-        const saved = store[item.id];
-        if (ta) ta.value = (saved && typeof saved.note === 'string') ? saved.note : item.note;
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap justify-between items-center gap-2 mb-1.5';
+
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2 flex-wrap';
+
+        const codeSpan = document.createElement('span');
+        codeSpan.className = 'font-mono-ui text-xs font-bold text-[#1f3a5f]';
+        codeSpan.textContent = item.code;
+
+        const titleEl = document.createElement('h4');
+        titleEl.className = 'font-bold text-sm sm:text-base m-0 text-[#1a1d21]';
+        titleEl.textContent = item.title;
+
+        left.appendChild(codeSpan);
+        left.appendChild(titleEl);
+
+        const badge = document.createElement('span');
+        badge.className = item.status === 'solved' ? 'badge badge-solved' : 'badge badge-progress';
+        badge.textContent = item.status === 'solved' ? '解決済 / Solved' : '検証中 / In Progress';
+
+        header.appendChild(left);
+        header.appendChild(badge);
+
+        const descEl = document.createElement('p');
+        descEl.className = 'text-xs sm:text-sm text-[#4b4f56] mb-2.5';
+        descEl.textContent = item.desc;
+
+        const ta = document.createElement('textarea');
+        ta.className = 'raw-editor no-katex';
+        ta.rows = 2;
+        ta.placeholder = '個人研究メモ（ブラウザ内 localStorage に自動保存）...';
+        ta.value = typeof notes[item.id] === 'string' ? notes[item.id] : '';
+        ta.addEventListener('input', () => saveTaskNote(item.id, ta.value));
+
+        card.appendChild(header);
+        card.appendChild(descEl);
+        card.appendChild(ta);
+        container.appendChild(card);
       });
     }
 
+    function renderTasks() {
+      const notes = loadTaskNotes();
+      buildTaskCards('tasks-q-list', TASKS_Q_DEFAULT, notes);
+      buildTaskCards('tasks-v12-list', TASKS_V12_DEFAULT, notes);
+    }
+
     function exportTasksJson() {
-      const store = loadTaskStore();
       const payload = {
-        version: 'Working Paper v1.1',
+        version: 'Working Paper v1.3',
         exportedAt: new Date().toISOString(),
-        questions: TASKS_Q_DEFAULT.map(q => ({ ...q, ...(store[q.id] || {}) })),
-        v12Issues: TASKS_V12_DEFAULT.map(v => ({ ...v, ...(store[v.id] || {}) }))
+        notes: loadTaskNotes()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'hyper_calculus_tasks_v1_1.json';
+      a.download = 'hyper_calculus_tasks_notes.json';
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Tasks JSON exported');
+      showToast('課題メモを JSON で書き出しました');
     }
 
     let _resetArmed = false;
+    let _resetTimer = null;
     function requestResetTasks() {
       const btn = document.getElementById('btn-reset-tasks');
       if (!_resetArmed) {
         _resetArmed = true;
-        if (btn) btn.textContent = 'もう一度クリックで初期化';
-        clearTimeout(window._resetTimer);
-        window._resetTimer = setTimeout(() => {
+        if (btn) btn.textContent = '本当に消去？（もう一度クリック）';
+        clearTimeout(_resetTimer);
+        _resetTimer = setTimeout(() => {
           _resetArmed = false;
-          if (btn) btn.textContent = 'リセット';
-        }, 3500);
+          if (btn) btn.innerHTML = '<span class="lang-jp">リセット</span><span class="lang-en">Reset</span>';
+        }, 4000);
         return;
       }
       _resetArmed = false;
+      clearTimeout(_resetTimer);
       localStorage.removeItem(TASKS_STORAGE_KEY);
-      if (btn) btn.textContent = 'リセット';
+      if (btn) btn.innerHTML = '<span class="lang-jp">リセット</span><span class="lang-en">Reset</span>';
       renderTasks();
-      showToast('Task notes reset to defaults');
+      showToast('課題メモをリセットしました');
     }
 
     // =========================================================================
-    // 8. PURE ACADEMIC REFERENCES (NO EXTERNAL MATHLOG LINKS)
+    // 8. PURE ACADEMIC REFERENCES (ZERO EXTERNAL MATHLOG LINKS)
     // =========================================================================
-    const REFS_DATA = [
+    const ACADEMIC_REFS = [
       {
         key: 'grossman1972',
-        citation: 'M. Grossman and R. Katz, <em>Non-Newtonian Calculus</em>, Pigeon Cove, MA: Lee Press, 1972.',
-        note: '乗法微分・幾何微積分をはじめとする生成子共役型非ニュートン微積分学（第2階層）の古典的原典。',
+        authors: 'M. Grossman and R. Katz',
+        year: '1972',
+        title: 'Non-Newtonian Calculus',
+        venue: 'Lee Press, Pigeon Cove, Massachusetts',
+        ch: 'Ch. 1, Ch. 2',
+        note: '乗法微分・幾何微積分をはじめとする生成子共役微積分（$n=2$ の原典）の体系書。',
         bib: '@book{grossman1972,\n  author = {Grossman, Michael and Katz, Robert},\n  title = {Non-Newtonian Calculus},\n  publisher = {Lee Press},\n  address = {Pigeon Cove, MA},\n  year = {1972}\n}'
       },
       {
         key: 'knuth1976',
-        citation: 'D. E. Knuth, "Mathematics and Computer Science: Coping with Finiteness," <em>Science</em>, vol. 194, no. 4271, pp. 1235–1242, 1976.',
-        note: 'ハイパー演算階層を表現するクヌース矢印表記（↑↑、↑↑↑）の導入と巨大数階層の基礎。',
+        authors: 'D. E. Knuth',
+        year: '1976',
+        title: 'Mathematics and Computer Science: Coping with Finiteness',
+        venue: 'Science, Vol. 194, No. 4271, pp. 1235–1242',
+        ch: 'Ch. 1, Ch. 2',
+        note: 'ハイパー演算階層とクヌースの上向き矢印表記（$\\uparrow\\uparrow, \\uparrow\\uparrow\\uparrow$）を提唱した原論文。',
         bib: '@article{knuth1976,\n  author = {Knuth, Donald E.},\n  title = {Mathematics and Computer Science: Coping with Finiteness},\n  journal = {Science},\n  volume = {194},\n  number = {4271},\n  pages = {1235--1242},\n  year = {1976}\n}'
       },
       {
         key: 'kneser1950',
-        citation: 'H. Kneser, "Reelle analytische Lösungen der Gleichung φ(φ(x)) = e^x und verwandter Funktionalgleichungen," <em>Journal für die reine und angewandte Mathematik</em>, vol. 187, pp. 56–67, 1950.',
-        note: '複素半平面上の正則性と複素共役不動点への収束条件により、一意な実解析的テトレーションおよび超対数を構成した記念碑的論文。',
-        bib: '@article{kneser1950,\n  author = {Kneser, Hellmuth},\n  title = {Reelle analytische L{\\"o}sungen der Gleichung $\\varphi(\\varphi(x)) = e^x$ und verwandter Funktionalgleichungen},\n  journal = {Journal f{\\"u}r die reine und angewandte Mathematik},\n  volume = {187},\n  pages = {56--67},\n  year = {1950}\n}'
+        authors: 'H. Kneser',
+        year: '1950',
+        title: 'Reelle analytische Lösungen der Gleichung φ(φ(x)) = e^x und verwandter Funktionalgleichungen',
+        venue: 'Journal für die reine und angewandte Mathematik, Vol. 187, pp. 56–67',
+        ch: 'Ch. 2, Ch. 6, Ch. 7',
+        note: '複素解析接続とリーマン写像定理により、一意な実解析的テトレーションおよび超対数を構成した古典論文。',
+        bib: '@article{kneser1950,\n  author = {Kneser, Hellmuth},\n  title = {Reelle analytische Losungen der Gleichung phi(phi(x)) = e^x und verwandter Funktionalgleichungen},\n  journal = {Journal fur die reine und angewandte Mathematik},\n  volume = {187},\n  pages = {56--67},\n  year = {1950}\n}'
       },
       {
         key: 'kuczma1990',
-        citation: 'M. Kuczma, B. Choczewski, and R. Ger, <em>Iterative Functional Equations</em>, Encyclopedia of Mathematics and its Applications, vol. 32, Cambridge University Press, 1990.',
-        note: 'アーベル方程式、シュレーダー方程式、ケーニヒス線形化など反復関数方程式論の標準的総合書。',
-        bib: '@book{kuczma1990,\n  author = {Kuczma, Marek and Choczewski, Bogdan and Ger, Roman},\n  title = {Iterative Functional Equations},\n  publisher = {Cambridge University Press},\n  year = {1990}\n}'
+        authors: 'M. Kuczma, B. Choczewski, and R. Ger',
+        year: '1990',
+        title: 'Iterative Functional Equations',
+        venue: 'Encyclopedia of Mathematics and its Applications, Vol. 32, Cambridge University Press',
+        ch: 'Ch. 2, Ch. 4, Ch. 6',
+        note: 'アーベル方程式・シュレーダー方程式・ケーニヒス線形化に関する関数方程式論の標準専門書。',
+        bib: '@book{kuczma1990,\n  author = {Kuczma, Marek and Choczewski, Bogdan and Ger, Roman},\n  title = {Iterative Functional Equations},\n  series = {Encyclopedia of Mathematics and its Applications},\n  volume = {32},\n  publisher = {Cambridge University Press},\n  year = {1990}\n}'
       },
       {
         key: 'robbins2005',
-        citation: 'A. Robbins, "Solving for the Analytic Piecewise Extension of Tetration and the Super-logarithm," Preprint, 2005.',
-        note: 'Carleman 行列の有限次元打ち切り連立一次方程式による超対数の多項式近似（第7.2節・Lab 1 の基礎）。',
+        authors: 'A. Robbins',
+        year: '2005',
+        title: 'Solving for the Analytic Piecewise Extension of Tetration and the Super-logarithm',
+        venue: 'Preprint (Carleman Matrix Linearization Method)',
+        ch: 'Ch. 7, Lab 1',
+        note: 'Carleman 行列の有限次元打ち切り連立一次方程式によって超対数 $\\mathrm{slog}_\\alpha$ の多項式展開を数値構成する手法。',
         bib: '@unpublished{robbins2005,\n  author = {Robbins, Andrew},\n  title = {Solving for the Analytic Piecewise Extension of Tetration and the Super-logarithm},\n  year = {2005}\n}'
       },
       {
         key: 'milnor2006',
-        citation: 'J. Milnor, <em>Dynamics in One Complex Variable</em>, 3rd ed., Annals of Mathematics Studies, vol. 160, Princeton University Press, 2006.',
-        note: '双曲型吸引・反発不動点、ケーニヒス線形化座標、および複素力学系における局所標準形の基礎理論。',
+        authors: 'J. Milnor',
+        year: '2006',
+        title: 'Dynamics in One Complex Variable (3rd ed.)',
+        venue: 'Annals of Mathematics Studies, Vol. 160, Princeton University Press',
+        ch: 'Ch. 4, Ch. 6',
+        note: '双曲型吸引不動点、ケーニヒス線形化、Denjoy–Wolff 定理および複素力学系の幾何学に関する基礎文献。',
         bib: '@book{milnor2006,\n  author = {Milnor, John},\n  title = {Dynamics in One Complex Variable},\n  edition = {3rd},\n  publisher = {Princeton University Press},\n  year = {2006}\n}'
       },
       {
         key: 'walker1991',
-        citation: 'P. L. Walker, "Infinitely Differentiable Generalized Logarithmic and Exponential Functions," <em>Mathematics of Computation</em>, vol. 57, no. 196, pp. 723–733, 1991.',
-        note: '無限階微分可能な一般化対数・指数関数（実解析的テトレーション）の解析的構成と数値評価。',
+        authors: 'P. L. Walker',
+        year: '1991',
+        title: 'Infinitely Differentiable Generalized Logarithmic and Exponential Functions',
+        venue: 'Mathematics of Computation, Vol. 57, No. 196, pp. 723–733',
+        ch: 'Ch. 4, Ch. 7',
+        note: '無限階微分可能な一般化対数・指数関数の構成と数値的評価を論じた論文。',
         bib: '@article{walker1991,\n  author = {Walker, Peter L.},\n  title = {Infinitely Differentiable Generalized Logarithmic and Exponential Functions},\n  journal = {Mathematics of Computation},\n  volume = {57},\n  number = {196},\n  pages = {723--733},\n  year = {1991}\n}'
       },
       {
         key: 'kouznetsov2009',
-        citation: 'D. Kouznetsov, "Solution of F(z+1) = exp(F(z)) in Complex z-Plane," <em>Mathematics of Computation</em>, vol. 78, no. 267, pp. 1647–1670, 2009.',
-        note: 'コーシー積分表示を用いた複素テトレーションの高精度数値計算と特異点構造の解析。',
-        bib: '@article{kouznetsov2009,\n  author = {Kouznetsov, Dmitrii},\n  title = {Solution of $F(z+1) = \\exp(F(z))$ in Complex $z$-Plane},\n  journal = {Mathematics of Computation},\n  volume = {78},\n  number = {267},\n  pages = {1647--1670},\n  year = {2009}\n}'
+        authors: 'D. Kouznetsov',
+        year: '2009',
+        title: 'Solution of F(z+1) = exp(F(z)) in Complex z-Plane',
+        venue: 'Mathematics of Computation, Vol. 78, No. 267, pp. 1647–1670',
+        ch: 'Ch. 6, Ch. 7',
+        note: 'コーシー積分表示を用いた複素平面上のテトレーション高精度評価および漸近解析。',
+        bib: '@article{kouznetsov2009,\n  author = {Kouznetsov, Dmitrii},\n  title = {Solution of F(z+1) = exp(F(z)) in Complex z-Plane},\n  journal = {Mathematics of Computation},\n  volume = {78},\n  number = {267},\n  pages = {1647--1670},\n  year = {2009}\n}'
       }
     ];
 
-    function renderReferences() {
-      const list = document.getElementById('refs-list');
-      if (!list) return;
-      list.innerHTML = REFS_DATA.map((r, i) => `
-        <div class="paper-card no-katex">
-          <div class="flex flex-wrap justify-between items-start gap-2 mb-1">
-            <span class="font-mono-ui text-xs text-[#76797f]">[${i + 1}] ${r.key}</span>
-            <button type="button" class="ui-btn ui-btn-sm" onclick="copyText(REFS_DATA[${i}].bib, 'BibTeX copied')">BibTeX</button>
+    function renderRefs() {
+      const el = document.getElementById('refs-list');
+      if (!el) return;
+      el.innerHTML = ACADEMIC_REFS.map((r, idx) => `
+        <div class="paper-card">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
+            <span class="font-mono-ui text-xs text-[#475569]">[${idx + 1}] ${escapeHtml(r.authors)} (${escapeHtml(r.year)}) — ${escapeHtml(r.ch)}</span>
+            <button type="button" class="ui-btn ui-btn-sm" onclick="copyRefBib(${idx})">BibTeX</button>
           </div>
-          <p class="m-0 mb-1.5 text-sm leading-relaxed">${r.citation}</p>
-          <p class="m-0 text-xs text-[#4b4f56]">${r.note}</p>
+          <h4 class="font-bold text-sm sm:text-base m-0 mb-0.5 text-[#1a1d21]">${escapeHtml(r.title)}</h4>
+          <div class="text-xs italic text-[#76797f] mb-1.5">${escapeHtml(r.venue)}</div>
+          <p class="text-xs sm:text-sm text-[#4b4f56] m-0">${r.note}</p>
         </div>
       `).join('');
     }
 
+    function copyRefBib(idx) {
+      const ref = ACADEMIC_REFS[idx];
+      if (ref) copyText(ref.bib, `BibTeX copied (${ref.key})`);
+    }
+
     function copyAllBibtex() {
-      const all = REFS_DATA.map(r => r.bib).join('\n\n');
-      copyText(all, 'All BibTeX entries copied');
+      copyText(ACADEMIC_REFS.map(r => r.bib).join('\n\n'), 'All BibTeX entries copied');
     }
 
     // =========================================================================
-    // 9. GITHUB API DIRECT EDIT STUDIO (HARDENED)
+    // 9. GITHUB API DIRECT EDIT STUDIO (HARDENED SESSION AUTH & 2-CLICK PUSH)
     // =========================================================================
-    let _publishArmed = false;
-
-    function getActivePat() {
-      if (_sessionPat) return _sessionPat;
-      try {
-        const s = sessionStorage.getItem(PAT_SESSION_KEY) || '';
-        if (s) _sessionPat = s.trim();
-      } catch (e) {}
-      return _sessionPat;
-    }
-
-    function setActivePat(val) {
-      _sessionPat = String(val || '').trim();
-      try {
-        if (_sessionPat) sessionStorage.setItem(PAT_SESSION_KEY, _sessionPat);
-        else sessionStorage.removeItem(PAT_SESSION_KEY);
-      } catch (e) {}
-      try { localStorage.removeItem('hc_gh_pat'); } catch (e) {}
-    }
-
-    function clearPatAndLock() {
-      setActivePat('');
-      isGhOwnerVerified = false;
-      _publishArmed = false;
-      const patEl = document.getElementById('pat-input');
-      if (patEl) patEl.value = '';
-      const status = document.getElementById('pat-status');
-      if (status) status.textContent = 'トークンを消去し、秘匿タブをロックしました。';
-      const pubBtn = document.getElementById('btn-publish-b');
-      if (pubBtn) pubBtn.textContent = 'Overwrite & Publish Full HTML';
-      syncMathlogVisibility();
-      showToast('Token cleared & locked');
-    }
-
     function openStudio() {
+      const drawer = document.getElementById('studio-drawer');
+      if (drawer) drawer.classList.add('open');
       loadGhMeta();
+      const patInput = document.getElementById('pat-input');
+      if (patInput) patInput.value = _sessionPat;
       syncMathlogVisibility();
-      document.getElementById('studio-drawer').classList.add('open');
     }
 
     function closeStudio() {
-      _publishArmed = false;
-      const pubBtn = document.getElementById('btn-publish-b');
-      if (pubBtn) pubBtn.textContent = 'Overwrite & Publish Full HTML';
-      document.getElementById('studio-drawer').classList.remove('open');
-    }
-
-    function saveGhMeta() {
-      try {
-        const cfg = sanitizeGhConfig(
-          document.getElementById('gh-owner').value,
-          document.getElementById('gh-repo').value,
-          document.getElementById('gh-branch').value,
-          document.getElementById('gh-path').value
-        );
-        localStorage.setItem('hc_gh_meta', JSON.stringify({
-          owner: cfg.owner,
-          repo: cfg.repo,
-          branch: cfg.branch,
-          path: cfg.path
-        }));
-      } catch (e) {
-        // Ignore invalid intermediate typing until valid
-      }
+      const drawer = document.getElementById('studio-drawer');
+      if (drawer) drawer.classList.remove('open');
     }
 
     function loadGhMeta() {
       try {
         const meta = JSON.parse(localStorage.getItem('hc_gh_meta') || '{}');
-        const cfg = sanitizeGhConfig(
-          (meta && meta.owner) || CANONICAL_OWNER,
-          (meta && meta.repo) || CANONICAL_REPO,
-          (meta && meta.branch) || 'main',
-          (meta && meta.path) || 'index.html'
-        );
-        document.getElementById('gh-owner').value = cfg.owner;
-        document.getElementById('gh-repo').value = cfg.repo;
-        document.getElementById('gh-branch').value = cfg.branch;
-        document.getElementById('gh-path').value = cfg.path;
-      } catch (e) {
-        document.getElementById('gh-owner').value = CANONICAL_OWNER;
-        document.getElementById('gh-repo').value = CANONICAL_REPO;
-        document.getElementById('gh-branch').value = 'main';
-        document.getElementById('gh-path').value = 'index.html';
+        if (meta.owner) document.getElementById('gh-owner').value = meta.owner;
+        if (meta.repo) document.getElementById('gh-repo').value = meta.repo;
+        if (meta.branch) document.getElementById('gh-branch').value = meta.branch;
+        if (meta.path) document.getElementById('gh-path').value = meta.path;
+      } catch (err) {
+        console.error('Failed to load GitHub meta:', err);
       }
-      const patEl = document.getElementById('pat-input');
-      if (patEl) patEl.value = getActivePat();
+    }
+
+    function saveGhMeta() {
+      const meta = {
+        owner: (document.getElementById('gh-owner')?.value || CANONICAL_OWNER).trim(),
+        repo: (document.getElementById('gh-repo')?.value || CANONICAL_REPO).trim(),
+        branch: (document.getElementById('gh-branch')?.value || 'main').trim(),
+        path: (document.getElementById('gh-path')?.value || 'index.html').trim()
+      };
+      localStorage.setItem('hc_gh_meta', JSON.stringify(meta));
     }
 
     function onPatChange(val) {
-      const trimmed = String(val || '').trim();
-      isGhOwnerVerified = false;
-      setActivePat(trimmed);
-      const status = document.getElementById('pat-status');
-      if (status) {
-        status.textContent = trimmed
-          ? 'トークン入力済み（セッション限定）。「Test」で権限認証すると秘匿タブが解放されます。'
-          : '';
+      _sessionPat = String(val || '').trim();
+      if (_sessionPat) {
+        sessionStorage.setItem(PAT_SESSION_KEY, _sessionPat);
+      } else {
+        sessionStorage.removeItem(PAT_SESSION_KEY);
       }
-      syncMathlogVisibility();
+      if (isGhOwnerVerified) {
+        isGhOwnerVerified = false;
+        syncMathlogVisibility();
+      }
     }
 
-    async function testGitHubConnection(silent = false) {
-      const status = document.getElementById('pat-status');
-      const pat = getActivePat();
-      if (!pat) {
-        isGhOwnerVerified = false;
-        syncMathlogVisibility();
-        if (!silent && status) status.textContent = 'Error: Token is empty.';
-        return;
-      }
+    function clearPatAndLock() {
+      _sessionPat = '';
+      isGhOwnerVerified = false;
+      sessionStorage.removeItem(PAT_SESSION_KEY);
+      localStorage.removeItem('hc_gh_pat');
+      const patInput = document.getElementById('pat-input');
+      if (patInput) patInput.value = '';
+      const patStatus = document.getElementById('pat-status');
+      if (patStatus) patStatus.textContent = 'トークンを消去し、秘匿タブをロックしました。';
+      syncMathlogVisibility();
+      showToast('Token cleared & locked');
+    }
 
-      let cfg;
-      try {
-        cfg = sanitizeGhConfig(
-          document.getElementById('gh-owner').value,
-          document.getElementById('gh-repo').value,
-          document.getElementById('gh-branch').value,
-          document.getElementById('gh-path').value
-        );
-      } catch (err) {
-        isGhOwnerVerified = false;
-        syncMathlogVisibility();
-        if (!silent && status) status.textContent = `Validation error: ${err.message}`;
-        return;
-      }
-
-      if (!silent && status) status.textContent = `Verifying permissions for ${cfg.owner}/${cfg.repo}...`;
+    async function verifyCanonicalOwner(pat) {
+      if (!pat) return { ok: false, reason: 'Token is empty' };
       const headers = {
         'Authorization': `Bearer ${pat}`,
         'Accept': 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28'
       };
+      const [userRes, repoRes] = await Promise.all([
+        fetch('https://api.github.com/user', { headers }),
+        fetch(`https://api.github.com/repos/${encodeURIComponent(CANONICAL_OWNER)}/${encodeURIComponent(CANONICAL_REPO)}`, { headers })
+      ]);
+      if (!userRes.ok) return { ok: false, reason: `Auth HTTP ${userRes.status}` };
+      if (!repoRes.ok) return { ok: false, reason: `Repo HTTP ${repoRes.status}` };
+      const user = await userRes.json();
+      const repo = await repoRes.json();
+      const canPush = Boolean(repo.permissions && repo.permissions.push);
+      return { ok: canPush, login: user.login || 'unknown', fullName: repo.full_name || `${CANONICAL_OWNER}/${CANONICAL_REPO}`, canPush };
+    }
 
-      try {
-        const userRes = await fetch('https://api.github.com/user', { headers });
-        if (!userRes.ok) throw new Error(`Auth failed (HTTP ${userRes.status})`);
-        const userData = await userRes.json();
-        const authedLogin = userData && typeof userData.login === 'string' ? userData.login : '';
-
-        const repoRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, { headers });
-        if (!repoRes.ok) throw new Error(`Repo check failed (HTTP ${repoRes.status})`);
-        const repoData = await repoRes.json();
-        const pushOk = Boolean(repoData.permissions && repoData.permissions.push);
-
-        const canonicalFull = `${CANONICAL_OWNER}/${CANONICAL_REPO}`.toLowerCase();
-        const isCanonicalRepo = String(repoData.full_name || '').toLowerCase() === canonicalFull;
-        let canonicalPushOk = isCanonicalRepo && pushOk;
-
-        if (!isCanonicalRepo) {
-          const pinRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(CANONICAL_OWNER)}/${encodeURIComponent(CANONICAL_REPO)}`, { headers });
-          if (pinRes.ok) {
-            const pinData = await pinRes.json();
-            canonicalPushOk = Boolean(pinData.permissions && pinData.permissions.push);
-          }
-        }
-
-        isGhOwnerVerified = Boolean(authedLogin && canonicalPushOk);
+    async function testGitHubConnection(silent) {
+      const statusEl = document.getElementById('pat-status');
+      const pat = _sessionPat;
+      if (!pat) {
+        isGhOwnerVerified = false;
         syncMathlogVisibility();
-
-        if (status) {
-          status.textContent = isGhOwnerVerified
-            ? `Authenticated (@${authedLogin}): ${repoData.full_name} (Push: ${pushOk ? 'OK' : 'Read-only'} / 秘匿タブ解放)`
-            : `Connected (@${authedLogin || 'unknown'}): ${repoData.full_name} (${CANONICAL_OWNER}/${CANONICAL_REPO} のPush権限なし・秘匿タブはロック維持)`;
+        if (!silent && statusEl) statusEl.textContent = 'Error: GitHub Token が未入力です。';
+        return;
+      }
+      if (!silent && statusEl) statusEl.textContent = 'GitHub API で権限を検証中...';
+      try {
+        const res = await verifyCanonicalOwner(pat);
+        if (res.ok) {
+          isGhOwnerVerified = true;
+          syncMathlogVisibility();
+          if (statusEl) statusEl.textContent = `Verified: ${res.login} → ${res.fullName} (Push権限: OK / 秘匿タブ解放済)`;
+          if (!silent) showToast('GitHub Owner Verified');
+        } else {
+          isGhOwnerVerified = false;
+          syncMathlogVisibility();
+          if (!silent && statusEl) statusEl.textContent = `拒否: ${res.reason || 'Push権限がありません'}`;
         }
-        if (!silent && isGhOwnerVerified) showToast('GitHub認証OK：秘匿タブを解放しました');
       } catch (err) {
         isGhOwnerVerified = false;
         syncMathlogVisibility();
-        if (!silent && status) status.textContent = `Connection failed: ${err.message}`;
+        if (!silent && statusEl) statusEl.textContent = `通信エラー: ${err.message}`;
       }
     }
 
     async function loadCurrentHtmlIntoModeB() {
-      const log = document.getElementById('studio-log');
-      const pat = getActivePat();
+      const logEl = document.getElementById('studio-log');
+      const pat = _sessionPat;
       if (!pat) {
-        if (log) log.textContent = 'Error: 先にトークンを入力して認証してください（DOM改変防止のためGitHubから元HTMLを取得します）。';
+        if (logEl) logEl.textContent = 'Error: 先に GitHub Token を入力してください。';
         return;
       }
-      let cfg;
       try {
-        cfg = sanitizeGhConfig(
+        const cfg = sanitizeGhConfig(
           document.getElementById('gh-owner').value,
           document.getElementById('gh-repo').value,
           document.getElementById('gh-branch').value,
           document.getElementById('gh-path').value
         );
-      } catch (err) {
-        if (log) log.textContent = `Validation error: ${err.message}`;
-        return;
-      }
-
-      if (log) log.textContent = `Fetching clean ${cfg.path} from ${cfg.owner}/${cfg.repo}@${cfg.branch}...`;
-      try {
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.encodedPath}?ref=${encodeURIComponent(cfg.branch)}`;
-        const res = await fetch(apiUrl, {
+        if (logEl) logEl.textContent = `GitHub から ${cfg.owner}/${cfg.repo}/${cfg.path} を取得中...`;
+        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.encodedPath}?ref=${encodeURIComponent(cfg.branch)}`;
+        const res = await fetch(url, {
           headers: {
             'Authorization': `Bearer ${pat}`,
             'Accept': 'application/vnd.github+json',
@@ -3212,64 +3916,62 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
           }
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (!data || typeof data.content !== 'string') throw new Error('File content unavailable.');
-        document.getElementById('full-src').value = base64ToUtf8(data.content);
-        if (log) log.textContent = `Loaded clean source (${cfg.path}, SHA: ${String(data.sha || '').slice(0, 7)}).`;
+        const fileObj = await res.json();
+        document.getElementById('full-src').value = base64ToUtf8(fileObj.content || '');
+        if (logEl) logEl.textContent = `元のクリーンな ${cfg.path} を読み込みました。`;
         showToast('Loaded clean HTML from GitHub');
       } catch (err) {
-        if (log) log.textContent = `Fetch failed: ${err.message}`;
+        if (logEl) logEl.textContent = `取得失敗: ${err.message}`;
       }
     }
 
+    let _publishArmed = false;
+    let _publishArmTimer = null;
+
     async function publishModeB() {
-      const log = document.getElementById('studio-log');
-      const pubBtn = document.getElementById('btn-publish-b');
-      const pat = getActivePat();
-      const msg = document.getElementById('full-msg').value.trim() || 'Update index.html';
-      const src = document.getElementById('full-src').value.trim();
+      const logEl = document.getElementById('studio-log');
+      const btn = document.getElementById('btn-publish-b');
+      const pat = _sessionPat;
+      const newHtml = (document.getElementById('full-src').value || '').trim();
+      const msg = (document.getElementById('full-msg').value || 'Update index.html via Direct Edit Studio').trim();
 
-      if (!pat) { log.textContent = 'Error: GitHub token is not set.'; return; }
-
-      let cfg;
-      try {
-        cfg = sanitizeGhConfig(
-          document.getElementById('gh-owner').value,
-          document.getElementById('gh-repo').value,
-          document.getElementById('gh-branch').value,
-          document.getElementById('gh-path').value
-        );
-      } catch (err) {
-        log.textContent = `Validation error: ${err.message}`;
+      if (!pat) {
+        if (logEl) logEl.textContent = 'Error: GitHub Token が未入力です。';
         return;
       }
-
-      if (!src || !src.includes('<!DOCTYPE html>') || !src.includes('</html>')) {
-        log.textContent = 'Error: Complete HTML starting with <!DOCTYPE html> and ending with </html> is required.';
+      if (!newHtml.includes('<!DOCTYPE html>') || !newHtml.includes('</html>')) {
+        if (logEl) logEl.textContent = 'Error: 完全な HTML (<!DOCTYPE html> ... </html>) を貼り付けてください。';
         return;
       }
-      if (containsSecretToken(src)) {
-        log.textContent = 'Blocked: HTMLソース内にGitHubトークンと思われる文字列が含まれているため公開を中止しました。';
-        showToast('Blocked: Secret token detected');
+      if (containsSecretToken(newHtml)) {
+        if (logEl) logEl.textContent = 'BLOCKED: HTML 内に GitHub トークン文字列が検出されたため公開を中止しました。';
+        showToast('Secret token detected — publish blocked');
         return;
       }
 
       if (!_publishArmed) {
         _publishArmed = true;
-        if (pubBtn) pubBtn.textContent = 'もう一度クリックで上書き公開を確定';
-        log.textContent = `Confirm: ${cfg.owner}/${cfg.repo} (${cfg.branch}) の ${cfg.path} を上書きします。`;
-        clearTimeout(window._pubArmTimer);
-        window._pubArmTimer = setTimeout(() => {
+        if (btn) btn.textContent = '本当に上書き公開？（もう一度クリックで確定）';
+        if (logEl) logEl.textContent = '誤操作防止：5秒以内にもう一度押すと GitHub へコミットします。';
+        clearTimeout(_publishArmTimer);
+        _publishArmTimer = setTimeout(() => {
           _publishArmed = false;
-          if (pubBtn) pubBtn.textContent = 'Overwrite & Publish Full HTML';
+          if (btn) btn.textContent = 'Overwrite & Publish Full HTML';
         }, 5000);
         return;
       }
-      _publishArmed = false;
-      if (pubBtn) pubBtn.textContent = 'Overwrite & Publish Full HTML';
 
-      log.textContent = 'Fetching current file SHA...';
+      _publishArmed = false;
+      clearTimeout(_publishArmTimer);
+      if (btn) btn.textContent = 'Overwrite & Publish Full HTML';
+
       try {
+        const cfg = sanitizeGhConfig(
+          document.getElementById('gh-owner').value,
+          document.getElementById('gh-repo').value,
+          document.getElementById('gh-branch').value,
+          document.getElementById('gh-path').value
+        );
         const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.encodedPath}`;
         const headers = {
           'Authorization': `Bearer ${pat}`,
@@ -3277,92 +3979,97 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
           'X-GitHub-Api-Version': '2022-11-28',
           'Content-Type': 'application/json'
         };
+
+        if (logEl) logEl.textContent = '現在の SHA を取得中...';
         const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
         const sha = getRes.ok ? (await getRes.json()).sha : undefined;
 
-        log.textContent = 'Uploading full HTML...';
+        if (logEl) logEl.textContent = `コミット送信中 (${cfg.owner}/${cfg.repo}@${cfg.branch})...`;
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
           headers,
           body: JSON.stringify({
             message: msg,
-            content: utf8ToBase64(src),
+            content: utf8ToBase64(newHtml),
             sha,
             branch: cfg.branch
           })
         });
         if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
-        log.textContent = 'Published! GitHub Pages will refresh within ~1 minute.';
-        showToast('Published to GitHub');
+        if (logEl) logEl.textContent = 'コミット完了！約1分で GitHub Pages に反映されます。';
+        showToast('Published to GitHub Pages');
       } catch (err) {
-        log.textContent = `Publish failed: ${err.message}`;
+        if (logEl) logEl.textContent = `公開失敗: ${err.message}`;
       }
     }
 
     // =========================================================================
-    // 10. INITIALIZATION, RESIZE & TOC SCROLL SPY
+    // 10. INITIALIZATION, HASH ROUTING, RESIZE & SCROLL SPY
     // =========================================================================
-    function updateTocActive() {
-      const chapters = document.querySelectorAll('#paper-article section.chapter');
-      const links = document.querySelectorAll('#toc-list a');
-      if (!chapters.length || !links.length) return;
-      let currentId = chapters[0].id;
-      chapters.forEach(sec => {
-        if (sec.getBoundingClientRect().top <= 160) currentId = sec.id;
-      });
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + currentId));
-    }
+    window.addEventListener('load', () => {
+      // Purge any legacy persistent PAT from localStorage
+      localStorage.removeItem('hc_gh_pat');
 
-    window.addEventListener('DOMContentLoaded', () => {
-      try { localStorage.removeItem('hc_gh_pat'); } catch (e) {}
-
-      renderGlossary();
-      renderTasks();
-      renderReferences();
-      loadGhMeta();
-
+      // Restore language preference
       const savedLang = localStorage.getItem('hc_lang') === 'en' ? 'en' : 'jp';
       setLang(savedLang);
-      syncMathlogVisibility();
 
-      const hashTab = window.location.hash.replace('#', '');
-      switchTab(hashTab || 'intro');
+      // Load GitHub metadata & session PAT
+      loadGhMeta();
+      _sessionPat = (sessionStorage.getItem(PAT_SESSION_KEY) || '').trim();
+      syncMathlogVisibility();
+      if (_sessionPat) {
+        testGitHubConnection(true);
+      }
+
+      // Render dynamic public sections BEFORE invoking KaTeX
+      renderGlossary();
+      renderTasks();
+      renderRefs();
       ensureKaTeX();
 
-      if (getActivePat()) {
-        testGitHubConnection(true);
+      // Route initial hash (strictly blocking #mathlog while locked)
+      const initialHash = (window.location.hash || '').replace('#', '').trim();
+      if (PUBLIC_TABS.includes(initialHash)) {
+        switchTab(initialHash);
+      } else {
+        switchTab('intro');
       }
     });
 
     window.addEventListener('hashchange', () => {
-      const hashTab = window.location.hash.replace('#', '');
-      if (hashTab) switchTab(hashTab);
-    });
-
-    window.addEventListener('load', () => {
-      ensureKaTeX();
-      if (document.getElementById('tab-sim').classList.contains('active')) {
-        drawLab1();
-        drawLab2();
-        drawLab3();
+      const h = (window.location.hash || '').replace('#', '').trim();
+      if (h === 'mathlog' && !isMathlogUnlocked()) {
+        switchTab('intro');
+      } else if (PUBLIC_TABS.includes(h) || (h === 'mathlog' && isMathlogUnlocked())) {
+        switchTab(h);
       }
     });
 
+    let _resizeTimer = null;
     window.addEventListener('resize', () => {
-      clearTimeout(window._resizeTimer);
-      window._resizeTimer = setTimeout(() => {
-        if (document.getElementById('tab-sim').classList.contains('active')) {
+      clearTimeout(_resizeTimer);
+      _resizeTimer = setTimeout(() => {
+        const simPanel = document.getElementById('tab-sim');
+        if (simPanel && simPanel.classList.contains('active')) {
           drawLab1();
           drawLab2();
           drawLab3();
         }
-      }, 100);
+      }, 120);
     });
 
     window.addEventListener('scroll', () => {
-      if (document.getElementById('tab-paper').classList.contains('active')) {
-        updateTocActive();
-      }
+      const paperPanel = document.getElementById('tab-paper');
+      if (!paperPanel || !paperPanel.classList.contains('active')) return;
+      const chapters = document.querySelectorAll('#paper-article section.chapter');
+      let currentId = 'ch-1';
+      chapters.forEach(sec => {
+        if (sec.getBoundingClientRect().top <= 165) currentId = sec.id;
+      });
+      document.querySelectorAll('#toc-list a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+      });
     }, { passive: true });
   </script>
 </body>
