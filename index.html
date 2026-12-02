@@ -166,6 +166,7 @@
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
+    .locked-hidden { display: none !important; }
 
     .ui-btn {
       appearance: none;
@@ -558,7 +559,7 @@
         <button type="button" class="nav-tab" data-tab="changelog" onclick="switchTab('changelog')">
           <span class="lang-jp">更新履歴</span><span class="lang-en">Revision History</span>
         </button>
-        <button type="button" class="nav-tab private-tab" id="tab-btn-mathlog" data-tab="mathlog" style="display:none;" onclick="switchTab('mathlog')">
+        <button type="button" class="nav-tab private-tab locked-hidden" id="tab-btn-mathlog" data-tab="mathlog" style="display:none;" onclick="switchTab('mathlog')">
           <span class="lang-jp">Mathlog [秘匿]</span><span class="lang-en">Mathlog [Private]</span>
         </button>
       </nav>
@@ -1659,7 +1660,7 @@
       <!-- =================================================================== -->
       <!-- TAB 8 (HIDDEN PRIVATE): Mathlog [秘匿] (OUTSIDE #public-content)    -->
       <!-- =================================================================== -->
-      <section id="tab-mathlog" class="tab-panel no-katex">
+      <section id="tab-mathlog" class="tab-panel no-katex locked-hidden">
         <h2 class="sec-head">
           <span class="lang-jp">Mathlog 投稿ワークスペース（秘匿・ローカル専用）</span>
           <span class="lang-en">Mathlog Workspace (Private / Local-Only)</span>
@@ -1741,21 +1742,22 @@
               <input type="text" id="gh-branch" value="main" class="w-full px-2.5 py-1.5 border border-[#c4bfb2] rounded bg-white text-sm" oninput="saveGhMeta()">
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1" for="gh-path">Path</label>
+              <label class="block text-xs font-semibold mb-1" for="gh-path">File Path</label>
               <input type="text" id="gh-path" value="index.html" class="w-full px-2.5 py-1.5 border border-[#c4bfb2] rounded bg-white text-sm" oninput="saveGhMeta()">
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold mb-1" for="pat-input">GitHub Personal Access Token (localStorage only)</label>
+            <label class="block text-xs font-semibold mb-1" for="pat-input">GitHub Personal Access Token (Session Only / タブ終了で自動消去)</label>
             <div class="flex flex-wrap gap-2">
-              <input type="password" id="pat-input" placeholder="github_pat_..." class="flex-1 min-w-[200px] px-2.5 py-1.5 border border-[#c4bfb2] rounded bg-white text-sm" oninput="onPatChange(this.value)">
+              <input type="password" id="pat-input" autocomplete="off" spellcheck="false" placeholder="github_pat_..." class="flex-1 min-w-[200px] px-2.5 py-1.5 border border-[#c4bfb2] rounded bg-white text-sm" oninput="onPatChange(this.value)">
               <button type="button" class="ui-btn ui-btn-navy" onclick="testGitHubConnection()">Test</button>
+              <button type="button" class="ui-btn" onclick="clearPatAndLock()">消去・ロック</button>
             </div>
             <div id="pat-status" class="font-mono-ui text-xs mt-1.5 text-[#4b4f56]"></div>
           </div>
 
-          <div class="pt-3 border-t border-dashed border-[#c4bfb2] flex items-center gap-2">
+          <div id="mathlog-unlock-row" class="pt-3 border-t border-dashed border-[#c4bfb2] items-center gap-2" style="display:none;">
             <input type="checkbox" id="chk-mathlog-unlock" class="w-4 h-4 cursor-pointer" onchange="setMathlogUnlock(this.checked)">
             <label for="chk-mathlog-unlock" class="text-xs font-semibold cursor-pointer">秘匿Mathlogワークスペースを表示する / Show Private Mathlog</label>
           </div>
@@ -1772,8 +1774,8 @@
             <textarea id="full-src" class="raw-editor no-katex" rows="12" placeholder="<!DOCTYPE html>..."></textarea>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" class="ui-btn ui-btn-burgundy" onclick="publishModeB()">Overwrite &amp; Publish Full HTML</button>
-            <button type="button" class="ui-btn" onclick="loadCurrentHtmlIntoModeB()">Load Current DOM</button>
+            <button type="button" id="btn-publish-b" class="ui-btn ui-btn-burgundy" onclick="publishModeB()">Overwrite &amp; Publish Full HTML</button>
+            <button type="button" class="ui-btn" onclick="loadCurrentHtmlIntoModeB()">GitHubから元HTMLを取得</button>
           </div>
           <div id="studio-log" class="font-mono-ui text-xs text-[#1f3a5f]"></div>
         </div>
@@ -1972,27 +1974,99 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
 
   <script>
     // =========================================================================
-    // 1. UTILITIES: TOAST, CLIPBOARD (execCommand), UTF-8 SAFE BASE64
+    // 1. CORE UTILITIES (TOAST, CLIPBOARD, BIBTEX, UTF-8 BASE64, SANITIZERS)
     // =========================================================================
+    const CANONICAL_OWNER = 'vrnz496';
+    const CANONICAL_REPO = '-';
+    const PAT_SESSION_KEY = 'hc_gh_pat_session';
+    let _sessionPat = '';
+
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
-    function copyText(text, label) {
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function clampNum(val, min, max, fallback) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function containsSecretToken(text) {
+      if (typeof text !== 'string') return false;
+      return /(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})/.test(text);
+    }
+
+    function sanitizeGhConfig(rawOwner, rawRepo, rawBranch, rawPath) {
+      const owner = String(rawOwner || '').trim();
+      const repo = String(rawRepo || '').trim();
+      const branch = String(rawBranch || '').trim();
+      const path = String(rawPath || '').trim();
+
+      if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(owner)) {
+        throw new Error('Invalid repository owner format.');
+      }
+      if (!/^[A-Za-z0-9._-]{1,100}$/.test(repo) || repo === '.' || repo === '..') {
+        throw new Error('Invalid repository name format.');
+      }
+      if (!/^[A-Za-z0-9._/-]{1,120}$/.test(branch) || branch.includes('..') || branch.startsWith('/') || branch.endsWith('/')) {
+        throw new Error('Invalid branch name format.');
+      }
+      if (!path || path.startsWith('/') || path.endsWith('/') || path.includes('\\') || path.includes('..') || /[?#%]/.test(path)) {
+        throw new Error('Invalid file path format.');
+      }
+      const segments = path.split('/');
+      if (segments.some(seg => !seg || seg === '.' || seg === '..' || !/^[A-Za-z0-9._-]+$/.test(seg))) {
+        throw new Error('Unsafe path segment detected.');
+      }
+      const encodedPath = segments.map(encodeURIComponent).join('/');
+      return { owner, repo, branch, path, encodedPath };
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = String(b64 || '').replace(/\s+/g, '');
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function copyText(text, msg) {
       const ta = document.createElement('textarea');
-      ta.value = text;
+      ta.value = String(text == null ? '' : text);
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
+      ta.style.pointerEvents = 'none';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(label || 'Copied to clipboard');
-      } catch (e) {
+        showToast(msg || 'Copied to clipboard');
+      } catch (err) {
         showToast('Copy failed');
       }
       document.body.removeChild(ta);
@@ -2000,56 +2074,51 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
 
     function copyFromEl(id) {
       const el = document.getElementById(id);
-      if (el) copyText(el.value, 'Copied');
+      if (!el) return;
+      const val = ('value' in el) ? el.value : el.textContent;
+      copyText(val, 'Copied to clipboard');
     }
 
     function copyPortalBibtex() {
-      const bib = `@techreport{hypercalculus2026,\n  title = {Construction of Generalized Calculus on Hyper-Operations: Generator-Conjugate Derivatives, Naive Difference Quotient Divergence, Infinite Parity Alternation, and Connection Hierarchy Theory},\n  type = {Working Paper v1.1},\n  year = {2026},\n  month = dec,\n  url = {https://vrnz496.github.io/-/}\n}`;
-      copyText(bib, 'Working Paper BibTeX copied');
-    }
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i += 0x8000) {
-        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-      }
-      return btoa(bin);
+      const bib = `@misc{frontier_hyper_calculus_v1_1,\n  title = {Construction of Generalized Calculus on Hyper-Operations (Working Paper v1.1)},\n  year = {2026},\n  url = {https://vrnz496.github.io/-/},\n  note = {Unified Hyper-Generators, Naive Quotient Divergence, Infinite Parity Alternation, and Flat Connection 1-Forms}\n}`;
+      copyText(bib, 'Portal BibTeX copied');
     }
 
     // =========================================================================
-    // 2. KATEX RENDERING (STRICTLY #public-content ONLY, EXCLUDING #tab-mathlog)
+    // 2. KATEX RENDERING (STRICTLY SCOPED TO #public-content)
     // =========================================================================
-    function runKaTeX() {
-      if (typeof renderMathInElement !== 'function') return false;
-      const target = document.getElementById('public-content');
-      if (!target) return false;
-      renderMathInElement(target, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ],
-        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-        ignoredClasses: ['no-katex'],
-        throwOnError: false,
-        strict: false
-      });
-      return true;
-    }
+    let _katexRetries = 0;
 
     function ensureKaTeX() {
-      if (runKaTeX()) return;
-      let tries = 0;
-      const timer = setInterval(() => {
-        tries++;
-        if (runKaTeX() || tries > 60) clearInterval(timer);
-      }, 120);
+      const target = document.getElementById('public-content');
+      if (!target) return;
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(target, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+            ignoredClasses: ['no-katex', 'katex'],
+            throwOnError: false
+          });
+        } catch (err) {
+          console.error('KaTeX render error:', err);
+        }
+      } else if (_katexRetries < 25) {
+        _katexRetries += 1;
+        setTimeout(ensureKaTeX, 120);
+      }
     }
 
     // =========================================================================
-    // 3. PRIVATE MATHLOG WORKSPACE (LOCKED BY DEFAULT)
+    // 3. PRIVATE MATHLOG WORKSPACE (STRICTLY LOCKED UNTIL GITHUB PUSH VERIFIED)
     // =========================================================================
+    let isGhOwnerVerified = false;
+
     function hydrateMathlog() {
+      if (!isGhOwnerVerified) return;
       const map = [
         ['mathlog-ep1-title-raw', 'ml-ep1-title'],
         ['mathlog-ep1-tags-raw', 'ml-ep1-tags'],
@@ -2061,34 +2130,68 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
         const dst = document.getElementById(dstId);
         if (src && dst) dst.value = src.textContent.trim();
       });
-      document.getElementById('ml-ep2-draft').value = localStorage.getItem('hc_ml_ep2') || '';
-      document.getElementById('ml-ep3-draft').value = localStorage.getItem('hc_ml_ep3') || '';
+      const ep2 = localStorage.getItem('hc_ml_ep2');
+      const ep3 = localStorage.getItem('hc_ml_ep3');
+      const ep2El = document.getElementById('ml-ep2-draft');
+      const ep3El = document.getElementById('ml-ep3-draft');
+      if (ep2El) ep2El.value = typeof ep2 === 'string' ? ep2 : '';
+      if (ep3El) ep3El.value = typeof ep3 === 'string' ? ep3 : '';
+    }
+
+    function clearMathlogFields() {
+      ['ml-ep1-title', 'ml-ep1-tags', 'ml-ep1-refs', 'ml-ep1-body', 'ml-ep2-draft', 'ml-ep3-draft'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
     }
 
     function saveMlDrafts() {
-      localStorage.setItem('hc_ml_ep2', document.getElementById('ml-ep2-draft').value);
-      localStorage.setItem('hc_ml_ep3', document.getElementById('ml-ep3-draft').value);
+      if (!isGhOwnerVerified) return;
+      const ep2El = document.getElementById('ml-ep2-draft');
+      const ep3El = document.getElementById('ml-ep3-draft');
+      if (ep2El) localStorage.setItem('hc_ml_ep2', ep2El.value);
+      if (ep3El) localStorage.setItem('hc_ml_ep3', ep3El.value);
     }
 
     function isMathlogUnlocked() {
-      return localStorage.getItem('hc_ml_unlocked') === 'true' || Boolean(localStorage.getItem('hc_gh_pat'));
+      if (!isGhOwnerVerified) return false;
+      return localStorage.getItem('hc_ml_hidden_pref') !== 'true';
     }
 
     function syncMathlogVisibility() {
       const unlocked = isMathlogUnlocked();
       const tabBtn = document.getElementById('tab-btn-mathlog');
+      const tabPanel = document.getElementById('tab-mathlog');
+      const unlockRow = document.getElementById('mathlog-unlock-row');
       const chk = document.getElementById('chk-mathlog-unlock');
-      if (tabBtn) tabBtn.style.display = unlocked ? 'inline-block' : 'none';
+
+      if (unlockRow) unlockRow.style.display = isGhOwnerVerified ? 'flex' : 'none';
       if (chk) chk.checked = unlocked;
+
+      if (tabBtn) {
+        tabBtn.classList.toggle('locked-hidden', !unlocked);
+        tabBtn.style.display = unlocked ? 'inline-block' : 'none';
+      }
+      if (tabPanel) {
+        tabPanel.classList.toggle('locked-hidden', !unlocked);
+      }
+
       if (unlocked) {
         hydrateMathlog();
-      } else if (window.location.hash === '#mathlog' || document.getElementById('tab-mathlog').classList.contains('active')) {
-        switchTab('intro');
+      } else {
+        clearMathlogFields();
+        if (window.location.hash === '#mathlog' || (tabPanel && tabPanel.classList.contains('active'))) {
+          switchTab('intro');
+        }
       }
     }
 
     function setMathlogUnlock(checked) {
-      localStorage.setItem('hc_ml_unlocked', checked ? 'true' : 'false');
+      if (!isGhOwnerVerified) {
+        syncMathlogVisibility();
+        return;
+      }
+      localStorage.setItem('hc_ml_hidden_pref', checked ? 'false' : 'true');
       syncMathlogVisibility();
     }
 
@@ -2118,7 +2221,8 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
 
     function jumpToGlossary(targetId) {
       switchTab('glossary');
-      document.getElementById('gloss-search').value = '';
+      const searchEl = document.getElementById('gloss-search');
+      if (searchEl) searchEl.value = '';
       setGlossCat('all', document.querySelector('#tab-glossary .pill-btn[data-cat="all"]'));
       setTimeout(() => {
         const el = document.getElementById(targetId);
@@ -2135,8 +2239,10 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
       document.body.classList.toggle('mode-jp', lang === 'jp');
       document.body.classList.toggle('mode-en', lang === 'en');
       document.documentElement.lang = lang === 'jp' ? 'ja' : 'en';
-      document.getElementById('btn-lang-jp').classList.toggle('active', lang === 'jp');
-      document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+      const jpBtn = document.getElementById('btn-lang-jp');
+      const enBtn = document.getElementById('btn-lang-en');
+      if (jpBtn) jpBtn.classList.toggle('active', lang === 'jp');
+      if (enBtn) enBtn.classList.toggle('active', lang === 'en');
       localStorage.setItem('hc_lang', lang);
     }
 
@@ -2212,21 +2318,27 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     ];
 
     function renderGlossary() {
-      document.getElementById('notation-tbody').innerHTML = NOTATION_DATA.map(([id, sym, name, desc]) =>
-        `<tr id="${id}" data-cat="notation"><td>${sym}</td><td class="font-medium">${name}</td><td>${desc}</td></tr>`
-      ).join('');
-      const catNames = { hyper: 'ハイパー微積分固有', analysis: '解析・力学系', geom: '微分幾何・複素解析' };
-      document.getElementById('glossary-grid').innerHTML = GLOSSARY_TERMS.map(t => `
-        <div class="paper-card" id="${t.id}" data-cat="${t.cat}">
-          <div class="flex justify-between items-center gap-2 mb-1.5">
-            <h4 class="font-bold text-base m-0">${t.name}</h4>
-            <span class="badge badge-cat">${catNames[t.cat] || t.cat}</span>
+      const tbody = document.getElementById('notation-tbody');
+      if (tbody) {
+        tbody.innerHTML = NOTATION_DATA.map(([id, sym, name, desc]) =>
+          `<tr id="${id}" data-cat="notation"><td>${sym}</td><td class="font-medium">${name}</td><td>${desc}</td></tr>`
+        ).join('');
+      }
+      const grid = document.getElementById('glossary-grid');
+      if (grid) {
+        const catNames = { hyper: 'ハイパー微積分固有', analysis: '解析・力学系', geom: '微分幾何・複素解析' };
+        grid.innerHTML = GLOSSARY_TERMS.map(t => `
+          <div class="paper-card" id="${t.id}" data-cat="${t.cat}">
+            <div class="flex justify-between items-center gap-2 mb-1.5">
+              <h4 class="font-bold text-base m-0">${t.name}</h4>
+              <span class="badge badge-cat">${catNames[t.cat] || t.cat}</span>
+            </div>
+            <p class="text-sm text-[#1a1d21] mb-2"><strong class="font-sans-ui text-xs text-[#1f3a5f]">ひとことで：</strong>${t.one}</p>
+            <div class="text-xs bg-[#f3f1ea] px-2.5 py-1.5 rounded mb-2 overflow-x-auto">${t.formula}</div>
+            <p class="text-xs text-[#4b4f56] m-0"><strong class="font-sans-ui">本稿での役割：</strong>${t.role}</p>
           </div>
-          <p class="text-sm text-[#1a1d21] mb-2"><strong class="font-sans-ui text-xs text-[#1f3a5f]">ひとことで：</strong>${t.one}</p>
-          <div class="text-xs bg-[#f3f1ea] px-2.5 py-1.5 rounded mb-2 overflow-x-auto">${t.formula}</div>
-          <p class="text-xs text-[#4b4f56] m-0"><strong class="font-sans-ui">本稿での役割：</strong>${t.role}</p>
-        </div>
-      `).join('');
+        `).join('');
+      }
     }
 
     let activeGlossCat = 'all';
@@ -2236,6 +2348,7 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
       if (btn) btn.classList.add('active');
       filterGlossary();
     }
+
     function filterGlossary() {
       const q = (document.getElementById('gloss-search').value || '').toLowerCase().trim();
       let visRows = 0;
@@ -2380,6 +2493,7 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
 
     function setupCanvas(id) {
       const canvas = document.getElementById(id);
+      if (!canvas || !canvas.parentElement) return null;
       const rect = canvas.parentElement.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return null;
       const dpr = window.devicePixelRatio || 1;
@@ -2425,10 +2539,10 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     function drawLab1() {
       const s = setupCanvas('c-lab1'); if (!s) return;
       const { ctx, w, h } = s;
-      const a = parseFloat(document.getElementById('l1-a').value);
-      const N = parseInt(document.getElementById('l1-n').value, 10);
+      const a = clampNum(document.getElementById('l1-a').value, 1.5, 4.0, Math.E);
+      const N = Math.round(clampNum(document.getElementById('l1-n').value, 4, 18, 12));
       const fnType = document.getElementById('l1-fn').value;
-      const x0 = parseFloat(document.getElementById('l1-x0').value);
+      const x0 = clampNum(document.getElementById('l1-x0').value, 0.2, 1.6, 0.8);
       document.getElementById('l1-a-v').textContent = a.toFixed(2);
       document.getElementById('l1-n-v').textContent = N;
       document.getElementById('l1-x0-v').textContent = x0.toFixed(2);
@@ -2506,8 +2620,8 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     function drawLab2() {
       const s = setupCanvas('c-lab2'); if (!s) return;
       const { ctx, w, h } = s;
-      const a = parseFloat(document.getElementById('l2-a').value);
-      const y0 = parseFloat(document.getElementById('l2-y0').value);
+      const a = clampNum(document.getElementById('l2-a').value, 1.5, 4.0, Math.E);
+      const y0 = clampNum(document.getElementById('l2-y0').value, 1.2, 2.6, 1.8);
       document.getElementById('l2-a-v').textContent = a.toFixed(2);
       document.getElementById('l2-y0-v').textContent = y0.toFixed(2);
 
@@ -2556,8 +2670,8 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
       const s = setupCanvas('c-lab3'); if (!s) return;
       const { ctx, w, h } = s;
       const mode = document.getElementById('l3-mode').value;
-      const n = parseInt(document.getElementById('l3-n').value, 10);
-      const a = parseFloat(document.getElementById('l3-a').value);
+      const n = Math.round(clampNum(document.getElementById('l3-n').value, 2, 5, 3));
+      const a = clampNum(document.getElementById('l3-a').value, 2.72, 4.0, 2.72);
       document.getElementById('l3-a-v').textContent = a.toFixed(2);
 
       const c = solveRobbinsCarleman(a, 12);
@@ -2568,7 +2682,6 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
         const xMin = -4.5, xMax = 2.5, yMin = -4.2, yMax = 4.2;
         const { toX, toY, pad, ph, pw } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax);
 
-        // Reference line y = z + 1 (Negative Integer Lattice Lock)
         ctx.strokeStyle = '#cbd5e1'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.moveTo(toX(xMin), toY(xMin + 1)); ctx.lineTo(toX(xMax), toY(xMax + 1)); ctx.stroke();
         ctx.setLineDash([]);
@@ -2588,7 +2701,6 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
           ctx.fillText(`y₃* ≈ ${y3Star.toFixed(3)} (Event Horizon)`, pad.l + 8, toY(y3Star) - 6);
         }
 
-        // Plot generator curve
         ctx.strokeStyle = '#1f3a5f'; ctx.lineWidth = 2.3; ctx.beginPath();
         let ok = false;
         for (let i = 0; i <= 240; i++) {
@@ -2608,7 +2720,6 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
         }
         ctx.stroke();
 
-        // Highlight locked negative integer lattice points H_{n,a}(-k) = 1 - k
         ctx.fillStyle = '#7a2e2e';
         for (let k = 0; k <= n - 2; k++) {
           const zx = -k, zy = 1 - k;
@@ -2618,7 +2729,6 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
         }
         out.innerHTML = `<span>Tier n = ${n} (${n % 2 === 1 ? 'Odd: Local Space' : 'Even: Global Vector Space'})</span><span>Locked Lattice Points: k = 0..${n - 2} (H(-k) = 1 - k)</span><span>y₃*(α) ≈ ${y3Star.toFixed(4)}</span>`;
       } else {
-        // Christoffel symbol Gamma_{n,alpha}(u)
         const xMin = 0.2, xMax = 4.5, yMin = -3.0, yMax = 1.5;
         const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax);
         const eps = 1e-3;
@@ -2631,7 +2741,6 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
         const lambda = evalSlogExt(y3Star, a, c).d1;
         const evalGamma4 = u => {
           if (u <= y3Star + 0.05) return NaN;
-          // Theorem 6.2 spectral decomposition approximation: Neumann series - d ln Psi
           let curr = u, chain = 1.0, reg = 0.0;
           for (let k = 0; k < 6; k++) {
             const g3 = evalGamma3(curr);
@@ -2648,7 +2757,6 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
           if (n === 2) return -1.0 / u;
           if (n === 3) return evalGamma3(u);
           if (n === 4) return evalGamma4(u);
-          // Tier 5 illustrative recurrence pull from Tier 4
           const g4 = evalGamma4(u);
           return isFinite(g4) ? g4 * 0.72 - 0.15 / (u + 0.5) : NaN;
         };
@@ -2669,7 +2777,6 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
         }
         ctx.stroke();
 
-        // Check Theorem 6.1 cohomological recurrence at u0 = 2.0 for n = 3
         const u0 = 2.0;
         const l2u = Math.log(u0) / Math.log(a);
         const l2du = 1.0 / (u0 * Math.log(a));
@@ -2681,7 +2788,7 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     }
 
     // =========================================================================
-    // 7. TASKS & PROGRESS TRACKER (7 QUESTIONS + 4 v1.2 OPEN ISSUES)
+    // 7. TASKS & PROGRESS TRACKER (SANITIZED & PROTOTYPE-POLLUTION SAFE)
     // =========================================================================
     const TASKS_Q_DEFAULT = [
       { id: 'q1', code: 'Q1', status: 'solved', title: '各階層の微分は一意に定義できるか？', desc: 'Kneser正則性公理（奇数階層）および双曲型不動点のケーニヒス線形化（偶数階層）により底 α ごとに一意化完了（第2章・第7章）。', note: '' },
@@ -2701,46 +2808,74 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     ];
 
     const TASKS_STORAGE_KEY = 'hc_tasks_v11';
+    const VALID_TASK_IDS = new Set([
+      ...TASKS_Q_DEFAULT.map(item => item.id),
+      ...TASKS_V12_DEFAULT.map(item => item.id)
+    ]);
 
     function loadTaskStore() {
+      const clean = Object.create(null);
       try {
-        return JSON.parse(localStorage.getItem(TASKS_STORAGE_KEY)) || {};
+        const parsed = JSON.parse(localStorage.getItem(TASKS_STORAGE_KEY) || '{}');
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return clean;
+        for (const id of VALID_TASK_IDS) {
+          if (!Object.prototype.hasOwnProperty.call(parsed, id)) continue;
+          const entry = parsed[id];
+          if (!entry || typeof entry !== 'object') continue;
+          const safeEntry = {};
+          if (entry.status === 'solved' || entry.status === 'progress') safeEntry.status = entry.status;
+          if (typeof entry.note === 'string') safeEntry.note = entry.note.slice(0, 10000);
+          clean[id] = safeEntry;
+        }
       } catch (e) {
-        return {};
+        return clean;
       }
+      return clean;
     }
 
     function saveTaskStore(store) {
-      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(store));
+      const serializable = {};
+      for (const id of VALID_TASK_IDS) {
+        if (store[id]) serializable[id] = store[id];
+      }
+      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(serializable));
     }
 
     function updateTaskField(id, field, value) {
+      if (!VALID_TASK_IDS.has(id)) return;
       const store = loadTaskStore();
-      store[id] = Object.assign({}, store[id] || {}, { [field]: value });
-      saveTaskStore(store);
-      if (field === 'status') renderTasks();
+      const prev = store[id] || {};
+      if (field === 'status') {
+        if (value !== 'solved' && value !== 'progress') return;
+        store[id] = { ...prev, status: value };
+        saveTaskStore(store);
+        renderTasks();
+      } else if (field === 'note') {
+        store[id] = { ...prev, note: String(value || '').slice(0, 10000) };
+        saveTaskStore(store);
+      }
     }
 
     function buildTaskCardHtml(item, saved) {
-      const status = (saved && saved.status) || item.status;
-      const note = (saved && typeof saved.note === 'string') ? saved.note : item.note;
+      const status = (saved && (saved.status === 'solved' || saved.status === 'progress')) ? saved.status : item.status;
       const badgeClass = status === 'solved' ? 'badge-solved' : 'badge-progress';
       const badgeLabel = status === 'solved' ? '解決済 / Solved' : '検証中 / In Progress';
+      const safeId = escapeHtml(item.id);
       return `
         <div class="paper-card">
           <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
             <div class="flex items-center gap-2">
-              <span class="font-mono-ui text-xs font-semibold text-[#1f3a5f]">${item.code}</span>
+              <span class="font-mono-ui text-xs font-semibold text-[#1f3a5f]">${escapeHtml(item.code)}</span>
               <span class="badge ${badgeClass}">${badgeLabel}</span>
             </div>
-            <select class="px-2 py-1 border border-[#c4bfb2] rounded bg-[#faf9f5] font-sans-ui text-xs" onchange="updateTaskField('${item.id}', 'status', this.value)">
+            <select class="px-2 py-1 border border-[#c4bfb2] rounded bg-[#faf9f5] font-sans-ui text-xs" onchange="updateTaskField('${safeId}', 'status', this.value)">
               <option value="solved" ${status === 'solved' ? 'selected' : ''}>解決済 (Solved)</option>
               <option value="progress" ${status === 'progress' ? 'selected' : ''}>検証中 (In Progress)</option>
             </select>
           </div>
-          <h4 class="font-bold text-base m-0 mb-1">${item.title}</h4>
-          <p class="text-sm text-[#4b4f56] m-0 mb-2">${item.desc}</p>
-          <textarea class="raw-editor no-katex" rows="2" placeholder="研究メモ（localStorage自動保存）..." oninput="updateTaskField('${item.id}', 'note', this.value)">${note.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>
+          <h4 class="font-bold text-base m-0 mb-1">${escapeHtml(item.title)}</h4>
+          <p class="text-sm text-[#4b4f56] m-0 mb-2">${escapeHtml(item.desc)}</p>
+          <textarea id="task-note-${safeId}" class="raw-editor no-katex" rows="2" placeholder="研究メモ（localStorage自動保存）..." oninput="updateTaskField('${safeId}', 'note', this.value)"></textarea>
         </div>
       `;
     }
@@ -2751,14 +2886,20 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
       const v12El = document.getElementById('tasks-v12-list');
       if (qEl) qEl.innerHTML = TASKS_Q_DEFAULT.map(item => buildTaskCardHtml(item, store[item.id])).join('');
       if (v12El) v12El.innerHTML = TASKS_V12_DEFAULT.map(item => buildTaskCardHtml(item, store[item.id])).join('');
+      [...TASKS_Q_DEFAULT, ...TASKS_V12_DEFAULT].forEach(item => {
+        const ta = document.getElementById('task-note-' + item.id);
+        const saved = store[item.id];
+        if (ta) ta.value = (saved && typeof saved.note === 'string') ? saved.note : item.note;
+      });
     }
 
     function exportTasksJson() {
+      const store = loadTaskStore();
       const payload = {
         version: 'Working Paper v1.1',
         exportedAt: new Date().toISOString(),
-        questions: TASKS_Q_DEFAULT.map(q => Object.assign({}, q, loadTaskStore()[q.id] || {})),
-        v12Issues: TASKS_V12_DEFAULT.map(v => Object.assign({}, v, loadTaskStore()[v.id] || {}))
+        questions: TASKS_Q_DEFAULT.map(q => ({ ...q, ...(store[q.id] || {}) })),
+        v12Issues: TASKS_V12_DEFAULT.map(v => ({ ...v, ...(store[v.id] || {}) }))
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -2865,8 +3006,42 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     }
 
     // =========================================================================
-    // 9. GITHUB API DIRECT EDIT STUDIO
+    // 9. GITHUB API DIRECT EDIT STUDIO (HARDENED)
     // =========================================================================
+    let _publishArmed = false;
+
+    function getActivePat() {
+      if (_sessionPat) return _sessionPat;
+      try {
+        const s = sessionStorage.getItem(PAT_SESSION_KEY) || '';
+        if (s) _sessionPat = s.trim();
+      } catch (e) {}
+      return _sessionPat;
+    }
+
+    function setActivePat(val) {
+      _sessionPat = String(val || '').trim();
+      try {
+        if (_sessionPat) sessionStorage.setItem(PAT_SESSION_KEY, _sessionPat);
+        else sessionStorage.removeItem(PAT_SESSION_KEY);
+      } catch (e) {}
+      try { localStorage.removeItem('hc_gh_pat'); } catch (e) {}
+    }
+
+    function clearPatAndLock() {
+      setActivePat('');
+      isGhOwnerVerified = false;
+      _publishArmed = false;
+      const patEl = document.getElementById('pat-input');
+      if (patEl) patEl.value = '';
+      const status = document.getElementById('pat-status');
+      if (status) status.textContent = 'トークンを消去し、秘匿タブをロックしました。';
+      const pubBtn = document.getElementById('btn-publish-b');
+      if (pubBtn) pubBtn.textContent = 'Overwrite & Publish Full HTML';
+      syncMathlogVisibility();
+      showToast('Token cleared & locked');
+    }
+
     function openStudio() {
       loadGhMeta();
       syncMathlogVisibility();
@@ -2874,47 +3049,162 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     }
 
     function closeStudio() {
+      _publishArmed = false;
+      const pubBtn = document.getElementById('btn-publish-b');
+      if (pubBtn) pubBtn.textContent = 'Overwrite & Publish Full HTML';
       document.getElementById('studio-drawer').classList.remove('open');
     }
 
     function saveGhMeta() {
-      const meta = {
-        owner: document.getElementById('gh-owner').value.trim() || 'vrnz496',
-        repo: document.getElementById('gh-repo').value.trim() || '-',
-        branch: document.getElementById('gh-branch').value.trim() || 'main',
-        path: document.getElementById('gh-path').value.trim() || 'index.html'
-      };
-      localStorage.setItem('hc_gh_meta', JSON.stringify(meta));
+      try {
+        const cfg = sanitizeGhConfig(
+          document.getElementById('gh-owner').value,
+          document.getElementById('gh-repo').value,
+          document.getElementById('gh-branch').value,
+          document.getElementById('gh-path').value
+        );
+        localStorage.setItem('hc_gh_meta', JSON.stringify({
+          owner: cfg.owner,
+          repo: cfg.repo,
+          branch: cfg.branch,
+          path: cfg.path
+        }));
+      } catch (e) {
+        // Ignore invalid intermediate typing until valid
+      }
     }
 
     function loadGhMeta() {
       try {
         const meta = JSON.parse(localStorage.getItem('hc_gh_meta') || '{}');
-        if (meta.owner) document.getElementById('gh-owner').value = meta.owner;
-        if (meta.repo) document.getElementById('gh-repo').value = meta.repo;
-        if (meta.branch) document.getElementById('gh-branch').value = meta.branch;
-        if (meta.path) document.getElementById('gh-path').value = meta.path;
-      } catch (e) {}
-      const pat = localStorage.getItem('hc_gh_pat') || '';
-      document.getElementById('pat-input').value = pat;
+        const cfg = sanitizeGhConfig(
+          (meta && meta.owner) || CANONICAL_OWNER,
+          (meta && meta.repo) || CANONICAL_REPO,
+          (meta && meta.branch) || 'main',
+          (meta && meta.path) || 'index.html'
+        );
+        document.getElementById('gh-owner').value = cfg.owner;
+        document.getElementById('gh-repo').value = cfg.repo;
+        document.getElementById('gh-branch').value = cfg.branch;
+        document.getElementById('gh-path').value = cfg.path;
+      } catch (e) {
+        document.getElementById('gh-owner').value = CANONICAL_OWNER;
+        document.getElementById('gh-repo').value = CANONICAL_REPO;
+        document.getElementById('gh-branch').value = 'main';
+        document.getElementById('gh-path').value = 'index.html';
+      }
+      const patEl = document.getElementById('pat-input');
+      if (patEl) patEl.value = getActivePat();
     }
 
     function onPatChange(val) {
-      const trimmed = val.trim();
-      if (trimmed) localStorage.setItem('hc_gh_pat', trimmed);
-      else localStorage.removeItem('hc_gh_pat');
+      const trimmed = String(val || '').trim();
+      isGhOwnerVerified = false;
+      setActivePat(trimmed);
+      const status = document.getElementById('pat-status');
+      if (status) {
+        status.textContent = trimmed
+          ? 'トークン入力済み（セッション限定）。「Test」で権限認証すると秘匿タブが解放されます。'
+          : '';
+      }
       syncMathlogVisibility();
     }
 
-    async function testGitHubConnection() {
+    async function testGitHubConnection(silent = false) {
       const status = document.getElementById('pat-status');
-      const pat = (localStorage.getItem('hc_gh_pat') || '').trim();
-      const owner = document.getElementById('gh-owner').value.trim() || 'vrnz496';
-      const repo = document.getElementById('gh-repo').value.trim() || '-';
-      if (!pat) { status.textContent = 'Error: Token is empty.'; return; }
-      status.textContent = `Testing ${owner}/${repo}...`;
+      const pat = getActivePat();
+      if (!pat) {
+        isGhOwnerVerified = false;
+        syncMathlogVisibility();
+        if (!silent && status) status.textContent = 'Error: Token is empty.';
+        return;
+      }
+
+      let cfg;
       try {
-        const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+        cfg = sanitizeGhConfig(
+          document.getElementById('gh-owner').value,
+          document.getElementById('gh-repo').value,
+          document.getElementById('gh-branch').value,
+          document.getElementById('gh-path').value
+        );
+      } catch (err) {
+        isGhOwnerVerified = false;
+        syncMathlogVisibility();
+        if (!silent && status) status.textContent = `Validation error: ${err.message}`;
+        return;
+      }
+
+      if (!silent && status) status.textContent = `Verifying permissions for ${cfg.owner}/${cfg.repo}...`;
+      const headers = {
+        'Authorization': `Bearer ${pat}`,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+
+      try {
+        const userRes = await fetch('https://api.github.com/user', { headers });
+        if (!userRes.ok) throw new Error(`Auth failed (HTTP ${userRes.status})`);
+        const userData = await userRes.json();
+        const authedLogin = userData && typeof userData.login === 'string' ? userData.login : '';
+
+        const repoRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, { headers });
+        if (!repoRes.ok) throw new Error(`Repo check failed (HTTP ${repoRes.status})`);
+        const repoData = await repoRes.json();
+        const pushOk = Boolean(repoData.permissions && repoData.permissions.push);
+
+        const canonicalFull = `${CANONICAL_OWNER}/${CANONICAL_REPO}`.toLowerCase();
+        const isCanonicalRepo = String(repoData.full_name || '').toLowerCase() === canonicalFull;
+        let canonicalPushOk = isCanonicalRepo && pushOk;
+
+        if (!isCanonicalRepo) {
+          const pinRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(CANONICAL_OWNER)}/${encodeURIComponent(CANONICAL_REPO)}`, { headers });
+          if (pinRes.ok) {
+            const pinData = await pinRes.json();
+            canonicalPushOk = Boolean(pinData.permissions && pinData.permissions.push);
+          }
+        }
+
+        isGhOwnerVerified = Boolean(authedLogin && canonicalPushOk);
+        syncMathlogVisibility();
+
+        if (status) {
+          status.textContent = isGhOwnerVerified
+            ? `Authenticated (@${authedLogin}): ${repoData.full_name} (Push: ${pushOk ? 'OK' : 'Read-only'} / 秘匿タブ解放)`
+            : `Connected (@${authedLogin || 'unknown'}): ${repoData.full_name} (${CANONICAL_OWNER}/${CANONICAL_REPO} のPush権限なし・秘匿タブはロック維持)`;
+        }
+        if (!silent && isGhOwnerVerified) showToast('GitHub認証OK：秘匿タブを解放しました');
+      } catch (err) {
+        isGhOwnerVerified = false;
+        syncMathlogVisibility();
+        if (!silent && status) status.textContent = `Connection failed: ${err.message}`;
+      }
+    }
+
+    async function loadCurrentHtmlIntoModeB() {
+      const log = document.getElementById('studio-log');
+      const pat = getActivePat();
+      if (!pat) {
+        if (log) log.textContent = 'Error: 先にトークンを入力して認証してください（DOM改変防止のためGitHubから元HTMLを取得します）。';
+        return;
+      }
+      let cfg;
+      try {
+        cfg = sanitizeGhConfig(
+          document.getElementById('gh-owner').value,
+          document.getElementById('gh-repo').value,
+          document.getElementById('gh-branch').value,
+          document.getElementById('gh-path').value
+        );
+      } catch (err) {
+        if (log) log.textContent = `Validation error: ${err.message}`;
+        return;
+      }
+
+      if (log) log.textContent = `Fetching clean ${cfg.path} from ${cfg.owner}/${cfg.repo}@${cfg.branch}...`;
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.encodedPath}?ref=${encodeURIComponent(cfg.branch)}`;
+        const res = await fetch(apiUrl, {
           headers: {
             'Authorization': `Bearer ${pat}`,
             'Accept': 'application/vnd.github+json',
@@ -2923,42 +3213,71 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const pushOk = data.permissions && data.permissions.push;
-        status.textContent = `Connected: ${data.full_name} (Push: ${pushOk ? 'OK' : 'Read-only'})`;
+        if (!data || typeof data.content !== 'string') throw new Error('File content unavailable.');
+        document.getElementById('full-src').value = base64ToUtf8(data.content);
+        if (log) log.textContent = `Loaded clean source (${cfg.path}, SHA: ${String(data.sha || '').slice(0, 7)}).`;
+        showToast('Loaded clean HTML from GitHub');
       } catch (err) {
-        status.textContent = `Connection failed: ${err.message}`;
+        if (log) log.textContent = `Fetch failed: ${err.message}`;
       }
-    }
-
-    function loadCurrentHtmlIntoModeB() {
-      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      document.getElementById('full-src').value = html;
-      showToast('Loaded current DOM');
     }
 
     async function publishModeB() {
       const log = document.getElementById('studio-log');
-      const pat = (localStorage.getItem('hc_gh_pat') || '').trim();
-      const owner = document.getElementById('gh-owner').value.trim() || 'vrnz496';
-      const repo = document.getElementById('gh-repo').value.trim() || '-';
-      const branch = document.getElementById('gh-branch').value.trim() || 'main';
-      const path = document.getElementById('gh-path').value.trim() || 'index.html';
+      const pubBtn = document.getElementById('btn-publish-b');
+      const pat = getActivePat();
       const msg = document.getElementById('full-msg').value.trim() || 'Update index.html';
       const src = document.getElementById('full-src').value.trim();
 
       if (!pat) { log.textContent = 'Error: GitHub token is not set.'; return; }
-      if (!src || !src.includes('</html>')) { log.textContent = 'Error: Please paste complete HTML ending with </html>.'; return; }
+
+      let cfg;
+      try {
+        cfg = sanitizeGhConfig(
+          document.getElementById('gh-owner').value,
+          document.getElementById('gh-repo').value,
+          document.getElementById('gh-branch').value,
+          document.getElementById('gh-path').value
+        );
+      } catch (err) {
+        log.textContent = `Validation error: ${err.message}`;
+        return;
+      }
+
+      if (!src || !src.includes('<!DOCTYPE html>') || !src.includes('</html>')) {
+        log.textContent = 'Error: Complete HTML starting with <!DOCTYPE html> and ending with </html> is required.';
+        return;
+      }
+      if (containsSecretToken(src)) {
+        log.textContent = 'Blocked: HTMLソース内にGitHubトークンと思われる文字列が含まれているため公開を中止しました。';
+        showToast('Blocked: Secret token detected');
+        return;
+      }
+
+      if (!_publishArmed) {
+        _publishArmed = true;
+        if (pubBtn) pubBtn.textContent = 'もう一度クリックで上書き公開を確定';
+        log.textContent = `Confirm: ${cfg.owner}/${cfg.repo} (${cfg.branch}) の ${cfg.path} を上書きします。`;
+        clearTimeout(window._pubArmTimer);
+        window._pubArmTimer = setTimeout(() => {
+          _publishArmed = false;
+          if (pubBtn) pubBtn.textContent = 'Overwrite & Publish Full HTML';
+        }, 5000);
+        return;
+      }
+      _publishArmed = false;
+      if (pubBtn) pubBtn.textContent = 'Overwrite & Publish Full HTML';
 
       log.textContent = 'Fetching current file SHA...';
       try {
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.encodedPath}`;
         const headers = {
           'Authorization': `Bearer ${pat}`,
           'Accept': 'application/vnd.github+json',
           'X-GitHub-Api-Version': '2022-11-28',
           'Content-Type': 'application/json'
         };
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
         const sha = getRes.ok ? (await getRes.json()).sha : undefined;
 
         log.textContent = 'Uploading full HTML...';
@@ -2969,7 +3288,7 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
             message: msg,
             content: utf8ToBase64(src),
             sha,
-            branch
+            branch: cfg.branch
           })
         });
         if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
@@ -2995,11 +3314,12 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      try { localStorage.removeItem('hc_gh_pat'); } catch (e) {}
+
       renderGlossary();
       renderTasks();
       renderReferences();
       loadGhMeta();
-      hydrateMathlog();
 
       const savedLang = localStorage.getItem('hc_lang') === 'en' ? 'en' : 'jp';
       setLang(savedLang);
@@ -3008,6 +3328,15 @@ $n=2$では対応する因子が$J_{2,\alpha}(y) = \frac{1}{\ln\alpha}$（定数
       const hashTab = window.location.hash.replace('#', '');
       switchTab(hashTab || 'intro');
       ensureKaTeX();
+
+      if (getActivePat()) {
+        testGitHubConnection(true);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashTab = window.location.hash.replace('#', '');
+      if (hashTab) switchTab(hashTab);
     });
 
     window.addEventListener('load', () => {
